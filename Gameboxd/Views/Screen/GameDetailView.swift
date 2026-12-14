@@ -281,12 +281,12 @@ struct GameDetailHeader: View {
                 .simultaneousGesture(DragGesture(minimumDistance: 2).onEnded { _ in
                     SpinCaseTip().invalidate(reason: .actionPerformed)
                 })
-                // Floats at the box's foot, pointing up at it, over its own small area only,
-                // so the rest of the box still spins.
-                .overlay(alignment: .bottom) {
+                // Floats just above the box, pointing down at it, over its own small area only,
+                // so the box still spins and the title below stays clear.
+                .overlay(alignment: .top) {
                     CoachMark(tip: SpinCaseTip(), icon: "hand.draw.fill", title: "Fais tourner le boîtier",
-                              subtitle: "Glisse ton doigt dessus", pointsDown: false)
-                        .offset(y: 36)
+                              subtitle: "Glisse ton doigt dessus")
+                        .alignmentGuide(.top) { $0[.bottom] - 30 }
                 }
 
 

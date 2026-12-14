@@ -231,19 +231,18 @@ struct LibraryView: View {
                                    actionTitle: "Ajouter un jeu", actionIcon: "plus", action: { selectTab(2) })
                             .frame(minHeight: 420)
                     } else if viewStyle == .shelf {
-                        ShelfLibrary(games: games, namespace: shelfNamespace) { game in
+                        // The hint sits under the first plank, pointing up at the cases instead of
+                        // covering them (coach marks in the Inspicado library: TikTok's hand over
+                        // the content, YouTube's small pointing bubble).
+                        ShelfLibrary(games: games, namespace: shelfNamespace,
+                                     firstBayHint: AnyView(CoachMark(tip: ShelfTip(), icon: "hand.tap.fill",
+                                                                     title: "Touche un boîtier",
+                                                                     subtitle: "Reste appuyé pour les raccourcis",
+                                                                     pointsDown: false))) { game in
                             GameContextMenu(game: game) { g in
                                 gameToDelete = g
                                 showingDeleteConfirm = true
                             }
-                        }
-                        // The hint floats over the first shelf, pointing at the cases, instead of
-                        // a banner pushing them down (coach marks in the Inspicado library:
-                        // TikTok's hand over the content, YouTube's small pointing bubble).
-                        .overlay(alignment: .top) {
-                            CoachMark(tip: ShelfTip(), icon: "hand.tap.fill", title: "Touche un boîtier",
-                                      subtitle: "Reste appuyé pour les raccourcis")
-                                .padding(.top, 44)
                         }
                         .padding(.top, DS.Spacing.xs)
                         .padding(.bottom, 110)

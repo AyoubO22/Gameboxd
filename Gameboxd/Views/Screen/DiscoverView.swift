@@ -252,9 +252,14 @@ struct EndcapFeature: View {
                 .matchedTransitionSource(id: "endcap", in: namespace)
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Le plus ajouté par les joueurs ce mois-ci")
-                        .font(DS.Typography.caption)
-                        .foregroundStyle(Color.textSecondary)
+                    Text("Le plus ajouté ce mois-ci")
+                        .font(DS.Typography.label)
+                        .textCase(.uppercase)
+                        .tracking(0.8)
+                        .foregroundStyle(Color.gbDark)
+                        .padding(.horizontal, DS.Spacing.xs)
+                        .padding(.vertical, 3)
+                        .background(Color.accent, in: Capsule())
                     Text(game.title)
                         .font(DS.Typography.display(32))
                         .foregroundStyle(Color.textPrimary)

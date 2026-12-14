@@ -844,6 +844,9 @@ private struct FilmReflection: View {
 struct ShelfLibrary<Menu: View>: View {
     let games: [Game]
     let namespace: Namespace.ID
+    /// Drawn just under the first plank, over the next bay (the first-launch coach mark,
+    /// pointing up at the cases without covering them).
+    var firstBayHint: AnyView? = nil
     @ViewBuilder let contextMenu: (Game) -> Menu
 
     private struct Section: Identifiable {
@@ -887,6 +890,14 @@ struct ShelfLibrary<Menu: View>: View {
         VStack(spacing: 0) {
             ForEach(Array(sections.enumerated()), id: \.element.id) { row, section in
                 bay(section, row: row)
+                    .overlay(alignment: .bottomLeading) {
+                        if row == 0, let firstBayHint {
+                            firstBayHint
+                                .alignmentGuide(.bottom) { $0[.top] }
+                                .padding(.leading, DS.Spacing.md)
+                        }
+                    }
+                    .zIndex(row == 0 ? 1 : 0)
             }
         }
     }

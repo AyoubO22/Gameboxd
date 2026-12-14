@@ -1,20 +1,24 @@
 import SwiftUI
 
 extension Color {
-    // Palette graphite + corail (vidéo de lancement).
-    static let gbCoral = Color(hex: "F2553C")      // corail : actions, sélection
-    static let gbDark = Color(hex: "0F1216")       // graphite : fond
-    static let gbCard = Color(hex: "1A1E24")       // surfaces
-    static let gbSurface2 = Color(hex: "252A32")   // surfaces imbriquées
-    static let gbBorder = Color(hex: "2A3038")     // séparateurs
+    // Palette « nuit d'arcade » : noir encre légèrement violacé, un seul accent volt.
+    // Pistes Inspicado : Letterboxd (fond sombre, l'affiche fait la couleur, accents vifs
+    // et rares), Apple Books / Spotify (la page prend la couleur de la jaquette).
+    static let gbVolt = Color(hex: "C6FF3D")       // volt : actions, sélection (texte foncé dessus)
+    static let gbDark = Color(hex: "0A0A10")       // encre : fond
+    static let gbCard = Color(hex: "15151D")       // surfaces
+    static let gbSurface2 = Color(hex: "1F1F2A")   // surfaces imbriquées
+    static let gbBorder = Color.white.opacity(0.08) // séparateurs : un filet, pas un trait
 
-    static let gbTextSecondary = Color(hex: "9AA3AE")
+    static let gbTextSecondary = Color(hex: "A3A3B5")
 
     // MARK: - Semantic Design System Colors
-    static let accent = Color.gbCoral
-    static let textPrimary = Color(hex: "F3F5F8")
+    static let accent = Color.gbVolt
+    /// Second voice of the accent, only in gradients (glows, the selected pill's sheen).
+    static let accentGlow = Color(hex: "5CF2B4")
+    static let textPrimary = Color(hex: "F5F5FA")
     static let textSecondary = Color.gbTextSecondary
-    static let textTertiary = Color(hex: "7F8893")    // 5.2:1 on gbDark, 4.7:1 on gbCard (WCAG AA)
+    static let textTertiary = Color(hex: "8A8A9E")    // ≥ 5:1 on gbDark, ≥ 4.6:1 on gbCard (WCAG AA)
     static let surfacePrimary = Color.gbCard
     static let surfaceSecondary = Color.gbSurface2
     static let separator = Color.gbBorder

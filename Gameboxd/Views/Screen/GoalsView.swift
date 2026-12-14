@@ -33,7 +33,7 @@ struct GoalsView: View {
                         
                         Button(action: { showingAddGoal = true }) {
                             Image(systemName: "plus.circle.fill")
-                                .foregroundColor(.gbCoral)
+                                .foregroundColor(.accent)
                         }
                         .accessibilityLabel("Ajouter un objectif")
                     }
@@ -150,12 +150,12 @@ struct GoalCard: View {
                 // Icon
                 ZStack {
                     Circle()
-                        .fill(isCompleted ? Color.gbCoral : Color.gbCoral.opacity(0.2))
+                        .fill(isCompleted ? Color.accent : Color.accent.opacity(0.2))
                         .frame(width: 44, height: 44)
                     
                     Image(systemName: isCompleted ? "checkmark" : goal.icon)
                         .font(DS.Typography.title3)
-                        .foregroundColor(isCompleted ? .gbDark : .gbCoral)
+                        .foregroundColor(isCompleted ? .gbDark : .accent)
                 }
                 
                 VStack(alignment: .leading, spacing: 4) {
@@ -173,7 +173,7 @@ struct GoalCard: View {
                 // Progress Text
                 Text("\(goal.current)/\(goal.target)")
                     .font(DS.Typography.headline)
-                    .foregroundColor(isCompleted ? .gbCoral : .white)
+                    .foregroundColor(isCompleted ? .accent : .white)
             }
             
             // Progress Bar
@@ -184,7 +184,7 @@ struct GoalCard: View {
                         .frame(height: 8)
                     
                     RoundedRectangle(cornerRadius: 6)
-                        .fill(Color.gbCoral)
+                        .fill(Color.accent)
                         .frame(width: geometry.size.width * progress, height: 8)
                         .animation(.spring(response: 0.5), value: progress)
                 }
@@ -207,7 +207,7 @@ struct GoalCard: View {
         .cornerRadius(12)
         .overlay(
             RoundedRectangle(cornerRadius: 12)
-                .stroke(isCompleted ? Color.gbCoral : Color.clear, lineWidth: 2)
+                .stroke(isCompleted ? Color.accent : Color.clear, lineWidth: 2)
         )
     }
     
@@ -240,7 +240,7 @@ struct EmptyGoalsView: View {
                     .fontWeight(.medium)
                     .padding(.horizontal, 20)
                     .padding(.vertical, 10)
-                    .background(Color.gbCoral)
+                    .background(Color.accent)
                     .foregroundColor(.gbDark)
                     .cornerRadius(20)
             }
@@ -262,7 +262,7 @@ struct SuggestedGoalCard: View {
         HStack(spacing: 12) {
             Image(systemName: suggestion.icon)
                 .font(DS.Typography.title)
-                .foregroundColor(.gbCoral)
+                .foregroundColor(.accent)
                 .frame(width: 40)
             
             VStack(alignment: .leading, spacing: 2) {
@@ -281,7 +281,7 @@ struct SuggestedGoalCard: View {
             Button(action: onAdd) {
                 Image(systemName: "plus.circle.fill")
                     .font(DS.Typography.title)
-                    .foregroundColor(.gbCoral)
+                    .foregroundColor(.accent)
             }
             .accessibilityLabel("Ajouter cet objectif")
         }
@@ -299,7 +299,7 @@ struct CompletedGoalBadge: View {
         VStack(spacing: 8) {
             ZStack {
                 Circle()
-                    .fill(Color.gbCoral.gradient)
+                    .fill(Color.accent.gradient)
                     .frame(width: 50, height: 50)
                 
                 Image(systemName: goal.icon)
@@ -365,7 +365,7 @@ struct AddGoalSheet: View {
                         addGoal()
                         dismiss()
                     }
-                    .foregroundColor(.gbCoral)
+                    .foregroundColor(.accent)
                     .fontWeight(.semibold)
                 }
             }

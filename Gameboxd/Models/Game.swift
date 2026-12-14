@@ -441,7 +441,7 @@ struct UserProfile: Codable {
     var needsUsernameSetup: Bool   // Show username setup after first social login
 
     // Personalisation
-    var themeHex: String?               // Profile colour; nil keeps the app's coral
+    var themeHex: String?               // Profile colour; nil keeps the app's volt
     var avatarKind: AvatarKind
     var avatarGameId: UUID?             // Game whose cover is the avatar
     var bannerGameId: UUID?             // Game whose art fills the top of the profile
@@ -469,15 +469,15 @@ struct UserProfile: Codable {
         }
     }
 
-    /// Colours the player can give their profile, coral first.
-    static let themePalette = ["F2553C", "FF9F0A", "FFD60A", "30D158", "64D2FF", "0A84FF", "BF5AF2", "FF375F"]
+    /// Colours the player can give their profile, the app's volt first.
+    static let themePalette = ["C6FF3D", "FF9F0A", "FFD60A", "30D158", "64D2FF", "0A84FF", "BF5AF2", "FF375F"]
 
     static func themeName(_ hex: String) -> String {
-        let names = ["Corail", "Orange", "Or", "Vert", "Ciel", "Bleu", "Violet", "Rose"]
+        let names = ["Volt", "Orange", "Or", "Vert", "Ciel", "Bleu", "Violet", "Rose"]
         return themePalette.firstIndex(of: hex).map { names[$0] } ?? "Couleur"
     }
 
-    var themeColor: Color { themeHex.map(Color.init(hex:)) ?? .gbCoral }
+    var themeColor: Color { themeHex.map(Color.init(hex:)) ?? .accent }
     
     init(
         username: String = "Gamer",

@@ -701,6 +701,7 @@ struct SimilarGamesShelf: View {
                             }
                             .buttonStyle(.plain)
                             .matchedTransitionSource(id: "similar-\(similar.id)", in: namespace)
+                            .rackScrollEffect()
                             .accessibilityLabel(similar.title)
                         }
                     }

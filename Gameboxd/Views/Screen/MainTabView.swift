@@ -40,7 +40,7 @@ struct MainTabView: View {
                 ProfileView()
             }
         }
-        .tint(.gbCoral)
+        .tint(.accent)
         .environment(\.selectTab) { tab in selectedTab = tab }
         .tabBarMinimizeBehavior(.onScrollDown)
         .modifier(SessionAccessoryModifier(isRunning: timerManager.isRunning, onStop: onStopSession))

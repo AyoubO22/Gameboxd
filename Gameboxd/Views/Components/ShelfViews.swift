@@ -34,32 +34,32 @@ enum Shelf {
     static let lastCaseLean: Double = 6
 
     /// Other screens tint their background with the shelf's wall.
-    static let wallTop = Color(hex: "161A1F")
+    static let wallTop = Color(hex: "14141C")
     /// The back panel of one bay, top to bottom: dark under the plank above, lit in the middle,
     /// darker again in the corner behind the cases' feet.
     static let wallStops: [Gradient.Stop] = [
-        .init(color: Color(hex: "07080A"), location: 0),
-        .init(color: Color(hex: "0C0E12"), location: 0.06),
-        .init(color: Color(hex: "13171C"), location: 0.2),
-        .init(color: Color(hex: "1A1F26"), location: 0.45),
-        .init(color: Color(hex: "171B21"), location: 0.8),
-        .init(color: Color(hex: "0F1216"), location: 1),
+        .init(color: Color(hex: "060609"), location: 0),
+        .init(color: Color(hex: "0A0A10"), location: 0.06),
+        .init(color: Color(hex: "111119"), location: 0.2),
+        .init(color: Color(hex: "181822"), location: 0.45),
+        .init(color: Color(hex: "15151E"), location: 0.8),
+        .init(color: Color(hex: "0A0A10"), location: 1),
     ]
     /// The plank's top, back (the crease with the wall) to front.
     static let plankTopStops: [Gradient.Stop] = [
-        .init(color: Color(hex: "15181D"), location: 0),
-        .init(color: Color(hex: "262B32"), location: 0.3),
-        .init(color: Color(hex: "3A414A"), location: 0.85),
-        .init(color: Color(hex: "4C5560"), location: 1),
+        .init(color: Color(hex: "14141C"), location: 0),
+        .init(color: Color(hex: "25252F"), location: 0.3),
+        .init(color: Color(hex: "383845"), location: 0.85),
+        .init(color: Color(hex: "4A4A5A"), location: 1),
     ]
     /// The plank's front edge, top to bottom: the rounded edge band catches the lamp, then falls dark.
     static let plankFrontStops: [Gradient.Stop] = [
-        .init(color: Color(hex: "5F6875"), location: 0),
-        .init(color: Color(hex: "3E4550"), location: 0.06),
-        .init(color: Color(hex: "313740"), location: 0.4),
-        .init(color: Color(hex: "262B32"), location: 0.85),
-        .init(color: Color(hex: "1B1F25"), location: 0.96),
-        .init(color: Color(hex: "0D0F12"), location: 1),
+        .init(color: Color(hex: "5E5E70"), location: 0),
+        .init(color: Color(hex: "3D3D4B"), location: 0.06),
+        .init(color: Color(hex: "30303C"), location: 0.4),
+        .init(color: Color(hex: "25252F"), location: 0.85),
+        .init(color: Color(hex: "1A1A23"), location: 0.96),
+        .init(color: Color(hex: "0B0B0F"), location: 1),
     ]
 
     /// FNV-1a over the title: unlike `hashValue` the same on every launch, so a game keeps its

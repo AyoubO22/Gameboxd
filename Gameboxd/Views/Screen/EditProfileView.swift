@@ -80,7 +80,8 @@ struct EditProfileView: View {
                                     .frame(width: 34, height: 34)
                                     .overlay {
                                         if isSelected {
-                                            Image(systemName: "checkmark").font(.system(size: 14, weight: .bold)).foregroundStyle(.white)
+                                            Image(systemName: "checkmark").font(.system(size: 14, weight: .bold))
+                                                .foregroundStyle(hex == UserProfile.themePalette[0] ? Color.gbDark : .white)
                                         }
                                     }
                                     .padding(4)
@@ -174,6 +175,7 @@ struct EditProfileView: View {
                     Label(showingSaved ? "Sauvegardé !" : "Enregistrer",
                           systemImage: showingSaved ? "checkmark.circle.fill" : "square.and.arrow.down")
                         .font(DS.Typography.headline)
+                        .foregroundStyle(draft.themeHex == nil && !showingSaved ? Color.gbDark : .white)
                         .frame(maxWidth: .infinity)
                         .frame(height: 50)
                 }
@@ -338,12 +340,12 @@ struct PlatformChip: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .background(isSelected ? Color.gbCoral.opacity(0.2) : Color.gbDark)
-            .foregroundColor(isSelected ? .gbCoral : .gray)
+            .background(isSelected ? Color.accent.opacity(0.2) : Color.gbDark)
+            .foregroundColor(isSelected ? .accent : .gray)
             .cornerRadius(20)
             .overlay(
                 RoundedRectangle(cornerRadius: 20)
-                    .stroke(isSelected ? Color.gbCoral : Color.gray.opacity(0.3), lineWidth: 1)
+                    .stroke(isSelected ? Color.accent : Color.gray.opacity(0.3), lineWidth: 1)
             )
         }
     }

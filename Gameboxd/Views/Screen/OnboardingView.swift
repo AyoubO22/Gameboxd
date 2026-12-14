@@ -87,7 +87,7 @@ struct OnboardingView: View {
             if choices.isEmpty {
                 Spacer()
                 if loading {
-                    ProgressView().tint(.gbCoral)
+                    ProgressView().tint(.accent)
                 } else {
                     Label("Pas de connexion pour l'instant. Tu ajouteras tes jeux plus tard.", systemImage: "wifi.slash")
                         .font(DS.Typography.body)
@@ -176,7 +176,7 @@ struct OnboardingView: View {
             if picked.isEmpty {
                 Image(systemName: "books.vertical.fill")
                     .font(.system(size: 72))
-                    .foregroundStyle(Color.gbCoral.gradient)
+                    .foregroundStyle(Color.accent.gradient)
             } else {
                 CaseFan(games: Array(picked.suffix(3)))
                     .frame(height: 220)
@@ -216,7 +216,7 @@ private struct CaseFan: View {
             if games.isEmpty {
                 Image(systemName: "gamecontroller.fill")
                     .font(.system(size: 80))
-                    .foregroundStyle(Color.gbCoral.gradient)
+                    .foregroundStyle(Color.accent.gradient)
             }
             ForEach(Array(games.enumerated()), id: \.element.id) { index, game in
                 let offset = Double(index) - Double(games.count - 1) / 2
@@ -266,7 +266,7 @@ private struct PickableCase: View {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.system(size: 30))
                             .symbolRenderingMode(.palette)
-                            .foregroundStyle(Color.white, Color.gbCoral)
+                            .foregroundStyle(Color.white, Color.accent)
                             .offset(x: 8, y: -8)
                             .scaleEffect(isPicked ? 1 : 0.2)
                             .opacity(isPicked ? 1 : 0)
@@ -321,7 +321,7 @@ private struct Hint: View {
         HStack(spacing: DS.Spacing.md) {
             Image(systemName: icon)
                 .font(.system(size: 20, weight: .semibold))
-                .foregroundStyle(Color.gbCoral)
+                .foregroundStyle(Color.accent)
                 .frame(width: 28)
             Text(text)
                 .font(DS.Typography.body)
@@ -341,11 +341,12 @@ private struct BigButton: View {
         Button(action: action) {
             Label(title, systemImage: icon)
                 .font(DS.Typography.headline)
+                .foregroundStyle(quiet ? Color.textPrimary : Color.gbDark)
                 .frame(maxWidth: .infinity)
                 .frame(height: 54)
         }
         .buttonStyle(.glassProminent)
-        .tint(quiet ? Color.gbSurface2 : Color.gbCoral)
+        .tint(quiet ? Color.gbSurface2 : Color.accent)
         .padding(.horizontal, DS.Spacing.xl)
     }
 }

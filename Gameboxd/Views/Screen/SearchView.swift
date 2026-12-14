@@ -28,7 +28,7 @@ struct SearchView: View {
                         Spacer()
                         ProgressView()
                             .scaleEffect(1.5)
-                            .tint(.gbCoral)
+                            .tint(.accent)
                         Text("Recherche en cours...")
                             .font(DS.Typography.body)
                             .foregroundColor(.textSecondary)
@@ -129,7 +129,7 @@ struct SearchEmptyStateView: View {
                                 .padding(.horizontal, 16)
                                 .padding(.vertical, 8)
                                 .background(Color.gbCard)
-                                .foregroundColor(.gbCoral)
+                                .foregroundColor(.accent)
                                 .cornerRadius(20)
                             }
                         }
@@ -256,8 +256,8 @@ struct SearchResultRow: View {
                         .font(DS.Typography.caption)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
-                        .background(Color.gbCoral.opacity(0.2))
-                        .foregroundColor(.gbCoral)
+                        .background(Color.accent.opacity(0.2))
+                        .foregroundColor(.accent)
                         .cornerRadius(6)
                     
                     // Year
@@ -292,7 +292,7 @@ struct SearchResultRow: View {
             VStack(spacing: 8) {
                 if isInLibrary {
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundColor(.gbCoral)
+                        .foregroundColor(.accent)
                         .font(DS.Typography.title)
                 }
                 

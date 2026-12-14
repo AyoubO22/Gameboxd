@@ -93,7 +93,7 @@ struct GameDetailView: View {
             guard justAdded != nil else { return }
             try? await Task.sleep(for: .seconds(2.2))
             guard !Task.isCancelled else { return }
-            withAnimation(.snappy) { justAdded = nil }
+            withAnimation(DS.Motion.snappy) { justAdded = nil }
         }
         .navigationBarTitleDisplayMode(.inline)
         .fullScreenCover(item: $openShot) { shot in
@@ -227,7 +227,7 @@ struct GameDetailView: View {
         game.status = status
         save()
         HapticManager.notification(.success)
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { justAdded = status }
+        withAnimation(DS.Motion.lively) { justAdded = status }
     }
 
     private func save() {
@@ -309,14 +309,21 @@ struct GameDetailHeader: View {
         .padding(.bottom, 12)
         .frame(maxWidth: .infinity)
         // The glow runs up under the glass navigation bar instead of stopping at its edge.
+        // The whole top of the page takes the cover's colour, as Apple Books and Spotify do
+        // with artwork: a wash that fades into the page, and a brighter halo behind the box.
         .background {
-            RadialGradient(
-                colors: [(glow ?? Shelf.wallTop).opacity(0.45), Color.gbDark],
-                center: .init(x: 0.5, y: 0.25),
-                startRadius: 10,
-                endRadius: 360
-            )
-            .animation(.easeOut(duration: 0.4), value: glow)
+            let tint = glow ?? Shelf.wallTop
+            ZStack {
+                LinearGradient(stops: [
+                    .init(color: tint.opacity(0.75), location: 0),
+                    .init(color: tint.opacity(0.35), location: 0.55),
+                    .init(color: Color.gbDark, location: 1),
+                ], startPoint: .top, endPoint: .bottom)
+                RadialGradient(colors: [tint.opacity(0.55), .clear],
+                               center: .init(x: 0.5, y: 0.3), startRadius: 0, endRadius: 260)
+                    .blendMode(.plusLighter)
+            }
+            .animation(.easeOut(duration: 0.5), value: glow)
             .ignoresSafeArea(edges: .top)
         }
         .task(id: game.artURL) {

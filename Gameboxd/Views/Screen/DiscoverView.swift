@@ -45,6 +45,7 @@ struct DiscoverView: View {
 
                     if let featured = store.trendingGames.first {
                         EndcapFeature(game: featured, namespace: aisle)
+                            .appearEffect(order: 0)
                     }
 
                     // Picked from your own tastes (genres, ratings), next to what's popular.
@@ -54,6 +55,7 @@ struct DiscoverView: View {
                     }
                     .buttonStyle(.plain)
                     .padding(.horizontal)
+                    .appearEffect(order: 1)
 
                     StoreShelf(title: "Tendances", subtitle: "Ce qui se joue en ce moment",
                                games: Array(store.trendingGames.dropFirst()), isLoading: store.isLoadingTrending,
@@ -61,12 +63,14 @@ struct DiscoverView: View {
                         // Ranks continue after the endcap's n° 1.
                         StoreSticker(text: "N° \(index + 2)")
                     }
+                    .appearEffect(order: 2)
 
                     StoreShelf(title: "Sorties récentes", subtitle: "Arrivés ces deux derniers mois",
                                games: store.newReleases, isLoading: store.isLoadingNewReleases,
                                namespace: aisle) { game, _ in
                         releaseSticker(game, tint: DS.Colors.success)
                     }
+                    .appearEffect(order: 3)
 
                     StoreShelf(title: "Les mieux notés", subtitle: "Plébiscités par la critique",
                                games: store.topRated, isLoading: store.isLoadingTopRated,
@@ -75,12 +79,14 @@ struct DiscoverView: View {
                             StoreSticker(text: "\(score)", tint: DS.Colors.score(score))
                         }
                     }
+                    .appearEffect(order: 4)
 
                     StoreShelf(title: "Bientôt", subtitle: "Les sorties des prochains mois",
                                games: store.upcomingGames, isLoading: store.isLoadingUpcoming,
                                namespace: aisle) { game, _ in
                         releaseSticker(game, tint: GameStatus.completed.color)
                     }
+                    .appearEffect(order: 5)
 
                     if let randomGame = randomPick {
                         BacklogSuggestion(game: randomGame, namespace: aisle)
@@ -90,8 +96,15 @@ struct DiscoverView: View {
                 .padding(.bottom, 90)
             }
             .background(
-                LinearGradient(colors: [Shelf.wallTop, Color.gbDark], startPoint: .top, endPoint: .center)
-                    .ignoresSafeArea()
+                ZStack(alignment: .top) {
+                    LinearGradient(colors: [Shelf.wallTop, Color.gbDark], startPoint: .top, endPoint: .center)
+                    // The shop's neon: the accent bleeding into the top of the aisle.
+                    RadialGradient(colors: [Color.accent.opacity(0.16), .clear],
+                                   center: .init(x: 0.15, y: 0), startRadius: 0, endRadius: 420)
+                    RadialGradient(colors: [Color.accentGlow.opacity(0.10), .clear],
+                                   center: .init(x: 0.95, y: 0.05), startRadius: 0, endRadius: 360)
+                }
+                .ignoresSafeArea()
             )
             .navigationTitle("Découvrir")
             .onAppear {
@@ -191,6 +204,7 @@ struct StoreShelf<Sticker: View>: View {
                             }
                             .buttonStyle(.plain)
                             .matchedTransitionSource(id: game.id, in: namespace)
+                            .rackScrollEffect()
                             .accessibilityLabel(game.title)
                         }
                     }

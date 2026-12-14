@@ -71,7 +71,7 @@ struct LinkedAccountsView: View {
         VStack(spacing: 12) {
             ZStack {
                 Circle()
-                    .fill(Color.gbCoral.gradient)
+                    .fill(Color.accent.gradient)
                     .frame(width: 80, height: 80)
                 
                 Image(systemName: "link.badge.plus")
@@ -166,10 +166,10 @@ struct LinkedAccountsView: View {
                     HStack {
                         Text("Voir les \(store.importedGames.count) jeux importés")
                             .font(DS.Typography.body)
-                            .foregroundColor(.gbCoral)
+                            .foregroundColor(.accent)
                         Image(systemName: "chevron.right")
                             .font(DS.Typography.caption)
-                            .foregroundColor(.gbCoral)
+                            .foregroundColor(.accent)
                     }
                     .padding()
                     .frame(maxWidth: .infinity)
@@ -233,7 +233,7 @@ struct ConnectedAccountCard: View {
                         
                         Image(systemName: "checkmark.seal.fill")
                             .font(DS.Typography.caption)
-                            .foregroundColor(.gbCoral)
+                            .foregroundColor(.accent)
                     }
                     
                     Text(account.platformUsername.isEmpty ? account.platformUserId : account.platformUsername)
@@ -254,7 +254,7 @@ struct ConnectedAccountCard: View {
                     Text("\(account.importedGameCount)")
                         .font(DS.Typography.title3)
                         .fontWeight(.bold)
-                        .foregroundColor(.gbCoral)
+                        .foregroundColor(.accent)
                     
                     Text("jeux")
                         .font(DS.Typography.micro)
@@ -271,7 +271,7 @@ struct ConnectedAccountCard: View {
                         if isSyncing {
                             ProgressView()
                                 .scaleEffect(0.8)
-                                .tint(.gbCoral)
+                                .tint(.accent)
                         } else {
                             Image(systemName: "arrow.triangle.2.circlepath")
                         }
@@ -281,7 +281,7 @@ struct ConnectedAccountCard: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
                     .background(Color.gbDark)
-                    .foregroundColor(.gbCoral)
+                    .foregroundColor(.accent)
                     .cornerRadius(10)
                 }
                 .disabled(isSyncing)
@@ -439,11 +439,11 @@ struct LinkPlatformSheet: View {
                         VStack(spacing: 12) {
                             Image(systemName: "checkmark.circle.fill")
                                 .font(.system(size: 50))
-                                .foregroundColor(.gbCoral)
+                                .foregroundColor(.accent)
                             
                             Text("Compte lié avec succès !")
                                 .font(DS.Typography.headline)
-                                .foregroundColor(.gbCoral)
+                                .foregroundColor(.accent)
                         }
                         .padding()
                     }
@@ -466,7 +466,7 @@ struct LinkPlatformSheet: View {
                             .fontWeight(.semibold)
                             .frame(maxWidth: .infinity)
                             .padding()
-                            .background(linkSuccess ? Color.green : Color.gbCoral)
+                            .background(linkSuccess ? Color.green : Color.accent)
                             .foregroundColor(.black)
                             .cornerRadius(14)
                         }
@@ -482,7 +482,7 @@ struct LinkPlatformSheet: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Fermer") { dismiss() }
-                        .foregroundColor(.gbCoral)
+                        .foregroundColor(.accent)
                 }
             }
         }
@@ -526,7 +526,7 @@ struct LinkPlatformSheet: View {
 
                     Button("Ouvrir la page du code") { openURL(PlayStationConfig.npssoURL) }
                         .font(DS.Typography.caption)
-                        .foregroundColor(.gbCoral)
+                        .foregroundColor(.accent)
 
                     SecureField("Code NPSSO", text: $npsso)
                         .textFieldStyle(.plain)
@@ -544,7 +544,7 @@ struct LinkPlatformSheet: View {
                             .fontWeight(.semibold)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
-                            .background(Color.gbCoral)
+                            .background(Color.accent)
                             .foregroundColor(.black)
                             .cornerRadius(12)
                     }
@@ -675,7 +675,7 @@ struct ImportedGameRow: View {
             
             if game.isImportedToLibrary {
                 Image(systemName: "checkmark.circle.fill")
-                    .foregroundColor(.gbCoral)
+                    .foregroundColor(.accent)
             } else {
                 Button(action: onImport) {
                     Text("Ajouter")
@@ -683,8 +683,8 @@ struct ImportedGameRow: View {
                         .fontWeight(.medium)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
-                        .background(Color.gbCoral.opacity(0.2))
-                        .foregroundColor(.gbCoral)
+                        .background(Color.accent.opacity(0.2))
+                        .foregroundColor(.accent)
                         .cornerRadius(8)
                 }
             }
@@ -763,7 +763,7 @@ struct AllImportedGamesView: View {
                     Button("Tout ajouter") {
                         store.addImportedGamesToLibrary(store.importableGames(platform: selectedPlatform))
                     }
-                    .foregroundColor(.gbCoral)
+                    .foregroundColor(.accent)
                 }
             }
         }
@@ -787,7 +787,7 @@ private struct AddAllImportedButton: View {
                 .font(DS.Typography.body)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
-                .background(Color.gbCoral)
+                .background(Color.accent)
                 .foregroundColor(.black)
                 .cornerRadius(12)
             }
@@ -808,12 +808,12 @@ private struct LinkedAccountsFilterChip: View {
                 .fontWeight(.medium)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
-                .background(isSelected ? Color.gbCoral.opacity(0.2) : Color.gbCard)
-                .foregroundColor(isSelected ? .gbCoral : .gray)
+                .background(isSelected ? Color.accent.opacity(0.2) : Color.gbCard)
+                .foregroundColor(isSelected ? .accent : .gray)
                 .cornerRadius(20)
                 .overlay(
                     RoundedRectangle(cornerRadius: 20)
-                        .stroke(isSelected ? Color.gbCoral : Color.clear, lineWidth: 1)
+                        .stroke(isSelected ? Color.accent : Color.clear, lineWidth: 1)
                 )
         }
     }

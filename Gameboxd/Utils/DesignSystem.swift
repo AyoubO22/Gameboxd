@@ -84,6 +84,17 @@ enum DS {
         static var overline: Font { text(12, weight: .bold, relativeTo: .caption2) }
     }
 
+    // MARK: - Motion
+    // One feel everywhere: quick and lively, settling without wobble.
+    enum Motion {
+        /// Taps, selections, toggles.
+        static let snappy = Animation.spring(response: 0.3, dampingFraction: 0.82)
+        /// Things arriving: confirmations, sections fading in.
+        static let lively = Animation.spring(response: 0.45, dampingFraction: 0.72)
+        /// Gap between sections appearing one after another.
+        static let stagger: Double = 0.06
+    }
+
     // MARK: - Semantic Colors
     enum Colors {
         static let success = Color(hex: "3DDC84")   // vert « En cours »
@@ -109,8 +120,47 @@ struct CardStyle: ViewModifier {
             .clipShape(RoundedRectangle(cornerRadius: DS.Radius.md, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: DS.Radius.md, style: .continuous)
-                    .stroke(Color.gbBorder, lineWidth: 1)
+                    .stroke(LinearGradient.edgeLight, lineWidth: 1)
             )
+    }
+}
+
+extension LinearGradient {
+    /// A surface's rim catching light from above: brighter on top, fading to a hairline.
+    static let edgeLight = LinearGradient(colors: [.white.opacity(0.14), .white.opacity(0.04)],
+                                          startPoint: .top, endPoint: .bottom)
+    /// The accent with its second voice: selected pills, progress, glows.
+    static let accentSheen = LinearGradient(colors: [.accent, .accentGlow],
+                                            startPoint: .topLeading, endPoint: .bottomTrailing)
+}
+
+/// Sections slide up and fade in one after another on first display, then stay put.
+struct AppearEffect: ViewModifier {
+    let order: Int
+    @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(shown || reduceMotion ? 1 : 0)
+            .offset(y: shown || reduceMotion ? 0 : 18)
+            .onAppear {
+                guard !shown else { return }
+                withAnimation(DS.Motion.lively.delay(Double(order) * DS.Motion.stagger)) { shown = true }
+            }
+    }
+}
+
+/// Cases in a horizontal rack turn and shrink a little as they leave the edges,
+/// like boxes in a bin seen from the aisle.
+struct RackScrollEffect: ViewModifier {
+    func body(content: Content) -> some View {
+        content.scrollTransition(.interactive, axis: .horizontal) { view, phase in
+            view
+                .scaleEffect(phase.isIdentity ? 1 : 0.9, anchor: .bottom)
+                .opacity(phase.isIdentity ? 1 : 0.6)
+                .rotation3DEffect(.degrees(phase.value * -14), axis: (x: 0, y: 1, z: 0), perspective: 0.6)
+        }
     }
 }
 
@@ -119,14 +169,25 @@ struct CardStyle: ViewModifier {
 struct PressableCardStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
+            .scaleEffect(configuration.isPressed ? 0.96 : 1)
+            .brightness(configuration.isPressed ? -0.06 : 0)
+            .animation(DS.Motion.snappy, value: configuration.isPressed)
     }
 }
 
 extension View {
     func cardStyle() -> some View {
         modifier(CardStyle())
+    }
+
+    /// Fade-and-rise on first display; `order` staggers sections down a screen.
+    func appearEffect(order: Int = 0) -> some View {
+        modifier(AppearEffect(order: order))
+    }
+
+    /// For each case in a horizontal shelf.
+    func rackScrollEffect() -> some View {
+        modifier(RackScrollEffect())
     }
 }
 
@@ -198,11 +259,12 @@ struct EmptyState: View {
                 Button(action: action) {
                     Label(actionTitle, systemImage: actionIcon)
                         .font(DS.Typography.headline)
+                        .foregroundStyle(Color.gbDark)
                         .padding(.horizontal, DS.Spacing.md)
                         .frame(height: 44)
                 }
                 .buttonStyle(.glassProminent)
-                .tint(.gbCoral)
+                .tint(.accent)
                 .padding(.top, DS.Spacing.xs)
             }
 
@@ -275,7 +337,7 @@ struct MetricCard: View {
         .clipShape(RoundedRectangle(cornerRadius: DS.Radius.md, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: DS.Radius.md, style: .continuous)
-                .stroke(Color.gbBorder, lineWidth: 1)
+                .stroke(LinearGradient.edgeLight, lineWidth: 1)
         )
     }
 }
@@ -296,7 +358,7 @@ struct PrimaryButton: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, DS.Spacing.md)
-            .background(Color.accent)
+            .background(LinearGradient.accentSheen)
             .foregroundStyle(Color.gbDark)
             .clipShape(RoundedRectangle(cornerRadius: DS.Radius.md, style: .continuous))
         }
@@ -319,7 +381,7 @@ struct PillSegmentedControl<T: Hashable>: View {
                 ForEach(options, id: \.self) { option in
                     let isSelected = option == selection
                     Button(action: {
-                        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                        withAnimation(DS.Motion.snappy) {
                             selection = option
                         }
                     }) {
@@ -331,7 +393,7 @@ struct PillSegmentedControl<T: Hashable>: View {
                             .background {
                                 if isSelected {
                                     Capsule()
-                                        .fill(Color.accent)
+                                        .fill(LinearGradient.accentSheen)
                                         .matchedGeometryEffect(id: "pillSegment", in: namespace)
                                 } else {
                                     Capsule()

@@ -80,7 +80,7 @@ struct AchievementsView: View {
                     
                     // Toggle
                     Toggle("Débloqués uniquement", isOn: $showingUnlockedOnly)
-                        .toggleStyle(SwitchToggleStyle(tint: .gbCoral))
+                        .toggleStyle(SwitchToggleStyle(tint: .accent))
                         .padding(.horizontal)
                         .foregroundColor(.textPrimary)
                 }
@@ -116,7 +116,7 @@ struct AchievementProgressHeader: View {
             // Trophy Icon
             ZStack {
                 Circle()
-                    .fill(Color.gbCoral.gradient)
+                    .fill(Color.accent.gradient)
                     .frame(width: 80, height: 80)
                 
                 Image(systemName: "trophy.fill")
@@ -141,7 +141,7 @@ struct AchievementProgressHeader: View {
                         .frame(height: 12)
                     
                     RoundedRectangle(cornerRadius: 10)
-                        .fill(Color.gbCoral.gradient)
+                        .fill(Color.accent.gradient)
                         .frame(width: geometry.size.width * progress, height: 12)
                 }
             }
@@ -150,7 +150,7 @@ struct AchievementProgressHeader: View {
             
             Text("\(Int(progress * 100))%")
                 .font(DS.Typography.caption)
-                .foregroundColor(.gbCoral)
+                .foregroundColor(.accent)
         }
         .padding()
         .background(Color.gbCard)
@@ -238,7 +238,7 @@ struct CategoryFilterButton: View {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
-            .background(isSelected ? Color.gbCoral : Color.gbCard)
+            .background(isSelected ? Color.accent : Color.gbCard)
             .foregroundColor(isSelected ? .gbDark : .gray)
             .cornerRadius(20)
         }
@@ -404,7 +404,7 @@ struct AchievementDetailSheet: View {
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
                     .background(Color.gbCard)
-                    .foregroundColor(.gbCoral)
+                    .foregroundColor(.accent)
                     .cornerRadius(20)
                 
                 // Description
@@ -451,7 +451,7 @@ struct AchievementDetailSheet: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Fermer") { dismiss() }
-                        .foregroundColor(.gbCoral)
+                        .foregroundColor(.accent)
                 }
             }
         }

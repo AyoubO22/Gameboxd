@@ -39,13 +39,13 @@ struct AuthView: View {
                     VStack(spacing: 16) {
                         ZStack {
                             Circle()
-                                .fill(Color.gbCoral.gradient)
+                                .fill(Color.accent.gradient)
                                 .frame(width: 110, height: 110)
                             Image(systemName: "gamecontroller.fill")
                                 .font(.system(size: 46))
                                 .foregroundColor(.gbDark)
                         }
-                        .shadow(color: .gbCoral.opacity(0.4), radius: 20)
+                        .shadow(color: .accent.opacity(0.4), radius: 20)
 
                         Text("Gameboxd")
                             .font(DS.Typography.display(44))
@@ -96,7 +96,7 @@ struct AuthView: View {
                         }
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.gbCoral)
+                        .background(Color.accent)
                         .foregroundColor(.gbDark)
                         .cornerRadius(12)
                     }

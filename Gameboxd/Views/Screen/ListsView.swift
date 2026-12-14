@@ -48,7 +48,7 @@ struct ListsView: View {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(action: { showingCreateList = true }) {
                         Image(systemName: "plus.circle.fill")
-                            .foregroundColor(.gbCoral)
+                            .foregroundColor(.accent)
                     }
                     .accessibilityLabel("Créer une liste")
                 }
@@ -213,7 +213,7 @@ struct ListDetailView: View {
                             .accessibilityLabel("Ajouter un jeu à la liste")
                             .padding(.horizontal, 20)
                             .padding(.vertical, 10)
-                            .background(Color.gbCoral)
+                            .background(Color.accent)
                             .foregroundColor(.gbDark)
                             .cornerRadius(20)
                         }
@@ -249,7 +249,7 @@ struct ListDetailView: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button(action: { showingAddGame = true }) {
                     Image(systemName: "plus")
-                        .foregroundColor(.gbCoral)
+                        .foregroundColor(.accent)
                 }
             }
         }
@@ -342,7 +342,7 @@ struct CreateListView: View {
                         saveList()
                     }
                     .disabled(name.isEmpty)
-                    .foregroundColor(name.isEmpty ? .gray : .gbCoral)
+                    .foregroundColor(name.isEmpty ? .gray : .accent)
                 }
             }
             .onAppear {
@@ -432,7 +432,7 @@ struct AddGameToListView: View {
                         Spacer()
                         
                         Image(systemName: "plus.circle")
-                            .foregroundColor(.gbCoral)
+                            .foregroundColor(.accent)
                     }
                 }
             }
@@ -445,7 +445,7 @@ struct AddGameToListView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Terminé") { dismiss() }
-                        .foregroundColor(.gbCoral)
+                        .foregroundColor(.accent)
                 }
             }
         }

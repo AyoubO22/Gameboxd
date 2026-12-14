@@ -176,7 +176,7 @@ struct ChartTypeButton: View {
                 .fontWeight(selected == type ? .semibold : .regular)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
-                .background(selected == type ? Color.gbCoral : Color.gbCard)
+                .background(selected == type ? Color.accent : Color.gbCard)
                 .foregroundColor(selected == type ? .gbDark : .gray)
                 .cornerRadius(20)
         }
@@ -271,7 +271,7 @@ struct GamesPerMonthChart: View {
                 x: .value("Mois", item.month),
                 y: .value("Jeux", item.count)
             )
-            .foregroundStyle(Color.gbCoral.gradient)
+            .foregroundStyle(Color.accent.gradient)
             .cornerRadius(4)
         }
         .frame(height: 200)
@@ -436,7 +436,7 @@ struct RatingChart: View {
         case 2: return .orange
         case 3: return .yellow
         case 4: return .green
-        case 5: return .gbCoral
+        case 5: return .accent
         default: return .gray
         }
     }

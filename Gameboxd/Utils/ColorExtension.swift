@@ -13,7 +13,7 @@ extension Color {
     static let gbTextSecondary = Color(hex: "A3A3B5")
 
     // MARK: - Semantic Design System Colors
-    static let accent = Color.gbVolt
+    // `Color.accent` is generated from AccentColor.colorset (volt C6FF3D).
     /// Second voice of the accent, only in gradients (glows, the selected pill's sheen).
     static let accentGlow = Color(hex: "5CF2B4")
     static let textPrimary = Color(hex: "F5F5FA")

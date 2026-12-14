@@ -292,7 +292,7 @@ struct GameDetailHeader: View {
 
             VStack(spacing: 6) {
                 Text(game.title)
-                    .font(DS.Typography.display(40))
+                    .font(DS.Typography.display(28))
                     .foregroundStyle(Color.textPrimary)
                     .multilineTextAlignment(.center)
 

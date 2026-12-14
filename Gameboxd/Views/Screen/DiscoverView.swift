@@ -237,6 +237,9 @@ struct EndcapFeature: View {
             .clipped()
             .overlay(LinearGradient(colors: [.clear, Color.gbDark.opacity(0.55), Color.gbDark],
                                     startPoint: .top, endPoint: .bottom))
+            // No hard edge under the title: the artwork fades in from the page.
+            .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.35)],
+                                 startPoint: .top, endPoint: .bottom))
 
             HStack(alignment: .bottom, spacing: DS.Spacing.md) {
                 NavigationLink {

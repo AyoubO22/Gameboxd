@@ -86,16 +86,6 @@ struct ShelfPlank: View {
     var body: some View {
         LinearGradient(stops: Shelf.plankFrontStops, startPoint: .top, endPoint: .bottom)
             .frame(height: Shelf.plankFront)
-            // An LED strip under the front edge, like a gaming setup's shelf: a thin lit line
-            // and its glow on the wall below.
-            .overlay(alignment: .bottom) {
-                Rectangle()
-                    .fill(LinearGradient(colors: [.accent.opacity(0.0), .accent, .accentGlow, .accentGlow.opacity(0.0)],
-                                         startPoint: .leading, endPoint: .trailing))
-                    .frame(height: 1.5)
-                    .shadow(color: .accent.opacity(0.9), radius: 4)
-                    .shadow(color: .accentGlow.opacity(0.5), radius: 12, y: 6)
-            }
             .background(alignment: .bottom) {
                 LinearGradient(colors: [.black.opacity(0.5), .clear], startPoint: .top, endPoint: .bottom)
                     .frame(height: 14)

@@ -21,6 +21,8 @@ struct GameDetailView: View {
     @State private var similarGames: [Game] = []
     @State private var isLoadingSimilar = false
     @State private var openShot: ShotIndex?
+    /// Set when the game was just added from this page: shows the "Ajouté" confirmation.
+    @State private var justAdded: GameStatus?
     @Namespace private var pageNamespace
 
     /// Which screenshot the full-screen viewer opens on.
@@ -78,6 +80,20 @@ struct GameDetailView: View {
         #endif
         }
         .background(Color.gbDark.ignoresSafeArea())
+        // Adding is confirmed where the eye already is, then gets out of the way.
+        .overlay(alignment: .top) {
+            if let status = justAdded {
+                AddedConfirmation(status: status)
+                    .padding(.top, DS.Spacing.xs)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .task(id: justAdded) {
+            guard justAdded != nil else { return }
+            try? await Task.sleep(for: .seconds(2.2))
+            guard !Task.isCancelled else { return }
+            withAnimation(.snappy) { justAdded = nil }
+        }
         .navigationBarTitleDisplayMode(.inline)
         .fullScreenCover(item: $openShot) { shot in
             ScreenshotViewer(urls: game.screenshotURLs.compactMap(URL.init(string:)), index: shot.id)
@@ -210,6 +226,7 @@ struct GameDetailView: View {
         game.status = status
         save()
         HapticManager.notification(.success)
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { justAdded = status }
     }
 
     private func save() {
@@ -280,6 +297,8 @@ struct GameDetailHeader: View {
                         .font(DS.Typography.body)
                         .foregroundStyle(Color.textSecondary)
                 }
+
+                GameFactLine(game: game)
 
                 PlatformPicker(platform: $game.platform)
             }
@@ -395,6 +414,72 @@ struct AddToListSheet: View {
             genres: ["Action", "Adventure"]
         ))
         .environment(GameStore())
+    }
+}
+
+// MARK: - Facts at a glance
+
+/// One line under the title: critics' score, genres, length. What decides "do I want
+/// this?" before scrolling to "À propos". Empty parts are left out; nothing if all are.
+struct GameFactLine: View {
+    let game: Game
+
+    private var details: String {
+        var parts = Array(game.genres.prefix(2))
+        if let hours = game.estimatedPlaytime, hours > 0 { parts.append("≈ \(hours) h") }
+        return parts.joined(separator: " · ")
+    }
+
+    var body: some View {
+        if game.metacriticScore != nil || !details.isEmpty {
+            HStack(spacing: DS.Spacing.xs) {
+                if let score = game.metacriticScore {
+                    Text("\(score)")
+                        .font(DS.Typography.text(12, weight: .bold, relativeTo: .caption))
+                        .monospacedDigit()
+                        .foregroundStyle(Color.gbDark)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(DS.Colors.score(score), in: RoundedRectangle(cornerRadius: 4, style: .continuous))
+                        .accessibilityLabel("Metacritic \(score)")
+                }
+                if !details.isEmpty {
+                    Text(details)
+                        .font(DS.Typography.caption)
+                        .foregroundStyle(Color.textSecondary)
+                        .lineLimit(1)
+                }
+            }
+            .accessibilityElement(children: .combine)
+        }
+    }
+}
+
+// MARK: - Added confirmation
+
+/// "Ajouté · À jouer": a glass capsule that drops in under the navigation bar
+/// after "Où le ranges-tu ?", so the tap visibly did something.
+struct AddedConfirmation: View {
+    let status: GameStatus
+
+    var body: some View {
+        HStack(spacing: DS.Spacing.xs) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(DS.Typography.headline)
+                .foregroundStyle(status.color)
+                .symbolEffect(.bounce, value: status)
+            Text("Ajouté à ta collection")
+                .font(DS.Typography.bodyMedium)
+                .foregroundStyle(Color.textPrimary)
+            Text("· \(status.rawValue)")
+                .font(DS.Typography.body)
+                .foregroundStyle(Color.textSecondary)
+        }
+        .padding(.horizontal, DS.Spacing.md)
+        .padding(.vertical, DS.Spacing.sm)
+        .glassEffect(.regular, in: Capsule())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isStaticText)
     }
 }
 

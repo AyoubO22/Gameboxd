@@ -21,6 +21,8 @@ struct LibraryView: View {
     @State private var showingDeleteConfirm = false
     @State private var showingComparison = false
     @State private var searchText = ""
+    /// The shelf's status chips: nil shows every bay.
+    @State private var shelfStatus: GameStatus? = nil
     
     // Advanced Filters
     @State private var selectedPlatform: String? = nil
@@ -89,7 +91,7 @@ struct LibraryView: View {
 
     /// The shelf shows every status, grouped by plank; advanced filters and sort still apply.
     var shelfGames: [Game] {
-        filteredAndSorted(store.myGames)
+        filteredAndSorted(store.myGames.filter { shelfStatus == nil || $0.status == shelfStatus })
     }
 
     private func filteredAndSorted(_ games: [Game]) -> [Game] {
@@ -159,6 +161,12 @@ struct LibraryView: View {
                         .transition(.move(edge: .top).combined(with: .opacity))
                 }
                 
+                // Status chips under the title, one tap to a single bay (chip rows above
+                // carousels in the Inspicado library: ChatGPT's GPT store, Google Play).
+                if viewStyle == .shelf && !store.myGames.isEmpty {
+                    StatusChipBar(selection: $shelfStatus) { store.gamesCount(for: $0) }
+                }
+
                 // Barre de filtres avec compteur (the shelf groups by status itself)
                 if viewStyle != .shelf {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -223,17 +231,21 @@ struct LibraryView: View {
                                    actionTitle: "Ajouter un jeu", actionIcon: "plus", action: { selectTab(2) })
                             .frame(minHeight: 420)
                     } else if viewStyle == .shelf {
-                        TipView(ShelfTip())
-                            .tipBackground(Color.gbCard)
-                            .padding(.horizontal, DS.Spacing.md)
-                            .padding(.top, DS.Spacing.sm)
                         ShelfLibrary(games: games, namespace: shelfNamespace) { game in
                             GameContextMenu(game: game) { g in
                                 gameToDelete = g
                                 showingDeleteConfirm = true
                             }
                         }
-                        .padding(.top, DS.Spacing.sm)
+                        // The hint floats over the first shelf, pointing at the cases, instead of
+                        // a banner pushing them down (coach marks in the Inspicado library:
+                        // TikTok's hand over the content, YouTube's small pointing bubble).
+                        .overlay(alignment: .top) {
+                            CoachMark(tip: ShelfTip(), icon: "hand.tap.fill", title: "Touche un boîtier",
+                                      subtitle: "Reste appuyé pour les raccourcis")
+                                .padding(.top, 44)
+                        }
+                        .padding(.top, DS.Spacing.xs)
                         .padding(.bottom, 110)
                     } else if games.isEmpty {
                         EmptyStateView(status: selectedFilter)
@@ -294,15 +306,13 @@ struct LibraryView: View {
             // hand-made buttons above the covers.
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button(action: { showingAdvancedFilters = true }) {
-                        Image(systemName: activeFiltersCount > 0
-                              ? "line.3.horizontal.decrease.circle.fill"
-                              : "line.3.horizontal.decrease.circle")
-                            .foregroundStyle(activeFiltersCount > 0 ? Color.accent : Color.textPrimary)
-                    }
-                    .accessibilityLabel(activeFiltersCount > 0 ? "Filtres, \(activeFiltersCount) actifs" : "Filtres")
-
+                    // One control for display, sort and filters (was two buttons side by side).
                     Menu {
+                        Button { showingAdvancedFilters = true } label: {
+                            Label(activeFiltersCount > 0 ? "Filtres (\(activeFiltersCount) actifs)" : "Filtres…",
+                                  systemImage: "line.3.horizontal.decrease")
+                        }
+
                         Picker("Affichage", selection: $viewStyle.animation(.snappy)) {
                             ForEach(ViewStyle.allCases, id: \.self) { style in
                                 Label(style.label, systemImage: style.icon).tag(style)
@@ -333,10 +343,10 @@ struct LibraryView: View {
                         }
                         .disabled(store.myGames.count < 2)
                     } label: {
-                        Image(systemName: viewStyle.icon)
-                            .foregroundStyle(Color.textPrimary)
+                        Image(systemName: "slider.horizontal.3")
+                            .foregroundStyle(activeFiltersCount > 0 ? Color.accent : Color.textPrimary)
                     }
-                    .accessibilityLabel("Affichage et tri")
+                    .accessibilityLabel(activeFiltersCount > 0 ? "Affichage, tri et filtres, \(activeFiltersCount) actifs" : "Affichage, tri et filtres")
                 }
             }
             .sheet(isPresented: $showingComparison) {
@@ -551,6 +561,135 @@ struct FilterButton: View {
             )
         }
         .accessibilityLabel("\(status.rawValue), \(count) jeux")
+    }
+}
+
+// MARK: - Status chips
+
+/// "Tout · En cours 3 · À jouer 10 …": glass capsules, the selected one lit with the
+/// accent gradient and sliding from chip to chip.
+struct StatusChipBar: View {
+    @Binding var selection: GameStatus?
+    let count: (GameStatus) -> Int
+    @Namespace private var chips
+
+    private let statuses: [GameStatus] = [.playing, .wantToPlay, .completed, .platinum, .shelved]
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: DS.Spacing.xs) {
+                chip(nil, label: "Tout", icon: "square.stack.3d.up.fill")
+                ForEach(statuses, id: \.self) { status in
+                    if count(status) > 0 {
+                        chip(status, label: status.rawValue, icon: status.icon, count: count(status))
+                    }
+                }
+            }
+            .padding(.horizontal)
+            .padding(.vertical, DS.Spacing.xs)
+        }
+        .sensoryFeedback(.selection, trigger: selection)
+    }
+
+    private func chip(_ status: GameStatus?, label: String, icon: String, count: Int? = nil) -> some View {
+        let selected = selection == status
+        return Button {
+            withAnimation(DS.Motion.snappy) { selection = status }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: icon).font(DS.Typography.caption)
+                Text(label).font(DS.Typography.bodyMedium)
+                if let count {
+                    Text("\(count)")
+                        .font(DS.Typography.label.monospacedDigit())
+                        .opacity(0.7)
+                }
+            }
+            .foregroundStyle(selected ? Color.gbDark : Color.textPrimary)
+            .padding(.horizontal, DS.Spacing.sm)
+            .padding(.vertical, DS.Spacing.xs)
+            .background {
+                if selected {
+                    Capsule().fill(LinearGradient.accentSheen)
+                        .matchedGeometryEffect(id: "chip", in: chips)
+                        .shadow(color: .accent.opacity(0.45), radius: 10, y: 2)
+                }
+            }
+            .glassEffect(selected ? .identity : .regular, in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(count.map { "\(label), \($0) jeux" } ?? label)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+// MARK: - Coach mark
+
+/// A first-launch hint that floats over what it explains: a small glass bubble with a
+/// gesture icon and a pointer, instead of a banner pushing the content around. TipKit still
+/// decides when it shows (once) and remembers when it's closed.
+struct CoachMark<T: Tip>: View {
+    let tip: T
+    let icon: String
+    let title: String
+    let subtitle: String
+    /// Where the pointer goes: under the bubble (the thing is below) or above it.
+    var pointsDown = true
+    @State private var isShown = false
+
+    var body: some View {
+        Group {
+            if isShown {
+                VStack(spacing: 0) {
+                    if !pointsDown { pointer(rotated: true) }
+                    HStack(spacing: DS.Spacing.sm) {
+                        Image(systemName: icon)
+                            .font(DS.Typography.title3)
+                            .foregroundStyle(Color.accent)
+                            .symbolEffect(.breathe.pulse, isActive: isShown)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(title)
+                                .font(DS.Typography.bodyMedium)
+                                .foregroundStyle(Color.textPrimary)
+                            Text(subtitle)
+                                .font(DS.Typography.caption)
+                                .foregroundStyle(Color.textSecondary)
+                        }
+                        Button {
+                            tip.invalidate(reason: .tipClosed)
+                        } label: {
+                            Image(systemName: "xmark")
+                                .font(DS.Typography.caption.weight(.bold))
+                                .foregroundStyle(Color.textSecondary)
+                                .frame(width: 28, height: 28)
+                        }
+                        .accessibilityLabel("Fermer l'astuce")
+                    }
+                    .padding(.leading, DS.Spacing.md)
+                    .padding(.trailing, DS.Spacing.xs)
+                    .padding(.vertical, DS.Spacing.sm)
+                    .glassEffect(.regular, in: Capsule())
+                    if pointsDown { pointer(rotated: false) }
+                }
+                .shadow(color: .black.opacity(0.4), radius: 16, y: 8)
+                .transition(.scale(scale: 0.85, anchor: pointsDown ? .bottom : .top).combined(with: .opacity))
+            }
+        }
+        .animation(DS.Motion.lively, value: isShown)
+        .task {
+            for await shouldDisplay in tip.shouldDisplayUpdates {
+                isShown = shouldDisplay
+            }
+        }
+    }
+
+    private func pointer(rotated: Bool) -> some View {
+        Image(systemName: "arrowtriangle.down.fill")
+            .font(.system(size: 12))
+            .foregroundStyle(.ultraThinMaterial)
+            .rotationEffect(.degrees(rotated ? 180 : 0))
+            .offset(y: rotated ? 2 : -2)
+            .accessibilityHidden(true)
     }
 }
 

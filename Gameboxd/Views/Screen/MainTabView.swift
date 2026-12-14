@@ -17,27 +17,39 @@ struct MainTabView: View {
 
     var body: some View {
         // No opaque tab bar background: on iOS 26 the bar is a floating glass capsule
-        // and the covers scroll underneath it.
+        // and the covers scroll underneath it. Icons only, as in the Inspicado library's
+        // media apps (Instagram, TikTok): a slimmer bar, more room for the covers; the
+        // names stay for VoiceOver.
         TabView(selection: $selectedTab) {
-            Tab("Collection", systemImage: "square.grid.2x2.fill", value: 0) {
+            Tab(value: 0) {
                 LibraryView()
+            } label: {
+                Label("Collection", systemImage: "books.vertical.fill").labelStyle(.iconOnly)
             }
 
-            Tab("Découvrir", systemImage: "sparkles", value: 1) {
+            Tab(value: 1) {
                 DiscoverView()
+            } label: {
+                Label("Découvrir", systemImage: "sparkles").labelStyle(.iconOnly)
             }
 
-            Tab("Recherche", systemImage: "magnifyingglass", value: 2) {
+            Tab(value: 2) {
                 SearchView()
+            } label: {
+                Label("Recherche", systemImage: "magnifyingglass").labelStyle(.iconOnly)
             }
 
-            Tab("Journal", systemImage: "book.fill", value: 3) {
+            Tab(value: 3) {
                 DiaryView()
+            } label: {
+                Label("Journal", systemImage: "calendar").labelStyle(.iconOnly)
             }
 
             // Profile stays at the far right (no search role: it would detach search there).
-            Tab("Profil", systemImage: "person.fill", value: 4) {
+            Tab(value: 4) {
                 ProfileView()
+            } label: {
+                Label("Profil", systemImage: "person.crop.circle.fill").labelStyle(.iconOnly)
             }
         }
         .tint(.accent)

@@ -281,11 +281,14 @@ struct GameDetailHeader: View {
                 .simultaneousGesture(DragGesture(minimumDistance: 2).onEnded { _ in
                     SpinCaseTip().invalidate(reason: .actionPerformed)
                 })
+                // Floats at the box's foot, pointing up at it, over its own small area only,
+                // so the rest of the box still spins.
+                .overlay(alignment: .bottom) {
+                    CoachMark(tip: SpinCaseTip(), icon: "hand.draw.fill", title: "Fais tourner le boîtier",
+                              subtitle: "Glisse ton doigt dessus", pointsDown: false)
+                        .offset(y: 36)
+                }
 
-            // Inline rather than a popover: a popover over the 3D box got in the way of spinning it.
-            TipView(SpinCaseTip())
-                .tipBackground(Color.gbCard)
-                .padding(.horizontal)
 
             VStack(spacing: 6) {
                 Text(game.title)

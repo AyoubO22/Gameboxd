@@ -86,6 +86,16 @@ struct ShelfPlank: View {
     var body: some View {
         LinearGradient(stops: Shelf.plankFrontStops, startPoint: .top, endPoint: .bottom)
             .frame(height: Shelf.plankFront)
+            // An LED strip under the front edge, like a gaming setup's shelf: a thin lit line
+            // and its glow on the wall below.
+            .overlay(alignment: .bottom) {
+                Rectangle()
+                    .fill(LinearGradient(colors: [.accent.opacity(0.0), .accent, .accentGlow, .accentGlow.opacity(0.0)],
+                                         startPoint: .leading, endPoint: .trailing))
+                    .frame(height: 1.5)
+                    .shadow(color: .accent.opacity(0.9), radius: 4)
+                    .shadow(color: .accentGlow.opacity(0.5), radius: 12, y: 6)
+            }
             .background(alignment: .bottom) {
                 LinearGradient(colors: [.black.opacity(0.5), .clear], startPoint: .top, endPoint: .bottom)
                     .frame(height: 14)
@@ -154,13 +164,20 @@ extension View {
     }
 }
 
-/// The small title above a shelf, like a label pinned to the plank.
+/// The title above a shelf: a lit tab in the bay's status colour, the name in poster
+/// capitals, the count in a chip (carousel headers in the Inspicado library, e.g. ChatGPT's
+/// "Featured", Google Play's shelves: title left, a compact count or action right).
 struct ShelfLabel: View {
     let title: String
     let count: Int
+    var tint: Color = .accent
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
+        HStack(alignment: .center, spacing: DS.Spacing.xs) {
+            Capsule()
+                .fill(tint)
+                .frame(width: 4, height: 18)
+                .shadow(color: tint.opacity(0.8), radius: 6)
             Text(title)
                 .font(DS.Typography.title3)
                 .textCase(.uppercase)
@@ -168,8 +185,12 @@ struct ShelfLabel: View {
                 .foregroundStyle(Color.textPrimary)
             Spacer()
             Text("\(count)")
-                .font(DS.Typography.body)
-                .foregroundStyle(Color.textSecondary)
+                .font(DS.Typography.label.monospacedDigit())
+                .foregroundStyle(tint)
+                .padding(.horizontal, DS.Spacing.xs)
+                .padding(.vertical, 3)
+                .background(tint.opacity(0.14), in: Capsule())
+                .overlay(Capsule().stroke(tint.opacity(0.35), lineWidth: 1))
         }
         .accessibilityElement(children: .combine)
     }
@@ -849,6 +870,18 @@ struct ShelfLibrary<Menu: View>: View {
         }
     }
 
+    /// Each bay's colour: its status's.
+    static func tint(for bay: String) -> Color {
+        switch bay {
+        case "playing": GameStatus.playing.color
+        case "backlog": GameStatus.wantToPlay.color
+        case "platinum": GameStatus.platinum.color
+        case "done": GameStatus.completed.color
+        case "shelved": GameStatus.shelved.color
+        default: .accent
+        }
+    }
+
     var body: some View {
         // One bookcase: bays stacked with no gap, each plank directly above the next bay's wall.
         VStack(spacing: 0) {
@@ -867,7 +900,7 @@ struct ShelfLibrary<Menu: View>: View {
         // mustn't make the row jump when it scrolls in.
         let tallest = section.games.map { PlatformBand(platform: $0.platform).caseHeight }.max() ?? 204
         return VStack(alignment: .leading, spacing: 0) {
-            ShelfLabel(title: section.title, count: section.games.count)
+            ShelfLabel(title: section.title, count: section.games.count, tint: Self.tint(for: section.id))
                 .accessibilityAddTraits(.isHeader)
                 .padding(.horizontal, DS.Spacing.md)
                 .padding(.top, DS.Spacing.sm)

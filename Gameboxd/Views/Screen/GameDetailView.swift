@@ -80,12 +80,13 @@ struct GameDetailView: View {
         #endif
         }
         .background(Color.gbDark.ignoresSafeArea())
-        // Adding is confirmed where the eye already is, then gets out of the way.
-        .overlay(alignment: .top) {
+        // Adding is confirmed at the bottom, above the tab bar: the top of the screen
+        // belongs to achievement toasts, and the first add always unlocks one.
+        .overlay(alignment: .bottom) {
             if let status = justAdded {
                 AddedConfirmation(status: status)
-                    .padding(.top, DS.Spacing.xs)
-                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .padding(.bottom, DS.Spacing.md)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .task(id: justAdded) {
@@ -457,7 +458,7 @@ struct GameFactLine: View {
 
 // MARK: - Added confirmation
 
-/// "Ajouté · À jouer": a glass capsule that drops in under the navigation bar
+/// "Ajouté · À jouer": a glass capsule that rises above the tab bar
 /// after "Où le ranges-tu ?", so the tap visibly did something.
 struct AddedConfirmation: View {
     let status: GameStatus

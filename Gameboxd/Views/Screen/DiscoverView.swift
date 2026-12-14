@@ -96,15 +96,7 @@ struct DiscoverView: View {
                 .padding(.bottom, 90)
             }
             .background(
-                ZStack(alignment: .top) {
-                    LinearGradient(colors: [Shelf.wallTop, Color.gbDark], startPoint: .top, endPoint: .center)
-                    // The shop's neon: the accent bleeding into the top of the aisle.
-                    RadialGradient(colors: [Color.accent.opacity(0.16), .clear],
-                                   center: .init(x: 0.15, y: 0), startRadius: 0, endRadius: 420)
-                    RadialGradient(colors: [Color.accentGlow.opacity(0.10), .clear],
-                                   center: .init(x: 0.95, y: 0.05), startRadius: 0, endRadius: 360)
-                }
-                .ignoresSafeArea()
+                AmbientBackdrop()
             )
             .navigationTitle("Découvrir")
             .onAppear {
@@ -169,6 +161,8 @@ struct StoreShelf<Sticker: View>: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(DS.Typography.title3)
+                    .textCase(.uppercase)
+                    .tracking(0.6)
                     .foregroundStyle(Color.textPrimary)
                 Text(subtitle)
                     .font(DS.Typography.caption)

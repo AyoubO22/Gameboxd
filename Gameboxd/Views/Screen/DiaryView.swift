@@ -34,7 +34,7 @@ struct DiaryView: View {
                     DiaryCalendarView(selectedDate: $selectedDate)
                 }
             }
-            .background(Color.gbDark.ignoresSafeArea())
+            .background { AmbientBackdrop() }
             .navigationTitle("Journal")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {

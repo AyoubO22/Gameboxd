@@ -39,14 +39,16 @@ struct GameboxdApp: App {
         return GameStore()
     }
 
-    /// Navigation titles are UIKit: heavy system face, scaled for Dynamic Type.
+    /// Navigation titles are UIKit: Big Shoulders, scaled for Dynamic Type.
     private static func styleNavigationBars() {
-        func display(_ size: CGFloat, weight: UIFont.Weight, style: UIFont.TextStyle) -> UIFont {
-            UIFontMetrics(forTextStyle: style).scaledFont(for: .systemFont(ofSize: size, weight: weight))
-        }
         let text = UIColor(Color.textPrimary)
-        let large: [NSAttributedString.Key: Any] = [.font: display(34, weight: .bold, style: .largeTitle), .foregroundColor: text]
-        let inline: [NSAttributedString.Key: Any] = [.font: display(17, weight: .semibold, style: .headline), .foregroundColor: text]
+        // Screen titles in the poster face, big and black like a game box's logo.
+        let large: [NSAttributedString.Key: Any] = [
+            .font: DS.Typography.posterUIFont(46, weight: 900, style: .largeTitle),
+            .foregroundColor: text,
+            .kern: 0.4,
+        ]
+        let inline: [NSAttributedString.Key: Any] = [.font: DS.Typography.posterUIFont(21, weight: 800, style: .headline), .foregroundColor: text]
 
         let standard = UINavigationBarAppearance()
         standard.configureWithDefaultBackground()

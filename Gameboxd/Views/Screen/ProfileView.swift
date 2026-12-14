@@ -38,7 +38,7 @@ struct ProfileView: View {
                 .background(alignment: .top) { ProfileBanner().offset(y: -page.safeAreaInsets.top) }
             }
             }
-            .background(Color.gbDark.ignoresSafeArea())
+            .background { AmbientBackdrop(tint: store.userProfile.themeColor) }
             .tint(store.userProfile.themeColor)
             .navigationTitle("Profil")
             .navigationBarTitleDisplayMode(.inline)

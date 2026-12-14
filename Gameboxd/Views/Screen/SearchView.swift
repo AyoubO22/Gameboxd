@@ -77,7 +77,7 @@ struct SearchView: View {
                     await store.searchGamesOnline(query: query)
                 }
             }
-            .background(Color.gbDark.ignoresSafeArea())
+            .background { AmbientBackdrop() }
             .navigationTitle("Recherche")
             #if DEBUG
             // Launch argument `-debugSearch "<text>"`: type a search, for simulator checks.

@@ -163,6 +163,8 @@ struct ShelfLabel: View {
         HStack(alignment: .firstTextBaseline) {
             Text(title)
                 .font(DS.Typography.title3)
+                .textCase(.uppercase)
+                .tracking(0.6)
                 .foregroundStyle(Color.textPrimary)
             Spacer()
             Text("\(count)")

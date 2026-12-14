@@ -28,8 +28,8 @@ enum DS {
     }
 
     // MARK: - Typography
-    // System sans, heavy and tight for titles (launch-video look). Big Shoulders stays
-    // only on box spines, the condensed face of game-case spines. Everything scales with
+    // Big Shoulders (the case spines' condensed face) for titles and big numbers, system sans
+    // for reading text. Everything scales with
     // Dynamic Type (sizes go through UIFontMetrics, and the presets are computed so a
     // size change is picked up on the next render), except type printed on cases
     // (spinePrint, PEGI): print is a fixed size.
@@ -37,8 +37,33 @@ enum DS {
         private static func scaled(_ size: CGFloat, _ style: Font.TextStyle) -> CGFloat {
             UIFontMetrics(forTextStyle: style.uiKit).scaledValue(for: size)
         }
+        /// Titles and big numbers: Big Shoulders, the condensed poster face of the case spines,
+        /// now on every title too (Letterboxd's and game boxes' poster type, not a system UI look).
+        /// Condensed, so drawn 1.2× larger than the size asked to keep the same presence.
         static func display(_ size: CGFloat, weight: Font.Weight = .bold, relativeTo style: Font.TextStyle = .largeTitle) -> Font {
-            .system(size: scaled(size, style), weight: weight)
+            spinePrint((scaled(size, style) * 1.2).rounded(), weight: posterWeight(weight))
+        }
+
+        /// Big Shoulders' weight axis for a SwiftUI weight: nothing lighter than SemiBold (600)
+        /// for titles, Black (900) for the heaviest.
+        static func posterWeight(_ weight: Font.Weight) -> CGFloat {
+            switch weight {
+            case .black, .heavy: return 900
+            case .bold: return 800
+            case .semibold: return 700
+            default: return 600
+            }
+        }
+
+        /// The same face for UIKit (navigation bar titles), scaled for Dynamic Type.
+        static func posterUIFont(_ size: CGFloat, weight: CGFloat, style: UIFont.TextStyle) -> UIFont {
+            let attributes: [String: Any] = [
+                kCTFontNameAttribute as String: "BigShouldersDisplay-Thin",
+                kCTFontVariationAttribute as String: [NSNumber(value: 0x7767_6874): NSNumber(value: Double(weight))],
+            ]
+            let descriptor = CTFontDescriptorCreateWithAttributes(attributes as CFDictionary)
+            let font = CTFontCreateWithFontDescriptor(descriptor, size, nil) as UIFont
+            return UIFontMetrics(forTextStyle: style).scaledFont(for: font)
         }
         static func text(_ size: CGFloat, weight: Font.Weight = .regular, relativeTo style: Font.TextStyle = .body) -> Font {
             .system(size: scaled(size, style), weight: weight)
@@ -132,6 +157,29 @@ extension LinearGradient {
     /// The accent with its second voice: selected pills, progress, glows.
     static let accentSheen = LinearGradient(colors: [.accent, .accentGlow],
                                             startPoint: .topLeading, endPoint: .bottomTrailing)
+}
+
+/// A screen's backdrop: ink, with the accent and its second voice glowing from the top
+/// corners like a shop's neon on a dark wall. Static (no timeline), so it costs nothing
+/// while scrolling.
+struct AmbientBackdrop: View {
+    /// Defaults to the app's accent; a screen can pass its own (the profile's colour).
+    var tint: Color = .accent
+    var glow: Color = .accentGlow
+
+    var body: some View {
+        MeshGradient(width: 3, height: 3, points: [
+            [0, 0], [0.5, 0], [1, 0],
+            [0, 0.42], [0.55, 0.38], [1, 0.45],
+            [0, 1], [0.5, 1], [1, 1],
+        ], colors: [
+            tint.opacity(0.30), Color.gbDark.mix(with: tint, by: 0.08), glow.opacity(0.22),
+            Color.gbDark, Color.gbDark, Color.gbDark.mix(with: glow, by: 0.05),
+            Color.gbDark, Color.gbDark, Color.gbDark,
+        ])
+        .background(Color.gbDark)
+        .ignoresSafeArea()
+    }
 }
 
 /// Sections slide up and fade in one after another on first display, then stay put.

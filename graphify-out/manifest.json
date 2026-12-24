@@ -444,9 +444,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/OnboardingView.swift": {
-    "mtime": 1798117252.0522208,
-    "seen": 1798117452.7832656,
-    "ast_hash": "ae5a306dd99deb6608e921dc43098315",
+    "mtime": 1798117545.0962424,
+    "seen": 1798117546.996863,
+    "ast_hash": "b780cd06282524dd87cc0d956fb69713",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/ProfileView.swift": {
@@ -480,9 +480,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/SocialView.swift": {
-    "mtime": 1798117252.1096869,
-    "seen": 1798117452.7832835,
-    "ast_hash": "0132f04bb6c826f68eafedb95dd1a6d7",
+    "mtime": 1798117545.0956073,
+    "seen": 1798117546.996874,
+    "ast_hash": "d881655f10ef1dfa6035d1a564305a65",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/StatisticsView.swift": {

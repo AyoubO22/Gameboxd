@@ -133,7 +133,7 @@ struct OnboardingView: View {
     private var status: some View {
         let game = picked[min(asking, picked.count - 1)]
         return VStack(spacing: DS.Spacing.lg) {
-            StepTitle(title: String(localized: "Où en es-tu avec ce jeu ?"), subtitle: "\(asking + 1) sur \(picked.count)")
+            StepTitle(title: String(localized: "Où en es-tu avec ce jeu ?"), subtitle: String(localized: "\(asking + 1) sur \(picked.count)"))
             Spacer(minLength: 0)
             FaceOutCase(game: game, coverWidth: 170)
                 .id(game.id)

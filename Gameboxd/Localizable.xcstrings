@@ -12180,22 +12180,6 @@
           }
         }
       }
-    },
-    "≈ %lld h" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "≈ %lld h"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "≈ %lld h"
-          }
-        }
-      }
     }
   },
   "version" : "1.0"

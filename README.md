@@ -27,6 +27,7 @@ Formerly Gameboxd: the repository, the code and the bundle identifier keep that 
 - **SwiftUI and MVVM.** A `@MainActor` store injected with `@EnvironmentObject`, and async/await networking.
 - **Storage.** Collections are saved as JSON files in Application Support with atomic writes (`FileStore`). Data from older versions is migrated from UserDefaults on first launch, and games, sessions, lists and goals can sync across devices through iCloud key-value storage. With an account, everything you write is also backed up on the Gameboxd server (`OnlineBackup`), readable only by you, and restored on a new phone.
 - **Security.** Face ID and Touch ID, Keychain storage, and AES-GCM encryption and key derivation with CryptoKit (`SecurityManager`).
+- **Moderation.** The server refuses slurs, threats and calls to suicide (`server/pb_hooks/lib.js`), in comments, reviews and profiles. Terms and privacy policy live in `LegalView.swift`; the public contact address goes in `AppInfo.contactEmail`.
 - **No secrets in the repo.** API keys are injected at build time from a gitignored `Secrets.xcconfig`.
 - **Tests and CI.** 26 unit tests cover the store, file storage, IGDB title matching, security and the play timer. GitHub Actions builds, tests and runs SwiftLint on every push, and a release workflow archives the app and uploads it to TestFlight on version tags.
 

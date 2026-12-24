@@ -127,6 +127,20 @@ struct SettingsView: View {
                     SettingsRow(icon: "info.circle.fill", title: String(localized: "À propos"), color: .gray)
                 }
 
+                NavigationLink(destination: LegalView(page: .terms)) {
+                    SettingsRow(icon: "doc.text.fill", title: String(localized: "Conditions d'utilisation"), color: .gray)
+                }
+
+                NavigationLink(destination: LegalView(page: .privacy)) {
+                    SettingsRow(icon: "lock.fill", title: String(localized: "Politique de confidentialité"), color: .gray)
+                }
+
+                if let email = AppInfo.contactEmail, let url = URL(string: "mailto:\(email)") {
+                    Link(destination: url) {
+                        SettingsRow(icon: "envelope.fill", title: String(localized: "Nous contacter"), color: .blue)
+                    }
+                }
+
                 Button { hasCompletedOnboarding = false } label: {
                     SettingsRow(icon: "sparkles", title: String(localized: "Revoir la présentation"), color: .gbCoral)
                 }

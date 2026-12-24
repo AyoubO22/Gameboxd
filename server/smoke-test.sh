@@ -173,6 +173,24 @@ post comments "$BOB" "{\"activity_id\":\"$SHARED\",\"user_id\":\"$BOB_ID\",\"tex
 check "and closed" "$STATUS" 400
 call PATCH "/api/collections/users/records/$ALICE_ID" "$ALICE" '{"is_public":true}'
 
+# Slurs, threats and calls to suicide are refused, however they're spelled; plain swearing isn't.
+for text in "Kill yourself" "va te suicider" "sale PD" "f4ggot" "Bougnoule !"; do
+  post comments "$BOB" "{\"activity_id\":\"$SHARED\",\"user_id\":\"$BOB_ID\",\"text\":\"$text\"}"
+  check "refused: $text" "$STATUS" 400
+done
+for text in "Putain, ce boss est dur" "Kill the boss yourself" "En retard, mais quel jeu" "PD: great game" "Le Monténégro"; do
+  post comments "$BOB" "{\"activity_id\":\"$SHARED\",\"user_id\":\"$BOB_ID\",\"text\":\"$text\"}"
+  check "allowed: $text" "$STATUS" 200
+  call DELETE "/api/collections/comments/records/$(jq -r .id <<<"$BODY")" "$BOB"
+done
+call GET "/api/gameboxd/username-available?name=xx_tarl0uze"
+check "nor as a pseudo" "$(jq -r .available <<<"$BODY")" false
+call PATCH "/api/collections/users/records/$BOB_ID" "$BOB" '{"bio":"heil hitler"}'
+check "nor in a bio" "$STATUS" 400
+post activities "$BOB" "{\"user_id\":\"$BOB_ID\",\"kind\":\"reviewed\",\"game_title\":\"Celeste\",\"rating\":1,\"review\":\"va crever\"}"
+check "a review is shared without them" "$STATUS$(jq -r .review <<<"$BODY")" 200
+call DELETE "/api/collections/activities/records/$(jq -r .id <<<"$BODY")" "$BOB"
+
 # Reports: the server writes down what was said, and only the admin reads them.
 post reports "$ALICE" "{\"reporter_id\":\"$ALICE_ID\",\"kind\":\"comment\",\"target_id\":\"$COMMENT\",\"reason\":\"spam\",\"content\":\"made up\"}"
 check "report" "$STATUS" 200

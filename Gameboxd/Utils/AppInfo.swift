@@ -10,4 +10,7 @@
 nonisolated enum AppInfo {
     /// Also in the project's build settings (CFBundleDisplayName) and in Gameboxd-Info.plist.
     static let name = "Kwestd"
+    /// Public address for questions, reports and privacy requests, shown in the app. The App
+    /// Store requires one: fill it in before the first submission. nil hides it.
+    static let contactEmail: String? = nil
 }

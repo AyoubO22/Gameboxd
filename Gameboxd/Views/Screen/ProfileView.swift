@@ -284,7 +284,7 @@ struct YearInReviewView: View {
                     MetricCard(value: "\(stats.gamesPlayed)", label: "Jeux joués", icon: "gamecontroller.fill")
                     MetricCard(value: "\(stats.gamesCompleted)", label: "Terminés", icon: "checkmark.circle.fill")
                     MetricCard(value: "\(stats.totalPlayTime / 60)h", label: "Temps de jeu", icon: "clock.fill")
-                    MetricCard(value: String(format: "%.1f", stats.averageRating), label: "Note moyenne", icon: "star.fill")
+                    MetricCard(value: Stars.average(stats.averageRating), label: "Note moyenne", icon: "star.fill")
                 }
                 .padding(.horizontal)
                 
@@ -330,13 +330,7 @@ struct YearInReviewView: View {
                                     .foregroundStyle(Color.textPrimary)
                                 
                                 if favorite.rating > 0 {
-                                HStack {
-                                    ForEach(1...favorite.rating, id: \.self) { _ in
-                                        Image(systemName: "star.fill")
-                                            .font(DS.Typography.caption)
-                                            .foregroundStyle(Color.accent)
-                                    }
-                                }
+                                StarRow(rating: favorite.rating, size: 12, tint: .accent)
                                 }
                             }
                             
@@ -599,7 +593,7 @@ struct ShowcasePicker: View {
                             .foregroundStyle(Color.textPrimary)
                         Spacer()
                         if game.rating > 0 {
-                            Text("\(game.rating)/5")
+                            Text("\(Stars.text(game.rating))/5")
                                 .font(DS.Typography.caption)
                                 .foregroundStyle(Color.textSecondary)
                         }
@@ -646,7 +640,7 @@ struct YearStorySection: View {
         if hours > 0 { parts.append("\(hours) h de jeu au compteur.") }
         if let genre = store.topGenres.first?.0 { parts.append("Genre favori : \(genre).") }
         if store.averageRating > 0 {
-            parts.append("Note moyenne : \(store.averageRating.formatted(.number.precision(.fractionLength(1)))) sur 5.")
+            parts.append("Note moyenne : \(Stars.average(store.averageRating)) sur 5.")
         }
         return parts.joined(separator: " ")
     }

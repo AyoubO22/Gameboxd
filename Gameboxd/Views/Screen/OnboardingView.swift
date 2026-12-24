@@ -64,7 +64,7 @@ struct OnboardingView: View {
             Spacer()
             CaseFan(games: fanGames)
                 .frame(height: 220)
-            Text("Gameboxd")
+            Text(AppInfo.name)
                 .font(DS.Typography.largeTitle)
                 .foregroundStyle(Color.textPrimary)
             Text("Range tous tes jeux sur une étagère, comme à la maison.")

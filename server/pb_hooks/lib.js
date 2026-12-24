@@ -14,7 +14,7 @@ function env(name) {
 // Names that would pass for the app itself.
 function isReservedName(name) {
   const n = String(name || "").toLowerCase();
-  return n.includes("gameboxd") ||
+  return n.includes("gameboxd") || n.includes("kwestd") ||
     /^(admin|administrateur|administrator|moderateur|moderator|modo|support|staff|team|official|officiel)([_ ]|$)/.test(n);
 }
 

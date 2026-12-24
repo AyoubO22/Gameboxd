@@ -152,6 +152,11 @@ struct StoreShelf<Sticker: View>: View {
     private let coverWidth: CGFloat = 108
 
     var body: some View {
+        // Nothing to sell (service down, empty answer): no bare plank under a title.
+        if isLoading || !games.isEmpty { shelf }
+    }
+
+    private var shelf: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)

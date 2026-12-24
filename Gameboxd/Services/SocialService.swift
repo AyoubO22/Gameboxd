@@ -41,7 +41,7 @@ nonisolated struct RemoteActivity: Codable, Identifiable, Equatable {
     let kind: Kind
     let gameTitle: String
     let gameCoverURL: String?
-    let rating: Int?
+    let rating: Double?
     let review: String?
     let minutes: Int?
     let createdAt: Date
@@ -69,7 +69,7 @@ nonisolated private struct NewActivity: Encodable {
     let kind: String
     let game_title: String
     let game_cover_url: String?
-    let rating: Int?
+    let rating: Double?
     let review: String?
     let minutes: Int?
 }
@@ -166,7 +166,8 @@ final class SocialService {
 
     func profiles(ids: Set<UUID>) async throws -> [RemoteProfile] {
         guard myId != nil, !ids.isEmpty else { return [] }
-        return try await backend.list("users", filter: Backend.any("id", in: ids.map(\.serverId)), sort: "username")
+        let players: [RemoteProfile] = try await backend.list("users", where: "id", in: ids.map(\.serverId))
+        return players.sorted { $0.username < $1.username }
     }
 
     func counts(for id: UUID) async throws -> (followers: Int, following: Int) {
@@ -192,7 +193,7 @@ final class SocialService {
         guard myId != nil else { return [] }
         let ids = await SteamService.shared.friendIds(steamId: steamId).filter { $0.allSatisfy(\.isNumber) }
         guard !ids.isEmpty else { return [] }
-        let players: [RemoteProfile] = (try? await backend.list("users", filter: Backend.any("steam_id", in: ids))) ?? []
+        let players: [RemoteProfile] = (try? await backend.list("users", where: "steam_id", in: ids)) ?? []
         return players.filter { $0.id != myId }
     }
 
@@ -242,11 +243,16 @@ final class SocialService {
 
     // MARK: - Activity
 
+    /// The server looks up who you follow itself: listing them here made the filter too long
+    /// (and the feed fail) past about 67 players.
+    static func feedFilter(for me: String) -> String {
+        "user_id = \(Backend.quoted(me)) || user_id.follows_via_followee_id.follower_id ?= \(Backend.quoted(me))"
+    }
+
     /// What you and the players you follow did lately, newest first.
     func feed() async throws -> [RemoteActivity] {
         guard let myId else { return [] }
-        let authors = (following.union([myId])).map(\.serverId)
-        return try await backend.list("activities", filter: Backend.any("user_id", in: authors),
+        return try await backend.list("activities", filter: Self.feedFilter(for: myId.serverId),
                                       sort: "-created_at", expand: "user_id", limit: 60)
     }
 
@@ -258,7 +264,7 @@ final class SocialService {
 
     /// Shares something you did. Silent no-op when signed out, sharing is off, or offline:
     /// your own collection never depends on it.
-    func publish(_ kind: RemoteActivity.Kind, game: Game, rating: Int? = nil, review: String? = nil, minutes: Int? = nil) {
+    func publish(_ kind: RemoteActivity.Kind, game: Game, rating: Double? = nil, review: String? = nil, minutes: Int? = nil) {
         guard isSharing, let myId else { return }
         let activity = NewActivity(user_id: myId.serverId, kind: kind.rawValue, game_title: game.title,
                                    game_cover_url: RemoteImage.shareable(game.artURL?.absoluteString), rating: rating,

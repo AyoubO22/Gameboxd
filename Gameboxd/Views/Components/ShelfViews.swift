@@ -62,6 +62,18 @@ enum Shelf {
         .init(color: Color(hex: "0D0F12"), location: 1),
     ]
 
+    /// How far the leaning last case's foot stands from its neighbour: it pivots on its
+    /// bottom-left corner until its side meets the neighbour's top corner (or its own top
+    /// corner meets a taller neighbour's side). Rounded down, so the two overlap by under a
+    /// point and touch, rather than stop a hair short.
+    static func leanGap(_ games: [Game]) -> CGFloat {
+        guard games.count > 1 else { return 0 }
+        let angle = lastCaseLean * .pi / 180
+        let leaning = PlatformBand(platform: games[games.count - 1].platform).caseHeight
+        let neighbour = PlatformBand(platform: games[games.count - 2].platform).caseHeight
+        return min(neighbour * CGFloat(tan(angle)), leaning * CGFloat(sin(angle))).rounded(.down)
+    }
+
     /// FNV-1a over the title: unlike `hashValue` the same on every launch, so a game keeps its
     /// spine design, typeface and small imperfections.
     static func printSeed(_ title: String) -> UInt64 {
@@ -893,7 +905,7 @@ struct ShelfLibrary<Menu: View>: View {
                 .overlay { ShelfLight(row: row) }
             } else {
                 let leaning: UUID? = section.games.count < 2 ? nil : section.games.last?.id
-                let gap = Self.leanGap(section.games)
+                let gap = Shelf.leanGap(section.games)
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(alignment: .bottom, spacing: 0) {
                         ForEach(section.games) { game in
@@ -928,17 +940,5 @@ struct ShelfLibrary<Menu: View>: View {
         .buttonStyle(PressableCardStyle())
         .matchedTransitionSource(id: game.id, in: namespace)
         .contextMenu { contextMenu(game) }
-    }
-
-    /// How far the leaning last case's foot stands from its neighbour: it pivots on its
-    /// bottom-left corner until its side meets the neighbour's top corner (or its own top
-    /// corner meets a taller neighbour's side). Rounded down, so the two overlap by under a
-    /// point and touch, rather than stop a hair short.
-    private static func leanGap(_ games: [Game]) -> CGFloat {
-        guard games.count > 1 else { return 0 }
-        let angle = Shelf.lastCaseLean * .pi / 180
-        let leaning = PlatformBand(platform: games[games.count - 1].platform).caseHeight
-        let neighbour = PlatformBand(platform: games[games.count - 2].platform).caseHeight
-        return min(neighbour * CGFloat(tan(angle)), leaning * CGFloat(sin(angle))).rounded(.down)
     }
 }

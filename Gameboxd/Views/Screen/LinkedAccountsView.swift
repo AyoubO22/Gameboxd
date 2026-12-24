@@ -241,7 +241,7 @@ struct ConnectedAccountCard: View {
                         .foregroundColor(.textSecondary)
                     
                     if let lastSync = account.lastSyncDate {
-                        Text("Sync: \(lastSync.formatted(.relative(presentation: .named)))")
+                        Text("Sync: \(lastSync.formatted(.relative(presentation: .named).locale(.app)))")
                             .font(DS.Typography.micro)
                             .foregroundColor(.textSecondary.opacity(0.7))
                     }
@@ -333,6 +333,7 @@ struct PlatformLinkCard: View {
                     Text(platform.description)
                         .font(DS.Typography.caption)
                         .foregroundColor(.textSecondary)
+                        .multilineTextAlignment(.leading) // a button centres its text
                         .lineLimit(2)
                 }
                 

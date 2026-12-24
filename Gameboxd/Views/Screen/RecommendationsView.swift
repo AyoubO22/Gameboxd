@@ -16,6 +16,13 @@ struct RecommendationsView: View {
         ScrollView {
             if isLoading {
                 LoadingRecommendationsView()
+            } else if recommendations.isEmpty {
+                EmptyState(icon: "sparkles", title: "Rien à te proposer pour l'instant",
+                           message: "Les suggestions viennent du service de jeux et de ta collection. Note quelques jeux, ou réessaie dans un moment.",
+                           actionTitle: "Réessayer", actionIcon: "arrow.clockwise") {
+                    Task { await refreshRecommendations() }
+                }
+                .frame(minHeight: 420)
             } else {
                 LazyVStack(spacing: 24) {
                     ForEach(recommendations) { section in
@@ -233,7 +240,7 @@ struct RecommendationGameCard: View {
                     HStack(spacing: 2) {
                         Image(systemName: "star.fill")
                             .font(DS.Typography.micro)
-                        Text("\(game.rating)")
+                        Text(Stars.text(game.rating))
                             .font(DS.Typography.micro)
                     }
                     .foregroundColor(.yellow)

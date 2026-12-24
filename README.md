@@ -1,4 +1,6 @@
-# Gameboxd
+# Kwestd
+
+Formerly Gameboxd: the repository, the code and the bundle identifier keep that name.
 
 **Letterboxd for video games.** An iOS app to rate, review and track the games you play, built with SwiftUI.
 
@@ -10,7 +12,8 @@
 
 - **Your library as a shelf.** Games you're playing stand face out, everything else spine out, on walnut planks. Each game has a status: playing, want to play, completed, platinum or shelved.
 - **The box in 3D.** Open a game and its case turns in RealityKit: cover on the front, a spine in the cover's color, your notes on the back. Drag it and it keeps its momentum.
-- **Ratings and reviews.** Star ratings, written reviews with a spoiler flag, mood tags, custom tags and your own lists.
+- **Shareable shelf.** Your bookcase as a picture the size of a phone story.
+- **Ratings and reviews.** Ratings by half stars, written reviews with a spoiler flag, mood tags, custom tags and your own lists.
 - **Play sessions.** A live play timer, and a diary with a calendar of every session you logged.
 - **Stats.** Swift Charts of games per month, genres and platforms, plus total play time, for any period.
 - **Goals and achievements.** Monthly goals and 19 achievements to unlock.
@@ -21,7 +24,7 @@
 ## Under the hood
 
 - **SwiftUI and MVVM.** A `@MainActor` store injected with `@EnvironmentObject`, and async/await networking.
-- **Storage.** Collections are saved as JSON files in Application Support with atomic writes (`FileStore`). Data from older versions is migrated from UserDefaults on first launch, and games, sessions, lists and goals can sync across devices through iCloud key-value storage.
+- **Storage.** Collections are saved as JSON files in Application Support with atomic writes (`FileStore`). Data from older versions is migrated from UserDefaults on first launch, and games, sessions, lists and goals can sync across devices through iCloud key-value storage. With an account, everything you write is also backed up on the Gameboxd server (`OnlineBackup`), readable only by you, and restored on a new phone.
 - **Security.** Face ID and Touch ID, Keychain storage, and AES-GCM encryption and key derivation with CryptoKit (`SecurityManager`).
 - **No secrets in the repo.** API keys are injected at build time from a gitignored `Secrets.xcconfig`.
 - **Tests and CI.** 26 unit tests cover the store, file storage, IGDB title matching, security and the play timer. GitHub Actions builds, tests and runs SwiftLint on every push, and a release workflow archives the app and uploads it to TestFlight on version tags.

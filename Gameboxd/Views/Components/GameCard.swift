@@ -90,13 +90,7 @@ struct GameCard: View {
             // Rating & Play Time
             HStack {
                 if game.rating > 0 {
-                    HStack(spacing: 2) {
-                        ForEach(1...game.rating, id: \.self) { _ in
-                            Image(systemName: "star.fill")
-                                .font(DS.Typography.glyph)
-                        }
-                    }
-                    .foregroundStyle(Color.accent)
+                    StarRow(rating: game.rating, size: 10, tint: .accent)
                 } else {
                     Text("Non noté")
                         .font(DS.Typography.label)
@@ -118,7 +112,7 @@ struct GameCard: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(game.title), \(game.rating > 0 ? "\(game.rating) étoiles" : "non noté"), \(game.status.rawValue)")
+        .accessibilityLabel("\(game.title), \(game.rating > 0 ? Stars.spoken(game.rating) : "non noté"), \(game.status.rawValue)")
         .accessibilityHint("Ouvre la fiche du jeu")
     }
 }
@@ -161,13 +155,7 @@ struct CompactGameCard: View {
 
                 HStack(spacing: 8) {
                     if game.rating > 0 {
-                        HStack(spacing: 2) {
-                            ForEach(1...game.rating, id: \.self) { _ in
-                                Image(systemName: "star.fill")
-                                    .font(DS.Typography.glyph)
-                            }
-                        }
-                        .foregroundStyle(Color.accent)
+                        StarRow(rating: game.rating, size: 10, tint: .accent)
                     }
 
                     if game.status != .none {

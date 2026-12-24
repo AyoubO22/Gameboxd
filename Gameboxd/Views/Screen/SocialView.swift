@@ -35,6 +35,8 @@ struct SocialView: View {
                 signedOut
             }
         }
+        // Fill the screen: the background is only as wide as the content otherwise.
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.gbDark.ignoresSafeArea())
         .navigationTitle("Amis")
         .alert("Oups", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
@@ -141,7 +143,7 @@ struct SocialView: View {
             }
             let newSteamFriends = steamFriends.filter { !social.following.contains($0.id) }
             if query.count < 2 && !newSteamFriends.isEmpty {
-                Section("Tes amis Steam sur Gameboxd") {
+                Section("Tes amis Steam sur \(AppInfo.name)") {
                     ForEach(newSteamFriends) { player in
                         NavigationLink(destination: PlayerProfileView(player: player)) {
                             PlayerRow(player: player, playing: nowPlaying[player.id])
@@ -205,7 +207,7 @@ struct SocialView: View {
             Text("Suis tes amis")
                 .font(DS.Typography.title)
                 .foregroundStyle(Color.textPrimary)
-            Text("Crée un compte gratuit pour suivre des joueurs et partager ce que tu joues. Ta collection reste sur ton téléphone.")
+            Text("Crée un compte gratuit pour suivre des joueurs et partager ce que tu joues. Il sauvegarde aussi ta collection en ligne.")
                 .font(DS.Typography.body)
                 .foregroundStyle(Color.textSecondary)
                 .multilineTextAlignment(.center)
@@ -425,15 +427,11 @@ private struct RemoteCover: View {
             }
 
             if game.rating > 0 {
-                HStack(spacing: 1) {
-                    ForEach(1...game.rating, id: \.self) { _ in Image(systemName: "star.fill") }
-                }
-                .font(.system(size: 8))
-                .foregroundStyle(DS.Colors.warning)
+                StarRow(rating: game.rating, size: 8)
             }
         }
         .accessibilityElement()
-        .accessibilityLabel("\(game.title), \(game.gameStatus.rawValue)\(game.rating > 0 ? ", \(game.rating) étoiles" : "")")
+        .accessibilityLabel("\(game.title), \(game.gameStatus.rawValue)\(game.rating > 0 ? ", \(Stars.spoken(game.rating))" : "")")
     }
 }
 
@@ -471,13 +469,7 @@ private struct RemoteGameSheet: View {
 
                     HStack(spacing: DS.Spacing.lg) {
                         if game.rating > 0 {
-                            HStack(spacing: 2) {
-                                ForEach(1...5, id: \.self) { star in
-                                    Image(systemName: "star.fill")
-                                        .foregroundStyle(star <= game.rating ? DS.Colors.warning : Color.surfaceSecondary)
-                                }
-                            }
-                            .accessibilityLabel("\(game.rating) étoiles sur 5")
+                            StarRow(rating: game.rating, size: 13)
                         }
                         if game.playMinutes > 0 {
                             Label("\(game.playMinutes / 60) h", systemImage: "clock")
@@ -638,14 +630,7 @@ struct ActivityRow: View {
 
                 HStack(spacing: DS.Spacing.xs) {
                     if let rating = activity.rating, rating > 0 {
-                        HStack(spacing: 2) {
-                            ForEach(1...5, id: \.self) { star in
-                                Image(systemName: "star.fill")
-                                    .foregroundStyle(star <= rating ? DS.Colors.warning : Color.surfaceSecondary)
-                            }
-                        }
-                        .font(.system(size: 9))
-                        .accessibilityLabel("\(rating) étoiles sur 5")
+                        StarRow(rating: rating)
                     }
                     if let minutes = activity.minutes, minutes > 0 {
                         Text(minutes >= 60 ? "\(minutes / 60) h \(minutes % 60 > 0 ? "\(minutes % 60)" : "")" : "\(minutes) min")

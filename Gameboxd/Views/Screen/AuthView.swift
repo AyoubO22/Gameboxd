@@ -47,7 +47,7 @@ struct AuthView: View {
                         }
                         .shadow(color: .gbCoral.opacity(0.4), radius: 20)
 
-                        Text("Gameboxd")
+                        Text(AppInfo.name)
                             .font(DS.Typography.display(44))
                             .foregroundColor(.textPrimary)
 
@@ -118,7 +118,7 @@ struct AuthView: View {
                                 .foregroundColor(.textSecondary)
                                 .underline()
                         }
-                        Text("Ta collection reste sur ce téléphone. Un compte sert à suivre tes amis.")
+                        Text("Un compte sert à suivre tes amis et à sauvegarder ta collection en ligne.")
                             .font(DS.Typography.caption)
                             .foregroundColor(.textTertiary)
                             .multilineTextAlignment(.center)
@@ -227,7 +227,8 @@ struct AuthView: View {
         store.setLoggedIn(true)
         LibrarySync.shared.store = store
         Task {
-            await LibrarySync.shared.restore(into: store)
+            // The backup first: it has everything, the public mirror only the games.
+            if await OnlineBackup.shared.sync(store) { await LibrarySync.shared.restore(into: store) }
             await SocialService.shared.migrateLegacySharing()
             await SocialService.shared.loadFollowing()
             await LibrarySync.shared.pushCurrent()

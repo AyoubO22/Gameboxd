@@ -513,20 +513,13 @@ private struct ComparisonCard<Content: View>: View {
 // MARK: - Mini Star Row
 
 private struct MiniStarRow: View {
-    let rating: Int
+    let rating: Double
     let isWinner: Bool
 
     var body: some View {
         HStack(spacing: 3) {
             if rating > 0 {
-                ForEach(1...5, id: \.self) { star in
-                    Image(systemName: star <= rating ? "star.fill" : "star")
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(star <= rating
-                            ? (isWinner ? Color.accent : Color.textTertiary)
-                            : Color.surfaceSecondary
-                        )
-                }
+                StarRow(rating: rating, size: 12, tint: isWinner ? Color.accent : Color.textTertiary)
             } else {
                 Text("—")
                     .font(DS.Typography.captionMedium)
@@ -793,13 +786,7 @@ private struct PickerGameRow: View {
 
                 HStack(spacing: DS.Spacing.xs) {
                     if game.rating > 0 {
-                        HStack(spacing: 2) {
-                            ForEach(1...game.rating, id: \.self) { _ in
-                                Image(systemName: "star.fill")
-                                    .font(.system(size: 8))
-                            }
-                        }
-                        .foregroundStyle(Color.accent)
+                        StarRow(rating: game.rating, size: 8, tint: .accent)
                     }
 
                     TagPill(

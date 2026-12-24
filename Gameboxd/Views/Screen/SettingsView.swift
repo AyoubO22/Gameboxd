@@ -98,6 +98,16 @@ struct SettingsView: View {
                     }
                     .tint(.accent)
 
+                    Toggle(isOn: Bindable(OnlineBackup.shared).isOn) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Sauvegarde en ligne")
+                            Text("Tes jeux, ton journal, tes listes et tes notes privées te suivent si tu changes de téléphone. Les autres joueurs ne peuvent pas la voir. La désactiver efface la copie en ligne.")
+                                .font(DS.Typography.caption)
+                                .foregroundStyle(Color.textSecondary)
+                        }
+                    }
+                    .tint(.accent)
+
                     Button(action: { showingDeleteAccount = true }) {
                         SettingsRow(icon: "person.crop.circle.badge.xmark", title: "Supprimer mon compte", color: .red)
                     }
@@ -132,7 +142,7 @@ struct SettingsView: View {
                 HStack {
                     Spacer()
                     VStack(spacing: 4) {
-                        Text("Gameboxd")
+                        Text(AppInfo.name)
                             .font(DS.Typography.headline)
                             .foregroundColor(.textSecondary)
                         Text("Version 1.0.0")
@@ -175,7 +185,7 @@ struct SettingsView: View {
                 }
             }
         } message: {
-            Text("Ton profil public, tes abonnements et ton activité seront effacés. Les jeux enregistrés sur ce téléphone restent.")
+            Text("Ton profil public, tes abonnements, ton activité et ta sauvegarde en ligne seront effacés. Les jeux enregistrés sur ce téléphone restent.")
         }
         .alert("Oups", isPresented: Binding(get: { accountError != nil }, set: { if !$0 { accountError = nil } })) {
             Button("OK", role: .cancel) {}
@@ -220,7 +230,7 @@ struct SettingsView: View {
             if let url = urls.first {
                 let success = store.importData(from: url)
                 if !success {
-                    importErrorMessage = "Le fichier sélectionné n'a pas pu être lu. Vérifie qu'il s'agit d'un export Gameboxd valide."
+                    importErrorMessage = "Le fichier sélectionné n'a pas pu être lu. Vérifie qu'il s'agit d'un export \(AppInfo.name) valide."
                     showingImportError = true
                 }
             }
@@ -415,7 +425,7 @@ struct NotificationsSettingsView: View {
                 } else if let error = error {
                     permissionAlertMessage = "Erreur : \(error.localizedDescription)"
                 } else {
-                    permissionAlertMessage = "Les notifications ont été refusées. Tu peux les activer dans Réglages > Gameboxd."
+                    permissionAlertMessage = "Les notifications ont été refusées. Tu peux les activer dans Réglages > \(AppInfo.name)."
                 }
                 showingPermissionAlert = true
             }
@@ -433,7 +443,7 @@ struct NotificationsSettingsView: View {
             }
             
             let content = UNMutableNotificationContent()
-            content.title = "Gameboxd"
+            content.title = AppInfo.name
             content.body = "Les notifications fonctionnent ! Tu seras rappelé de jouer."
             content.sound = .default
             
@@ -598,7 +608,7 @@ struct AboutView: View {
                         .foregroundColor(.gbDark)
                 }
                 
-                Text("Gameboxd")
+                Text(AppInfo.name)
                     .font(DS.Typography.largeTitle)
                     .fontWeight(.bold)
                     .foregroundColor(.textPrimary)
@@ -702,7 +712,7 @@ struct iCloudSyncView: View {
                             .foregroundColor(.textPrimary)
                         
                         if let lastSync = lastSyncDate {
-                            Text("Dernière sync: \(lastSync.formatted(date: .abbreviated, time: .shortened))")
+                            Text("Dernière sync: \(lastSync.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: .app)))")
                                 .font(DS.Typography.caption)
                                 .foregroundColor(.textSecondary)
                         } else {

@@ -210,6 +210,7 @@ final class GameStore {
     func deleteLocalData(forAccount id: UUID) {
         FileStore.forAccount(id, in: guestStore).removeAll()
         LibrarySync.setReconciled(id, false)
+        OnlineBackup.shared.forget(id)
     }
 
     func flush() { fileStore.flush() }
@@ -274,6 +275,7 @@ final class GameStore {
     func saveGames(syncWidget: Bool = true) {
         fileStore.save(myGames, key: StorageKeys.myGames)
         LibrarySync.shared.schedule(myGames)
+        OnlineBackup.shared.schedule(self)
         syncStickers()
         checkAchievements()
         updateGoalProgress()
@@ -290,6 +292,7 @@ final class GameStore {
     
     func savePlaySessions() {
         fileStore.save(playSessions, key: StorageKeys.playSessions)
+        OnlineBackup.shared.schedule(self)
     }
     
     func loadGameLists() {
@@ -307,6 +310,7 @@ final class GameStore {
     
     func saveGameLists() {
         fileStore.save(gameLists, key: StorageKeys.gameLists)
+        OnlineBackup.shared.schedule(self)
     }
     
     func loadUserProfile() {
@@ -317,6 +321,7 @@ final class GameStore {
     
     func saveUserProfile(syncWidget: Bool = true) {
         fileStore.save(userProfile, key: StorageKeys.userProfile)
+        OnlineBackup.shared.schedule(self)
         if syncWidget {
             syncWidgetData()
         }

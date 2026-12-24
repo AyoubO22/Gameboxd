@@ -48,7 +48,7 @@ struct YourGameSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.md) {
-            DetailSectionTitle(title: isInLibrary ? "Ta partie" : "Où le ranges-tu ?")
+            DetailSectionTitle(title: isInLibrary ? String(localized: "Ta partie") : String(localized: "Où le ranges-tu ?"))
 
             StatusStrip(selection: isInLibrary ? game.status : nil) { status in
                 if isInLibrary {
@@ -140,7 +140,7 @@ struct StatusStrip: View {
                     VStack(spacing: 5) {
                         Image(systemName: status.icon)
                             .font(DS.Typography.headline)
-                        Text(status.rawValue)
+                        Text(status.label)
                             .font(DS.Typography.text(11, weight: .bold, relativeTo: .caption2))
                             .lineLimit(1)
                             .minimumScaleFactor(0.75)
@@ -167,7 +167,7 @@ struct ReviewSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            DetailSectionTitle(title: "Ta critique")
+            DetailSectionTitle(title: String(localized: "Ta critique"))
 
             TextField("Qu'en as-tu pensé ?", text: $game.review, axis: .vertical)
                 .font(DS.Typography.bodyLarge)
@@ -211,7 +211,7 @@ struct AboutSection: View {
 
     private static let longDate: DateFormatter = {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "fr_FR")
+        f.locale = .app
         f.dateStyle = .long
         return f
     }()
@@ -237,7 +237,7 @@ struct AboutSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.md) {
-            DetailSectionTitle(title: "À propos")
+            DetailSectionTitle(title: String(localized: "À propos"))
 
             if let description = game.description, !description.isEmpty {
                 ExpandableText(text: description)
@@ -245,16 +245,16 @@ struct AboutSection: View {
 
             Grid(alignment: .leading, horizontalSpacing: DS.Spacing.lg, verticalSpacing: DS.Spacing.md) {
                 GridRow {
-                    fact("Développeur", developer)
-                    fact("Sortie", release)
+                    fact(String(localized: "Développeur"), developer)
+                    fact(String(localized: "Sortie"), release)
                 }
                 GridRow {
-                    fact("Genres", game.genres.isEmpty ? nil : game.genres.prefix(3).joined(separator: ", "))
-                    fact("Durée moyenne", game.estimatedPlaytime.flatMap { $0 > 0 ? "\($0) h" : nil })
+                    fact(String(localized: "Genres"), game.genres.isEmpty ? nil : game.genres.prefix(3).joined(separator: ", "))
+                    fact(String(localized: "Durée moyenne"), game.estimatedPlaytime.flatMap { $0 > 0 ? "\($0) h" : nil })
                 }
                 GridRow {
                     VStack(alignment: .leading, spacing: 3) {
-                        label("Metacritic")
+                        label(String(localized: "Metacritic"))
                         if let score = game.metacriticScore {
                             Text("\(score)")
                                 .font(DS.Typography.bodyMedium)
@@ -264,7 +264,7 @@ struct AboutSection: View {
                         }
                     }
                     VStack(alignment: .leading, spacing: 3) {
-                        label("Âge")
+                        label(String(localized: "Âge"))
                         if let pegi = game.pegi {
                             PEGIBadge(age: pegi, size: 24)
                         } else {
@@ -352,7 +352,7 @@ struct ScreenshotStrip: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            DetailSectionTitle(title: "Captures d'écran", trailing: "\(urls.count)")
+            DetailSectionTitle(title: String(localized: "Captures d'écran"), trailing: "\(urls.count)")
                 .padding(.horizontal)
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -499,7 +499,7 @@ struct GameJournalSection: View {
 
     private static let day: DateFormatter = {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "fr_FR")
+        f.locale = .app
         f.dateFormat = "EEE d MMM"
         return f
     }()
@@ -507,8 +507,8 @@ struct GameJournalSection: View {
     var body: some View {
         let total = sessions.reduce(0) { $0 + $1.duration }
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            DetailSectionTitle(title: "Ton journal",
-                               trailing: sessions.isEmpty ? nil : "\(sessions.count) session\(sessions.count > 1 ? "s" : ""), \(total / 60) h \(total % 60) min")
+            DetailSectionTitle(title: String(localized: "Ton journal"),
+                               trailing: sessions.isEmpty ? nil : String(localized: "\(sessions.count) sessions") + ", " + formatDuration(minutes: total))
 
             if sessions.isEmpty {
                 Button(action: onAdd) {
@@ -565,21 +565,21 @@ struct PlayDetailsSection: View {
         DisclosureGroup(isExpanded: $isExpanded) {
             VStack(alignment: .leading, spacing: DS.Spacing.lg) {
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                    subTitle("Notes détaillées")
-                    SubRatingRow(label: "Histoire", icon: "book.fill", rating: $game.subRatings.story)
-                    SubRatingRow(label: "Gameplay", icon: "gamecontroller.fill", rating: $game.subRatings.gameplay)
-                    SubRatingRow(label: "Graphismes", icon: "paintbrush.fill", rating: $game.subRatings.graphics)
-                    SubRatingRow(label: "Musique et son", icon: "speaker.wave.3.fill", rating: $game.subRatings.sound)
+                    subTitle(String(localized: "Notes détaillées"))
+                    SubRatingRow(label: String(localized: "Histoire"), icon: "book.fill", rating: $game.subRatings.story)
+                    SubRatingRow(label: String(localized: "Gameplay"), icon: "gamecontroller.fill", rating: $game.subRatings.gameplay)
+                    SubRatingRow(label: String(localized: "Graphismes"), icon: "paintbrush.fill", rating: $game.subRatings.graphics)
+                    SubRatingRow(label: String(localized: "Musique et son"), icon: "speaker.wave.3.fill", rating: $game.subRatings.sound)
                 }
 
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                    subTitle("Ressenti")
+                    subTitle(String(localized: "Ressenti"))
                     FlowLayout(spacing: 8) {
                         ForEach(MoodTag.allCases, id: \.self) { tag in
                             Button {
                                 if game.moodTags.contains(tag) { game.moodTags.removeAll { $0 == tag } } else { game.moodTags.append(tag) }
                             } label: {
-                                TagPill(label: tag.rawValue, icon: tag.icon, isSelected: game.moodTags.contains(tag), tint: tag.color)
+                                TagPill(label: tag.label, icon: tag.icon, isSelected: game.moodTags.contains(tag), tint: tag.color)
                             }
                             .buttonStyle(.plain)
                         }
@@ -587,11 +587,11 @@ struct PlayDetailsSection: View {
                 }
 
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                    subTitle("Difficulté jouée")
+                    subTitle(String(localized: "Difficulté jouée"))
                     FlowLayout(spacing: 8) {
                         ForEach(GameDifficulty.allCases, id: \.self) { difficulty in
                             Button { game.difficulty = game.difficulty == difficulty ? nil : difficulty } label: {
-                                TagPill(label: difficulty.rawValue, isSelected: game.difficulty == difficulty)
+                                TagPill(label: difficulty.label, isSelected: game.difficulty == difficulty)
                             }
                             .buttonStyle(.plain)
                         }
@@ -600,9 +600,9 @@ struct PlayDetailsSection: View {
 
                 if game.status == .wantToPlay {
                     VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                        subTitle("Priorité dans ton backlog")
+                        subTitle(String(localized: "Priorité dans ton backlog"))
                         Picker("Priorité", selection: $game.priority) {
-                            ForEach(BacklogPriority.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                            ForEach(BacklogPriority.allCases, id: \.self) { Text($0.label).tag($0) }
                         }
                         .pickerStyle(.segmented)
                     }
@@ -657,7 +657,7 @@ struct SimilarGamesShelf: View {
     var body: some View {
         if isLoading || !games.isEmpty {
             VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                DetailSectionTitle(title: "Jeux similaires")
+                DetailSectionTitle(title: String(localized: "Jeux similaires"))
                     .padding(.horizontal)
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(alignment: .bottom, spacing: DS.Spacing.md) {
@@ -704,7 +704,7 @@ struct StickersSection: View {
         let outOfArt = all.contains(where: \.isOutOfArt)
         let goals = StickerRules.nextGoals(for: game).filter { !outOfArt || !$0.isPlaytime }
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            DetailSectionTitle(title: "Autocollants", trailing: "\(unlocked.count) débloqué\(unlocked.count > 1 ? "s" : "")")
+            DetailSectionTitle(title: String(localized: "Autocollants"), trailing: String(localized: "\(unlocked.count) débloqués"))
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .center, spacing: DS.Spacing.md) {
                     ForEach(unlocked) { sticker in

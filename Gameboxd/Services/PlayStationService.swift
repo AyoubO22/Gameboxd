@@ -181,17 +181,17 @@ enum PlayStationServiceError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidNPSSO:
-            return "Code NPSSO refusé par Sony. Reconnecte-toi sur playstation.com et copie un nouveau code."
+            return String(localized: "Code NPSSO refusé par Sony. Reconnecte-toi sur playstation.com et copie un nouveau code.")
         case .signInFailed:
-            return "Sony n'a pas confirmé la connexion. Réessaie."
+            return String(localized: "Sony n'a pas confirmé la connexion. Réessaie.")
         case .notSignedIn, .tokenExpired:
-            return "Session PlayStation expirée. Délie puis relie ton compte PlayStation."
+            return String(localized: "Session PlayStation expirée. Délie puis relie ton compte PlayStation.")
         case .networkError(let msg):
-            return "Erreur réseau PSN : \(msg)"
+            return String(localized: "Erreur réseau PSN : \(msg)")
         case .decodingError(let msg):
-            return "Erreur de données PSN : \(msg)"
+            return String(localized: "Erreur de données PSN : \(msg)")
         case .rateLimited:
-            return "Trop de requêtes PSN. Réessaie dans quelques minutes."
+            return String(localized: "Trop de requêtes PSN. Réessaie dans quelques minutes.")
         }
     }
 }

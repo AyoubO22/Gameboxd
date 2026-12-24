@@ -301,8 +301,8 @@ final class GameStore {
         } else {
             // Create default lists
             gameLists = [
-                GameList(name: "Mon Top 10", description: "Mes jeux préférés de tous les temps", iconName: "star.fill", color: .yellow, isDefault: true),
-                GameList(name: "À découvrir", description: "Jeux recommandés par des amis", iconName: "lightbulb.fill", color: .orange, isDefault: true)
+                GameList(name: String(localized: "Mon Top 10"), description: String(localized: "Mes jeux préférés de tous les temps"), iconName: "star.fill", color: .yellow, isDefault: true),
+                GameList(name: String(localized: "À découvrir"), description: String(localized: "Jeux recommandés par des amis"), iconName: "lightbulb.fill", color: .orange, isDefault: true)
             ]
             saveGameLists()
         }

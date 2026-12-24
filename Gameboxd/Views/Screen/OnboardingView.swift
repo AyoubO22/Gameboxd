@@ -73,7 +73,7 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, DS.Spacing.xl)
             Spacer()
-            BigButton(title: "C'est parti", icon: "arrow.right") { step = .pick }
+            BigButton(title: String(localized: "C'est parti"), icon: "arrow.right") { step = .pick }
         }
         .padding(.bottom, DS.Spacing.xl)
     }
@@ -82,8 +82,8 @@ struct OnboardingView: View {
 
     private var pick: some View {
         VStack(spacing: DS.Spacing.md) {
-            StepTitle(title: "Touche les jeux auxquels tu as joué",
-                      subtitle: "Ils iront sur ton étagère. Tu pourras en ajouter d'autres plus tard.")
+            StepTitle(title: String(localized: "Touche les jeux auxquels tu as joué"),
+                      subtitle: String(localized: "Ils iront sur ton étagère. Tu pourras en ajouter d'autres plus tard."))
             if choices.isEmpty {
                 Spacer()
                 if loading {
@@ -109,7 +109,7 @@ struct OnboardingView: View {
                 }
                 .scrollIndicators(.hidden)
             }
-            BigButton(title: picked.isEmpty ? "Passer" : "Ajouter \(picked.count) jeu\(picked.count > 1 ? "x" : "")",
+            BigButton(title: picked.isEmpty ? String(localized: "Passer") : String(localized: "Ajouter \(picked.count) jeux"),
                       icon: picked.isEmpty ? "forward.fill" : "plus",
                       quiet: picked.isEmpty) {
                 asking = 0
@@ -133,7 +133,7 @@ struct OnboardingView: View {
     private var status: some View {
         let game = picked[min(asking, picked.count - 1)]
         return VStack(spacing: DS.Spacing.lg) {
-            StepTitle(title: "Où en es-tu avec ce jeu ?", subtitle: "\(asking + 1) sur \(picked.count)")
+            StepTitle(title: String(localized: "Où en es-tu avec ce jeu ?"), subtitle: String(localized: "\(asking + 1) sur \(picked.count)"))
             Spacer(minLength: 0)
             FaceOutCase(game: game, coverWidth: 170)
                 .id(game.id)
@@ -146,9 +146,9 @@ struct OnboardingView: View {
                 .padding(.horizontal, DS.Spacing.lg)
             Spacer(minLength: 0)
             VStack(spacing: DS.Spacing.sm) {
-                StatusChoice(title: "J'y joue en ce moment", status: .playing) { answer(.playing) }
-                StatusChoice(title: "Je l'ai fini", status: .completed) { answer(.completed) }
-                StatusChoice(title: "Je veux y jouer", status: .wantToPlay) { answer(.wantToPlay) }
+                StatusChoice(title: String(localized: "J'y joue en ce moment"), status: .playing) { answer(.playing) }
+                StatusChoice(title: String(localized: "Je l'ai fini"), status: .completed) { answer(.completed) }
+                StatusChoice(title: String(localized: "Je veux y jouer"), status: .wantToPlay) { answer(.wantToPlay) }
             }
             .padding(.horizontal, DS.Spacing.lg)
         }
@@ -186,13 +186,13 @@ struct OnboardingView: View {
                 .foregroundStyle(Color.textPrimary)
                 .multilineTextAlignment(.center)
             VStack(alignment: .leading, spacing: DS.Spacing.md) {
-                Hint(icon: "hand.tap.fill", text: "Touche un boîtier pour le noter et suivre ta partie.")
-                Hint(icon: "magnifyingglass", text: "Cherche un jeu pour l'ajouter à ton étagère.")
-                Hint(icon: "playstation.logo", text: "Relie ta PlayStation ou Steam dans Profil pour tout importer.")
+                Hint(icon: "hand.tap.fill", text: String(localized: "Touche un boîtier pour le noter et suivre ta partie."))
+                Hint(icon: "magnifyingglass", text: String(localized: "Cherche un jeu pour l'ajouter à ton étagère."))
+                Hint(icon: "playstation.logo", text: String(localized: "Relie ta PlayStation ou Steam dans Profil pour tout importer."))
             }
             .padding(.horizontal, DS.Spacing.xl)
             Spacer()
-            BigButton(title: "Voir mon étagère", icon: "books.vertical.fill") { finish() }
+            BigButton(title: String(localized: "Voir mon étagère"), icon: "books.vertical.fill") { finish() }
         }
         .padding(.bottom, DS.Spacing.xl)
     }

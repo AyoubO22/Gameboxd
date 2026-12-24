@@ -29,7 +29,7 @@ struct LibraryView: View {
     @State private var minimumRating: Int = 0
     @State private var selectedYear: String? = nil
     
-    enum SortOption: String, CaseIterable {
+    enum SortOption: String, CaseIterable, LocalizedLabel {
         case title = "Titre"
         case rating = "Note"
         case recent = "Récent"
@@ -43,9 +43,9 @@ struct LibraryView: View {
 
         var label: String {
             switch self {
-            case .shelf: return "Étagère"
-            case .grid: return "Grille"
-            case .list: return "Liste"
+            case .shelf: return String(localized: "Étagère")
+            case .grid: return String(localized: "Grille")
+            case .list: return String(localized: "Liste")
             }
         }
 
@@ -141,7 +141,7 @@ struct LibraryView: View {
     
     private var gameCountLabel: String {
         let count = viewStyle == .shelf ? shelfGames.count : filteredGames.count
-        return "\(count) jeu\(count > 1 ? "x" : "")"
+        return String(localized: "\(count) jeux")
     }
 
     func clearAllFilters() {
@@ -215,13 +215,13 @@ struct LibraryView: View {
                     let games = viewStyle == .shelf ? shelfGames : filteredGames
                     let query = searchText.trimmingCharacters(in: .whitespaces)
                     if games.isEmpty && !query.isEmpty {
-                        EmptyState(icon: "magnifyingglass", title: "Aucun jeu ne correspond à « \(query) »",
-                                   message: "Il n'est pas encore sur ton étagère.",
-                                   actionTitle: "Le chercher", action: { selectTab(2) })
+                        EmptyState(icon: "magnifyingglass", title: String(localized: "Aucun jeu ne correspond à « \(query) »"),
+                                   message: String(localized: "Il n'est pas encore sur ton étagère."),
+                                   actionTitle: String(localized: "Le chercher"), action: { selectTab(2) })
                             .frame(minHeight: 420)
                     } else if games.isEmpty && viewStyle == .shelf {
-                        EmptyState(icon: "books.vertical", title: "Ton étagère est vide", message: "Ajoute un jeu pour poser ta première boîte.",
-                                   actionTitle: "Ajouter un jeu", actionIcon: "plus", action: { selectTab(2) })
+                        EmptyState(icon: "books.vertical", title: String(localized: "Ton étagère est vide"), message: String(localized: "Ajoute un jeu pour poser ta première boîte."),
+                                   actionTitle: String(localized: "Ajouter un jeu"), actionIcon: "plus", action: { selectTab(2) })
                             .frame(minHeight: 420)
                     } else if viewStyle == .shelf {
                         TipView(ShelfTip())
@@ -322,7 +322,7 @@ struct LibraryView: View {
 
                         Picker(selection: $sortOption) {
                             ForEach(SortOption.allCases, id: \.self) { option in
-                                Text(option.rawValue).tag(option)
+                                Text(option.label).tag(option)
                             }
                         } label: {
                             Label("Trier par", systemImage: "arrow.up.arrow.down")
@@ -375,7 +375,7 @@ struct LibraryView: View {
                     gameToDelete = nil
                 }
             } message: {
-                Text("\(gameToDelete?.title ?? "Ce jeu") sera définitivement supprimé de ta bibliothèque.")
+                Text("\(gameToDelete?.title ?? String(localized: "Ce jeu")) sera définitivement supprimé de ta bibliothèque.")
             }
         }
     }
@@ -410,7 +410,7 @@ struct AdvancedFiltersSheet: View {
                 Section("Plateforme") {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
-                            FilterChip(label: "Toutes", isSelected: selectedPlatform == nil) {
+                            FilterChip(label: String(localized: "Toutes"), isSelected: selectedPlatform == nil) {
                                 selectedPlatform = nil
                             }
                             ForEach(availablePlatforms, id: \.self) { platform in
@@ -427,7 +427,7 @@ struct AdvancedFiltersSheet: View {
                 Section("Genre") {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
-                            FilterChip(label: "Tous", isSelected: selectedGenre == nil) {
+                            FilterChip(label: String(localized: "Tous"), isSelected: selectedGenre == nil) {
                                 selectedGenre = nil
                             }
                             ForEach(availableGenres, id: \.self) { genre in
@@ -479,7 +479,7 @@ struct AdvancedFiltersSheet: View {
                 Section("Année de sortie") {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
-                            FilterChip(label: "Toutes", isSelected: selectedYear == nil) {
+                            FilterChip(label: String(localized: "Toutes"), isSelected: selectedYear == nil) {
                                 selectedYear = nil
                             }
                             ForEach(availableYears, id: \.self) { year in
@@ -542,7 +542,7 @@ struct FilterButton: View {
                 Image(systemName: status.icon)
                     .font(DS.Typography.caption)
 
-                Text(status.rawValue)
+                Text(status.label)
                     .font(DS.Typography.bodyMedium)
 
                 if count > 0 {
@@ -563,7 +563,7 @@ struct FilterButton: View {
                 Capsule().stroke(isSelected ? status.color.opacity(0.4) : Color.gbBorder, lineWidth: 1)
             )
         }
-        .accessibilityLabel("\(status.rawValue), \(count) jeux")
+        .accessibilityLabel("\(status.label), \(String(localized: "\(count) jeux"))")
     }
 }
 
@@ -686,7 +686,7 @@ struct GameContextMenu: View {
                         }
                         store.updateGame(updatedGame)
                     }) {
-                        Label(status.rawValue, systemImage: status.icon)
+                        Label(status.label, systemImage: status.icon)
                     }
                 }
             }
@@ -728,10 +728,10 @@ struct StatsHeaderView: View {
 
     var body: some View {
         HStack(spacing: DS.Spacing.xs) {
-            MetricCard(value: "\(store.totalGames)", label: "Jeux", icon: "gamecontroller.fill", tint: GameStatus.completed.color, compact: true)
-            MetricCard(value: store.totalPlayTimeFormatted, label: "Joué", icon: "clock.fill", tint: DS.Colors.warning, compact: true)
-            MetricCard(value: Stars.average(store.averageRating), label: "Moyenne", icon: "star.fill", tint: .accent, compact: true)
-            MetricCard(value: "\(store.gamesCount(for: .completed) + store.gamesCount(for: .platinum))", label: "Finis", icon: "checkmark.circle.fill", tint: DS.Colors.warning, compact: true)
+            MetricCard(value: "\(store.totalGames)", label: String(localized: "Jeux"), icon: "gamecontroller.fill", tint: GameStatus.completed.color, compact: true)
+            MetricCard(value: store.totalPlayTimeFormatted, label: String(localized: "Joué"), icon: "clock.fill", tint: DS.Colors.warning, compact: true)
+            MetricCard(value: Stars.average(store.averageRating), label: String(localized: "Moyenne"), icon: "star.fill", tint: .accent, compact: true)
+            MetricCard(value: "\(store.gamesCount(for: .completed) + store.gamesCount(for: .platinum))", label: String(localized: "Finis"), icon: "checkmark.circle.fill", tint: DS.Colors.warning, compact: true)
         }
         .padding(DS.Spacing.md)
         .background(Color.gbDark)
@@ -743,22 +743,22 @@ struct EmptyStateView: View {
     let status: GameStatus
 
     var body: some View {
-        EmptyState(icon: status.icon, title: "Aucun jeu dans « \(status.rawValue) »", message: emptyMessage)
+        EmptyState(icon: status.icon, title: String(localized: "Aucun jeu dans « \(status.label) »"), message: emptyMessage)
             .frame(height: 300)
     }
 
     var emptyMessage: String {
         switch status {
         case .playing:
-            return "Lance-toi dans une nouvelle aventure !"
+            return String(localized: "Lance-toi dans une nouvelle aventure !")
         case .wantToPlay:
-            return "Ajoute des jeux depuis la recherche"
+            return String(localized: "Ajoute des jeux depuis la recherche")
         case .completed:
-            return "Termine des jeux pour les voir ici"
+            return String(localized: "Termine des jeux pour les voir ici")
         case .platinum:
-            return "Les jeux platinés apparaîtront ici"
+            return String(localized: "Les jeux platinés apparaîtront ici")
         case .shelved:
-            return "Les jeux abandonnés seront ici"
+            return String(localized: "Les jeux abandonnés seront ici")
         case .none:
             return ""
         }

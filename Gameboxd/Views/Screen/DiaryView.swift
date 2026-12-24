@@ -13,7 +13,7 @@ struct DiaryView: View {
     @State private var selectedDate = Date()
     @State private var viewMode: DiaryViewMode = .list
     
-    enum DiaryViewMode: String, CaseIterable {
+    enum DiaryViewMode: String, CaseIterable, LocalizedLabel {
         case list = "Liste"
         case calendar = "Calendrier"
     }
@@ -22,7 +22,7 @@ struct DiaryView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 // View Mode Picker
-                PillSegmentedControl(options: DiaryViewMode.allCases, selection: $viewMode) { $0.rawValue }
+                PillSegmentedControl(options: DiaryViewMode.allCases, selection: $viewMode) { $0.label }
                     .padding()
                     .background(Color.gbDark)
 
@@ -77,7 +77,7 @@ struct DiaryListView: View {
                     HStack(spacing: DS.Spacing.xs) {
                         ForEach(Self.filters, id: \.self) { status in
                             Button { filter = status } label: {
-                                Text(status?.rawValue ?? "Tout")
+                                Text(status?.label ?? String(localized: "Tout"))
                                     .font(DS.Typography.captionMedium)
                                     .padding(.horizontal, DS.Spacing.sm)
                                     .padding(.vertical, 6)
@@ -133,7 +133,7 @@ struct PlaySessionCard: View {
 
     private var dateLabel: String {
         Calendar.current.isDateInToday(session.date)
-            ? "Aujourd'hui"
+            ? String(localized: "Aujourd'hui")
             : session.date.formatted(.dateTime.day().month(.abbreviated).locale(.app))
     }
 
@@ -171,7 +171,7 @@ struct PlaySessionCard: View {
                         if let status, status != .none {
                             HStack(spacing: 5) {
                                 Circle().fill(status.color).frame(width: 6, height: 6)
-                                Text(status.rawValue)
+                                Text(status.label)
                             }
                         }
                         if session.duration > 0 {
@@ -260,7 +260,7 @@ struct PlaySessionDetailView: View {
                         // Date & Time
                         SessionDetailRow(
                             icon: "calendar",
-                            title: "Date",
+                            title: String(localized: "Date"),
                             value: session.date.formatted(Date.FormatStyle(date: .long, time: .shortened, locale: .app))
                         )
 
@@ -269,7 +269,7 @@ struct PlaySessionDetailView: View {
                         // Duration
                         SessionDetailRow(
                             icon: "clock.fill",
-                            title: "Durée",
+                            title: String(localized: "Durée"),
                             value: session.formattedDuration
                         )
 
@@ -287,7 +287,7 @@ struct PlaySessionDetailView: View {
 
                                 Spacer()
 
-                                TagPill(label: mood.rawValue, icon: mood.icon, isSelected: true, tint: mood.color)
+                                TagPill(label: mood.label, icon: mood.icon, isSelected: true, tint: mood.color)
                             }
                         }
 
@@ -445,11 +445,11 @@ struct DiaryCalendarView: View {
 
                 // Sessions for selected date
                 if selectedSessions.isEmpty {
-                    EmptyState(icon: "calendar.badge.exclamationmark", title: "Aucune session ce jour")
+                    EmptyState(icon: "calendar.badge.exclamationmark", title: String(localized: "Aucune session ce jour"))
                         .frame(height: 150)
                 } else {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("\(selectedSessions.count) session(s)")
+                        Text("\(selectedSessions.count) sessions")
                             .font(DS.Typography.headline)
                             .foregroundStyle(Color.textPrimary)
                             .padding(.horizontal)
@@ -475,7 +475,7 @@ struct CustomCalendarView: View {
     let datesWithSessions: Set<Date>
     
     private let calendar = Calendar.current
-    private let daysOfWeek = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"]
+    private let daysOfWeek = [String(localized: "Lun"), String(localized: "Mar"), String(localized: "Mer"), String(localized: "Jeu"), String(localized: "Ven"), String(localized: "Sam"), String(localized: "Dim")]
     
     var monthTitle: String {
         currentMonth.monthTitle
@@ -648,13 +648,13 @@ struct EmptyDiaryView: View {
 
             EmptyState(
                 icon: "book.closed",
-                title: "Ton journal est vide",
-                message: "Enregistre tes sessions de jeu pour garder une trace de tes aventures"
+                title: String(localized: "Ton journal est vide"),
+                message: String(localized: "Enregistre tes sessions de jeu pour garder une trace de tes aventures")
             )
             // Its natural height: a fixed one cut the message.
             .fixedSize(horizontal: false, vertical: true)
 
-            PrimaryButton(title: "Ajouter une session", icon: "plus.circle.fill", action: action)
+            PrimaryButton(title: String(localized: "Ajouter une session"), icon: "plus.circle.fill", action: action)
                 .padding(.horizontal, 60)
 
             Spacer()
@@ -693,11 +693,11 @@ struct AddPlaySessionView: View {
                     gameHeader
 
                     if selectedGame != nil {
-                        field("Statut") {
+                        field(String(localized: "Statut")) {
                             HStack(spacing: DS.Spacing.xxs) {
                                 ForEach(Self.statuses, id: \.self) { option in
                                     Button { status = option } label: {
-                                        Text(option.rawValue)
+                                        Text(option.label)
                                             .font(DS.Typography.captionMedium)
                                             .frame(maxWidth: .infinity)
                                             .padding(.vertical, DS.Spacing.xs)
@@ -713,11 +713,11 @@ struct AddPlaySessionView: View {
                         }
                     }
 
-                    field("Note") {
+                    field(String(localized: "Note")) {
                         StarRating(rating: $rating, size: 28)
                     }
 
-                    field("Durée") {
+                    field(String(localized: "Durée")) {
                         HStack {
                             Picker("Heures", selection: $hours) {
                                 ForEach(Array(0..<24), id: \.self) { Text("\($0) h").tag($0) }
@@ -732,18 +732,18 @@ struct AddPlaySessionView: View {
                         .background(Color.surfacePrimary, in: RoundedRectangle(cornerRadius: DS.Radius.md, style: .continuous))
                     }
 
-                    field("Date") {
+                    field(String(localized: "Date")) {
                         DatePicker("Date et heure", selection: $date)
                             .labelsHidden()
                             .tint(.accent)
                     }
 
-                    field("Ressenti") {
+                    field(String(localized: "Ressenti")) {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: DS.Spacing.xs) {
                                 ForEach(MoodTag.allCases, id: \.self) { tag in
                                     Button { mood = mood == tag ? nil : tag } label: {
-                                        Label(tag.rawValue, systemImage: tag.icon)
+                                        Label(tag.label, systemImage: tag.icon)
                                             .font(DS.Typography.captionMedium)
                                             .padding(.horizontal, DS.Spacing.sm)
                                             .padding(.vertical, DS.Spacing.xs)
@@ -757,7 +757,7 @@ struct AddPlaySessionView: View {
                         }
                     }
 
-                    field("Notes") {
+                    field(String(localized: "Notes")) {
                         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                             TextField("Qu'as-tu fait pendant cette session ?", text: $notes, axis: .vertical)
                                 .lineLimit(3...6)

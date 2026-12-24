@@ -41,7 +41,7 @@ nonisolated enum Stars {
     }
 
     static func spoken(_ rating: Double) -> String {
-        "\(text(rating)) étoile\(rating >= 2 ? "s" : "") sur \(count)"
+        rating >= 2 ? String(localized: "\(text(rating)) étoiles sur \(count)") : String(localized: "\(text(rating)) étoile sur \(count)")
     }
 
     /// "★★★★½", for shared text.
@@ -107,7 +107,7 @@ struct StarRating: View {
         .sensoryFeedback(.selection, trigger: shown)
         .accessibilityElement()
         .accessibilityLabel("Note")
-        .accessibilityValue(rating > 0 ? Stars.spoken(rating) : "Pas encore noté")
+        .accessibilityValue(rating > 0 ? Stars.spoken(rating) : String(localized: "Pas encore noté"))
         .accessibilityAdjustableAction { direction in
             switch direction {
             case .increment: rating = min(rating + step, Double(Stars.count))

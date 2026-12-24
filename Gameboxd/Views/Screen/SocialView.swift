@@ -25,7 +25,7 @@ struct SocialView: View {
     @State private var nowPlaying: [UUID: String] = [:]
     @State private var error: String?
 
-    enum Tab: String, CaseIterable { case feed = "Fil", players = "Joueurs" }
+    enum Tab: String, CaseIterable, LocalizedLabel { case feed = "Fil", players = "Joueurs" }
 
     var body: some View {
         Group {
@@ -56,14 +56,14 @@ struct SocialView: View {
             let failed = URLComponents(url: callback, resolvingAgainstBaseURL: false)?
                 .queryItems?.contains { $0.name == "error" } ?? true
             if failed {
-                error = "Steam n'a pas confirmé ce compte. Réessaie avec le compte Steam lié dans l'app."
+                error = String(localized: "Steam n'a pas confirmé ce compte. Réessaie avec le compte Steam lié dans l'app.")
                 return
             }
             await account.reloadProfile()
         } catch let authError as ASWebAuthenticationSessionError where authError.code == .canceledLogin {
             return
         } catch {
-            self.error = "La liaison avec Steam a échoué. Réessaie."
+            self.error = String(localized: "La liaison avec Steam a échoué. Réessaie.")
         }
     }
 
@@ -71,7 +71,7 @@ struct SocialView: View {
 
     private var content: some View {
         VStack(spacing: 0) {
-            PillSegmentedControl(options: Tab.allCases, selection: $tab) { $0.rawValue }
+            PillSegmentedControl(options: Tab.allCases, selection: $tab) { $0.label }
                 .padding()
 
             switch tab {
@@ -99,8 +99,8 @@ struct SocialView: View {
                 if isLoadingFeed && feed.isEmpty {
                     ProgressView().tint(.accent).frame(maxWidth: .infinity).padding(.top, 60)
                 } else if feed.isEmpty {
-                    EmptyState(icon: "person.2", title: "Ton fil est vide",
-                               message: "Suis des joueurs dans l'onglet Joueurs pour voir ce qu'ils jouent. Ton activité apparaît aussi ici.")
+                    EmptyState(icon: "person.2", title: String(localized: "Ton fil est vide"),
+                               message: String(localized: "Suis des joueurs dans l'onglet Joueurs pour voir ce qu'ils jouent. Ton activité apparaît aussi ici."))
                         .frame(minHeight: 360)
                 } else {
                     ForEach(feed) { activity in
@@ -264,8 +264,8 @@ struct PlayerProfileView: View {
                 }
 
                 HStack(spacing: DS.Spacing.lg) {
-                    Label("\(counts.followers) abonné\(counts.followers > 1 ? "s" : "")", systemImage: "person.2")
-                    Label("\(counts.following) abonnement\(counts.following > 1 ? "s" : "")", systemImage: "person.badge.plus")
+                    Label("\(counts.followers) abonnés", systemImage: "person.2")
+                    Label("\(counts.following) abonnements", systemImage: "person.badge.plus")
                 }
                 .font(DS.Typography.caption)
                 .foregroundStyle(Color.textSecondary)
@@ -364,7 +364,7 @@ private struct PlayerLibrarySection: View {
                     .font(DS.Typography.title3)
                     .foregroundStyle(Color.textPrimary)
                 Spacer()
-                Text("\(games.count) jeu\(games.count > 1 ? "x" : "")")
+                Text("\(games.count) jeux")
                     .font(DS.Typography.caption)
                     .foregroundStyle(Color.textSecondary)
             }
@@ -379,7 +379,7 @@ private struct PlayerLibrarySection: View {
                         ForEach(Self.filters.filter { status in status == nil || games.contains { $0.gameStatus == status } }, id: \.self) { status in
                             let count = status.map { s in games.filter { $0.gameStatus == s }.count } ?? games.count
                             Button { filter = status } label: {
-                                Text("\(status?.rawValue ?? "Tout") \(count)")
+                                Text("\(status?.label ?? String(localized: "Tout")) \(count)")
                                     .font(DS.Typography.captionMedium)
                                     .padding(.horizontal, DS.Spacing.sm)
                                     .padding(.vertical, 6)
@@ -431,7 +431,7 @@ private struct RemoteCover: View {
             }
         }
         .accessibilityElement()
-        .accessibilityLabel("\(game.title), \(game.gameStatus.rawValue)\(game.rating > 0 ? ", \(Stars.spoken(game.rating))" : "")")
+        .accessibilityLabel("\(game.title), \(game.gameStatus.label)\(game.rating > 0 ? ", \(Stars.spoken(game.rating))" : "")")
     }
 }
 
@@ -460,7 +460,7 @@ private struct RemoteGameSheet: View {
                                 .foregroundStyle(Color.textSecondary)
                             HStack(spacing: 5) {
                                 Circle().fill(game.gameStatus.color).frame(width: 7, height: 7)
-                                Text(game.gameStatus.rawValue)
+                                Text(game.gameStatus.label)
                             }
                             .font(DS.Typography.captionMedium)
                             .foregroundStyle(Color.textSecondary)
@@ -600,8 +600,8 @@ struct ActivityRow: View {
     var showsAuthor = true
 
     private var who: String {
-        if isMine { return "Tu" }
-        return activity.author.map { "@\($0.username)" } ?? "Un joueur"
+        if isMine { return String(localized: "Tu") }
+        return activity.author.map { "@\($0.username)" } ?? String(localized: "Un joueur")
     }
 
     private var verb: String {
@@ -633,7 +633,7 @@ struct ActivityRow: View {
                         StarRow(rating: rating)
                     }
                     if let minutes = activity.minutes, minutes > 0 {
-                        Text(minutes >= 60 ? "\(minutes / 60) h \(minutes % 60 > 0 ? "\(minutes % 60)" : "")" : "\(minutes) min")
+                        Text(formatDuration(minutes: minutes))
                     }
                     Text(activity.createdAt, format: .relative(presentation: .named))
                 }

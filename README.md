@@ -71,6 +71,8 @@ The server limits sign-in attempts and proxy calls per address and backs its dat
 
 Then open `Gameboxd.xcodeproj`, pick an iPhone simulator and run.
 
+Texts are written in French in the code; their English translations are in `Gameboxd/Localizable.xcstrings` (and `GameboxdWidget/Localizable.xcstrings` for the widgets). After a build, `python3 scripts/check-translations.py ~/Library/Developer/Xcode/DerivedData` lists the ones that are missing; CI runs it.
+
 The app also builds without any key: RAWG calls then return empty results.
 
 ## Project structure

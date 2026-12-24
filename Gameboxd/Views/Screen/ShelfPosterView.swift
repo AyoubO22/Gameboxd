@@ -164,7 +164,7 @@ struct ShelfPoster: View {
                 Text(AppInfo.name).fontWeight(.semibold)
                 Spacer()
                 if layout.hidden > 0 {
-                    Text("et \(layout.hidden) autre\(layout.hidden > 1 ? "s" : "") jeu\(layout.hidden > 1 ? "x" : "")")
+                    Text("et \(layout.hidden) autres jeux")
                 }
             }
             .font(.system(size: 15))
@@ -222,9 +222,9 @@ struct ShelfPosterView: View {
                     .tint(Color.accent)
                     .controlSize(.large)
                 } else if failed {
-                    EmptyState(icon: "photo", title: "L'image n'a pas pu être créée",
-                               message: "Réessaie dans un moment.",
-                               actionTitle: "Réessayer", actionIcon: "arrow.clockwise") {
+                    EmptyState(icon: "photo", title: String(localized: "L'image n'a pas pu être créée"),
+                               message: String(localized: "Réessaie dans un moment."),
+                               actionTitle: String(localized: "Réessayer"), actionIcon: "arrow.clockwise") {
                         failed = false
                         Task { await makePoster() }
                     }
@@ -249,16 +249,16 @@ struct ShelfPosterView: View {
 
     private var title: String {
         let name = store.userProfile.username.trimmingCharacters(in: .whitespaces)
-        return name.isEmpty || name == UserProfile.defaultUsername || store.userProfile.needsUsernameSetup ? "Mon étagère" : "L'étagère de \(name)"
+        return name.isEmpty || name == UserProfile.defaultUsername || store.userProfile.needsUsernameSetup ? String(localized: "Mon étagère") : String(localized: "L'étagère de \(name)")
     }
 
     private var facts: String {
         let count = store.myGames.count
-        var parts = ["\(count) jeu\(count > 1 ? "x" : "")"]
-        if store.totalPlayTimeMinutes >= 60 { parts.append("\(store.totalPlayTimeFormatted) de jeu") }
+        var parts = [String(localized: "\(count) jeux")]
+        if store.totalPlayTimeMinutes >= 60 { parts.append(String(localized: "\(store.totalPlayTimeFormatted) de jeu")) }
         if store.averageRating > 0 {
             let average = Stars.average(store.averageRating)
-            parts.append("\(average)/5 de moyenne")
+            parts.append(String(localized: "\(average)/5 de moyenne"))
         }
         return parts.joined(separator: " · ")
     }

@@ -17,9 +17,9 @@ struct RecommendationsView: View {
             if isLoading {
                 LoadingRecommendationsView()
             } else if recommendations.isEmpty {
-                EmptyState(icon: "sparkles", title: "Rien à te proposer pour l'instant",
-                           message: "Les suggestions viennent du service de jeux et de ta collection. Note quelques jeux, ou réessaie dans un moment.",
-                           actionTitle: "Réessayer", actionIcon: "arrow.clockwise") {
+                EmptyState(icon: "sparkles", title: String(localized: "Rien à te proposer pour l'instant"),
+                           message: String(localized: "Les suggestions viennent du service de jeux et de ta collection. Note quelques jeux, ou réessaie dans un moment."),
+                           actionTitle: String(localized: "Réessayer"), actionIcon: "arrow.clockwise") {
                     Task { await refreshRecommendations() }
                 }
                 .frame(minHeight: 420)
@@ -56,9 +56,9 @@ struct RecommendationsView: View {
             let genreGames = store.trendingGames.filter { $0.genres.contains(topGenre.0) }
             if !genreGames.isEmpty {
                 sections.append(RecommendationSection(
-                    title: "Parce que tu aimes \(topGenre.0)",
+                    title: String(localized: "Parce que tu aimes \(topGenre.0)"),
                     icon: "heart.fill",
-                    reason: "Basé sur tes \(topGenre.1) jeux de \(topGenre.0)",
+                    reason: String(localized: "\(topGenre.1) jeux de ce genre dans ta collection"),
                     games: Array(genreGames.prefix(10))
                 ))
             }
@@ -68,9 +68,9 @@ struct RecommendationsView: View {
         if let favoriteGame = store.myGames.max(by: { $0.rating < $1.rating }),
            favoriteGame.rating > 0, !store.topRated.isEmpty {
             sections.append(RecommendationSection(
-                title: "Si tu as aimé \(favoriteGame.title)",
+                title: String(localized: "Si tu as aimé \(favoriteGame.title)"),
                 icon: "sparkles",
-                reason: "Des jeux similaires",
+                reason: String(localized: "Des jeux similaires"),
                 games: Array(store.topRated.prefix(10))
             ))
         }
@@ -80,9 +80,9 @@ struct RecommendationsView: View {
             let platformGames = store.newReleases.filter { $0.platform.contains(topPlatform.0) || topPlatform.0.contains($0.platform) }
             if !platformGames.isEmpty {
                 sections.append(RecommendationSection(
-                    title: "Nouveautés \(topPlatform.0)",
+                    title: String(localized: "Nouveautés \(topPlatform.0)"),
                     icon: "gamecontroller.fill",
-                    reason: "Les dernières sorties sur ta plateforme préférée",
+                    reason: String(localized: "Les dernières sorties sur ta plateforme préférée"),
                     games: Array(platformGames.prefix(10))
                 ))
             }
@@ -93,9 +93,9 @@ struct RecommendationsView: View {
             let quickGames = store.backlog.filter { ($0.estimatedPlaytime ?? 100) < 15 }
             if !quickGames.isEmpty {
                 sections.append(RecommendationSection(
-                    title: "Jeux courts de ton backlog",
+                    title: String(localized: "Jeux courts de ton backlog"),
                     icon: "clock.fill",
-                    reason: "Parfait pour une session rapide",
+                    reason: String(localized: "Parfait pour une session rapide"),
                     games: Array(quickGames.prefix(10))
                 ))
             }
@@ -104,9 +104,9 @@ struct RecommendationsView: View {
         // Upcoming games in favorite genres
         if store.topGenres.first != nil, !store.upcomingGames.isEmpty {
             sections.append(RecommendationSection(
-                title: "Prochainement",
+                title: String(localized: "Prochainement"),
                 icon: "calendar",
-                reason: "Les sorties à venir qui pourraient te plaire",
+                reason: String(localized: "Les sorties à venir qui pourraient te plaire"),
                 games: Array(store.upcomingGames.prefix(10))
             ))
         }
@@ -115,9 +115,9 @@ struct RecommendationsView: View {
         let hiddenGems = store.topRated.filter { !store.isInLibrary($0) }
         if !hiddenGems.isEmpty {
             sections.append(RecommendationSection(
-                title: "Pépites à découvrir",
+                title: String(localized: "Pépites à découvrir"),
                 icon: "diamond.fill",
-                reason: "Des jeux bien notés que tu n'as pas encore",
+                reason: String(localized: "Des jeux bien notés que tu n'as pas encore"),
                 games: Array(hiddenGems.prefix(10))
             ))
         }

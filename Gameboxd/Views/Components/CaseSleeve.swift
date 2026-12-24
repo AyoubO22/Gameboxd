@@ -234,7 +234,7 @@ private struct SleeveBack: View {
                         .font(.system(size: 2.4 * mm, weight: .heavy).width(.condensed))
                         .foregroundStyle(Color(hex: "1A1A1A"))
                 }
-                Text([year.map { "© \($0)" }, studio].compactMap { $0 }.joined(separator: " ") + ". Tous droits réservés.")
+                Text([year.map { "© \($0)" }, studio].compactMap { $0 }.joined(separator: " ") + ". " + String(localized: "Tous droits réservés."))
                     .font(.system(size: 1.7 * mm))
                     .foregroundStyle(Color(hex: "555555"))
                     .lineLimit(3)
@@ -287,7 +287,7 @@ private struct PlaySticker: View {
                     .font(.system(size: 1.9 * mm, weight: .heavy).width(.expanded))
                     .opacity(0.85)
                 if game.status != .none {
-                    Label(game.status.rawValue, systemImage: game.status.icon)
+                    Label(game.status.label, systemImage: game.status.icon)
                         .font(.system(size: 2.9 * mm, weight: .heavy))
                 }
                 if game.rating > 0 {
@@ -299,7 +299,7 @@ private struct PlaySticker: View {
                     .font(.system(size: 2.4 * mm, weight: .bold))
                 }
                 if game.playTimeMinutes > 0 {
-                    Text(formatDuration(minutes: game.playTimeMinutes) + " jouées")
+                    Text("\(formatDuration(minutes: game.playTimeMinutes)) jouées")
                         .font(.system(size: 2.2 * mm, weight: .semibold))
                 }
             }

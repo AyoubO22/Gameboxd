@@ -39,12 +39,12 @@ struct Sticker: Identifiable, Codable, Equatable {
 
         var label: String {
             switch self {
-            case .playtime(0): return "1re session"
-            case .playtime(let h): return "\(h) h de jeu"
-            case .rated: return "Noter le jeu"
-            case .reviewed: return "Écrire une critique"
-            case .completed: return "Terminer le jeu"
-            case .platinum: return "Platiner le jeu"
+            case .playtime(0): return String(localized: "1re session")
+            case .playtime(let h): return String(localized: "\(h) h de jeu")
+            case .rated: return String(localized: "Noter le jeu")
+            case .reviewed: return String(localized: "Écrire une critique")
+            case .completed: return String(localized: "Terminer le jeu")
+            case .platinum: return String(localized: "Platiner le jeu")
             }
         }
     }

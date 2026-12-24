@@ -31,7 +31,14 @@ extension GameStore {
     
     func loadAchievements() {
         if let decoded = load([Achievement].self, key: StorageKeys.achievements) {
-            achievements = decoded
+            // Titles are saved with the progress: show them in today's language.
+            achievements = decoded.map { saved in
+                guard let definition = AchievementDefinitions.all.first(where: { $0.id == saved.id }) else { return saved }
+                var achievement = saved
+                achievement.title = definition.title
+                achievement.description = definition.description
+                return achievement
+            }
         }
     }
     
@@ -309,7 +316,7 @@ extension GameStore {
     
     func sendAchievementNotification(_ achievement: Achievement) {
         let content = UNMutableNotificationContent()
-        content.title = "Succès débloqué!"
+        content.title = String(localized: "Succès débloqué !")
         content.body = "\(achievement.icon) \(achievement.title)"
         content.sound = .default
         

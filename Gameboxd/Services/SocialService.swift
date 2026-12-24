@@ -15,12 +15,12 @@ nonisolated struct RemoteActivity: Codable, Identifiable, Equatable {
 
         var verb: String {
             switch self {
-            case .played: "a joué à"
-            case .completed: "a terminé"
-            case .platinum: "a platiné"
-            case .rated: "a noté"
-            case .reviewed: "a critiqué"
-            case .added: "a ajouté"
+            case .played: String(localized: "a joué à")
+            case .completed: String(localized: "a terminé")
+            case .platinum: String(localized: "a platiné")
+            case .rated: String(localized: "a noté")
+            case .reviewed: String(localized: "a critiqué")
+            case .added: String(localized: "a ajouté")
             }
         }
     }

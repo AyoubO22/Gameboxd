@@ -66,16 +66,16 @@ struct AuthView: View {
 
                     VStack(spacing: 14) {
                         if !isLogin {
-                            AuthTextField(icon: "at", placeholder: "Pseudo", text: $username)
+                            AuthTextField(icon: "at", placeholder: String(localized: "Pseudo"), text: $username)
                                 .textInputAutocapitalization(.never)
                                 .autocorrectionDisabled()
                             usernameHint
                         }
 
-                        AuthTextField(icon: "envelope.fill", placeholder: "E-mail", text: $email, keyboardType: .emailAddress)
+                        AuthTextField(icon: "envelope.fill", placeholder: String(localized: "E-mail"), text: $email, keyboardType: .emailAddress)
                             .textContentType(.emailAddress)
 
-                        AuthSecureField(icon: "lock.fill", placeholder: "Mot de passe", text: $password)
+                        AuthSecureField(icon: "lock.fill", placeholder: String(localized: "Mot de passe"), text: $password)
                             .textContentType(isLogin ? .password : .newPassword)
 
                         if !isLogin {
@@ -188,18 +188,18 @@ struct AuthView: View {
                 }
                 enterApp(isNewAccount: !isLogin)
             } catch AccountError.confirmEmail {
-                alert = AlertContent(title: "Vérifie tes e-mails", message: AccountError.confirmEmail.localizedDescription)
+                alert = AlertContent(title: String(localized: "Vérifie tes e-mails"), message: AccountError.confirmEmail.localizedDescription)
                 isLogin = true
                 password = ""
             } catch {
-                alert = AlertContent(title: "Oups", message: error.localizedDescription)
+                alert = AlertContent(title: String(localized: "Oups"), message: error.localizedDescription)
             }
         }
     }
 
     private func resetPassword() {
         guard SecurityManager.shared.isValidEmail(trimmedEmail) else {
-            alert = AlertContent(title: "Mot de passe oublié", message: "Entre d'abord ton adresse e-mail.")
+            alert = AlertContent(title: String(localized: "Mot de passe oublié"), message: String(localized: "Entre d'abord ton adresse e-mail."))
             return
         }
         isWorking = true
@@ -207,9 +207,9 @@ struct AuthView: View {
             defer { isWorking = false }
             do {
                 try await account.sendPasswordReset(email: trimmedEmail)
-                alert = AlertContent(title: "E-mail envoyé", message: "Un lien pour choisir un nouveau mot de passe t'attend dans ta boîte mail.")
+                alert = AlertContent(title: String(localized: "E-mail envoyé"), message: String(localized: "Un lien pour choisir un nouveau mot de passe t'attend dans ta boîte mail."))
             } catch {
-                alert = AlertContent(title: "Oups", message: error.localizedDescription)
+                alert = AlertContent(title: String(localized: "Oups"), message: error.localizedDescription)
             }
         }
     }

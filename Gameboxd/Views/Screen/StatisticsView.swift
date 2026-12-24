@@ -13,13 +13,13 @@ struct StatisticsView: View {
     @State private var selectedPeriod: StatPeriod = .year
     @State private var selectedChart: ChartType = .gamesPerMonth
     
-    enum StatPeriod: String, CaseIterable {
+    enum StatPeriod: String, CaseIterable, LocalizedLabel {
         case month = "Mois"
         case year = "Année"
         case allTime = "Tout"
     }
     
-    enum ChartType: String, CaseIterable {
+    enum ChartType: String, CaseIterable, LocalizedLabel {
         case gamesPerMonth = "Par mois"
         case byGenre = "Par genre"
         case byPlatform = "Par plateforme"
@@ -52,7 +52,7 @@ struct StatisticsView: View {
                 // Period Selector
                 Picker("Période", selection: $selectedPeriod) {
                     ForEach(StatPeriod.allCases, id: \.self) { period in
-                        Text(period.rawValue).tag(period)
+                        Text(period.label).tag(period)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -96,21 +96,21 @@ struct SummaryCardsView: View {
     var body: some View {
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
             SummaryCard(
-                title: "Total jeux",
+                title: String(localized: "Total jeux"),
                 value: "\(games.count)",
                 icon: "gamecontroller.fill",
                 color: .blue
             )
             
             SummaryCard(
-                title: "Terminés",
+                title: String(localized: "Terminés"),
                 value: "\(games.filter { $0.status == .completed || $0.status == .platinum }.count)",
                 icon: "checkmark.circle.fill",
                 color: .green
             )
             
             SummaryCard(
-                title: "Heures jouées",
+                title: String(localized: "Heures jouées"),
                 value: {
                     let totalMin = games.reduce(0) { $0 + $1.playTimeMinutes }
                     let h = totalMin / 60
@@ -121,7 +121,7 @@ struct SummaryCardsView: View {
             )
             
             SummaryCard(
-                title: "Note moyenne",
+                title: String(localized: "Note moyenne"),
                 value: {
                     let rated = games.filter { $0.rating > 0 }
                     guard !rated.isEmpty else { return "—" }
@@ -171,7 +171,7 @@ struct ChartTypeButton: View {
     
     var body: some View {
         Button(action: { selected = type }) {
-            Text(type.rawValue)
+            Text(type.label)
                 .font(DS.Typography.body)
                 .fontWeight(selected == type ? .semibold : .regular)
                 .padding(.horizontal, 16)
@@ -230,11 +230,11 @@ struct ChartContainer: View {
     
     var chartTitle: String {
         switch chartType {
-        case .gamesPerMonth: return "Jeux ajoutés par mois"
-        case .byGenre: return "Répartition par genre"
-        case .byPlatform: return "Répartition par plateforme"
-        case .byRating: return "Distribution des notes"
-        case .byStatus: return "Statut des jeux"
+        case .gamesPerMonth: return String(localized: "Jeux ajoutés par mois")
+        case .byGenre: return String(localized: "Répartition par genre")
+        case .byPlatform: return String(localized: "Répartition par plateforme")
+        case .byRating: return String(localized: "Distribution des notes")
+        case .byStatus: return String(localized: "Statut des jeux")
         }
     }
 }
@@ -315,7 +315,7 @@ struct GenreChart: View {
     var body: some View {
         Chart(genreData, id: \.genre) { item in
             SectorMark(
-                angle: .value("Count", item.count),
+                angle: .value("Nombre", item.count),
                 innerRadius: .ratio(0.5),
                 angularInset: 2
             )
@@ -453,7 +453,7 @@ struct StatusChart: View {
         for status in GameStatus.allCases where status != .none {
             let count = games.filter { $0.status == status }.count
             if count > 0 {
-                data.append((status: status.rawValue, count: count, color: status.color))
+                data.append((status: status.label, count: count, color: status.color))
             }
         }
         
@@ -463,7 +463,7 @@ struct StatusChart: View {
     var body: some View {
         Chart(statusData, id: \.status) { item in
             SectorMark(
-                angle: .value("Count", item.count),
+                angle: .value("Nombre", item.count),
                 innerRadius: .ratio(0.6),
                 angularInset: 2
             )
@@ -504,11 +504,11 @@ struct AdditionalStatsView: View {
                 .font(DS.Typography.headline)
                 .foregroundColor(.textPrimary)
             
-            StatRow(label: "Taux de complétion", value: String(format: "%.0f%%", completionRate))
-            StatRow(label: "Temps moyen par jeu", value: averagePlaytime)
-            StatRow(label: "Sessions enregistrées", value: "\(store.playSessions.count)")
-            StatRow(label: "Listes créées", value: "\(store.gameLists.count)")
-            StatRow(label: "Jeux favoris", value: "\(store.favoriteGames().count)")
+            StatRow(label: String(localized: "Taux de complétion"), value: String(format: "%.0f%%", completionRate))
+            StatRow(label: String(localized: "Temps moyen par jeu"), value: averagePlaytime)
+            StatRow(label: String(localized: "Sessions enregistrées"), value: "\(store.playSessions.count)")
+            StatRow(label: String(localized: "Listes créées"), value: "\(store.gameLists.count)")
+            StatRow(label: String(localized: "Jeux favoris"), value: "\(store.favoriteGames().count)")
         }
         .padding()
         .background(Color.gbCard)
@@ -562,8 +562,8 @@ struct GamingHabitsView: View {
                 .foregroundColor(.textPrimary)
             
             HStack(spacing: 12) {
-                HabitCard(icon: "star.fill", title: "Genre préféré", value: mostPlayedGenre, color: .purple)
-                HabitCard(icon: "display", title: "Plateforme", value: favoritePlatform, color: .blue)
+                HabitCard(icon: "star.fill", title: String(localized: "Genre préféré"), value: mostPlayedGenre, color: .purple)
+                HabitCard(icon: "display", title: String(localized: "Plateforme"), value: favoritePlatform, color: .blue)
             }
         }
         .padding()

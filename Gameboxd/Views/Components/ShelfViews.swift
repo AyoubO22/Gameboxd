@@ -658,7 +658,7 @@ struct FaceOutCase: View {
             art = await ImageCache.shared.spineArt(for: url, kind: kind)
         }
         .accessibilityElement()
-        .accessibilityLabel(game.completionPercentage > 0 ? "\(game.title), \(game.completionPercentage) % terminé" : game.title)
+        .accessibilityLabel(game.completionPercentage > 0 ? String(localized: "\(game.title), \(game.completionPercentage) % terminé") : game.title)
     }
 }
 
@@ -852,8 +852,8 @@ struct ShelfLibrary<Menu: View>: View {
             case .shelved: "shelved"
             }
         }
-        let titles = [("playing", "En cours"), ("backlog", "À jouer"), ("platinum", "Platinés"),
-                      ("done", "Terminés"), ("shelved", "Abandonnés")]
+        let titles = [("playing", String(localized: "En cours")), ("backlog", String(localized: "À jouer")), ("platinum", String(localized: "Platinés")),
+                      ("done", String(localized: "Terminés")), ("shelved", String(localized: "Abandonnés"))]
         return titles.compactMap { id, title in
             byBay[id].map { Section(id: id, title: title, games: $0) }
         }

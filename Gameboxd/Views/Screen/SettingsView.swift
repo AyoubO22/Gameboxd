@@ -712,7 +712,7 @@ struct iCloudSyncView: View {
                             .foregroundColor(.textPrimary)
                         
                         if let lastSync = lastSyncDate {
-                            Text("Dernière sync: \(lastSync.formatted(date: .abbreviated, time: .shortened))")
+                            Text("Dernière sync: \(lastSync.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: .app)))")
                                 .font(DS.Typography.caption)
                                 .foregroundColor(.textSecondary)
                         } else {

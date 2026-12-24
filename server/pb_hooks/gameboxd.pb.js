@@ -8,7 +8,7 @@
 routerAdd("GET", "/api/gameboxd/username-available", (e) => {
   const lib = require(`${__hooks}/lib.js`);
   const name = String(e.requestInfo().query.name || "").toLowerCase();
-  if (!/^[a-z0-9_]{3,20}$/.test(name) || lib.isReservedName(name)) return e.json(200, { available: false });
+  if (!/^[a-z0-9_]{3,20}$/.test(name) || lib.isReservedName(name) || lib.isOffensiveName(name)) return e.json(200, { available: false });
   let taken = true;
   try {
     $app.findFirstRecordByFilter("users", "username = {:name}", { name });
@@ -26,6 +26,7 @@ onRecordCreateRequest((e) => {
   if (lib.isReservedName(username) || lib.isReservedName(e.record.get("display_name"))) {
     throw new BadRequestError("reserved name");
   }
+  lib.checkProfileWords(e.record);
   e.next();
 }, "users");
 
@@ -36,6 +37,7 @@ onRecordUpdateRequest((e) => {
     const value = e.record.get(field);
     if (value !== before.get(field) && lib.isReservedName(value)) throw new BadRequestError("reserved name");
   }
+  lib.checkProfileWords(e.record);
   e.next();
 }, "users");
 
@@ -60,6 +62,8 @@ routerAdd("GET", "/api/gameboxd/mail-enabled", (e) => {
 onRecordCreateRequest((e) => {
   const lib = require(`${__hooks}/lib.js`);
   lib.limitPerHour("activities", "user_id", e.record.get("user_id"), 60);
+  // Shared without its text rather than refused: the review stays whole on the phone.
+  if (lib.isOffensive(e.record.get("review"))) e.record.set("review", "");
   e.next();
 }, "activities");
 
@@ -79,6 +83,7 @@ onRecordCreateRequest((e) => {
   const lib = require(`${__hooks}/lib.js`);
   lib.limitPerHour("comments", "user_id", e.record.get("user_id"), 60);
   e.record.set("text", String(e.record.get("text") || "").trim());
+  if (lib.isOffensive(e.record.get("text"))) throw new BadRequestError("offensive words");
   e.next();
 }, "comments");
 
@@ -171,6 +176,7 @@ routerAdd("POST", "/api/gameboxd/library", (e) => {
         record.set("game_id", gameId);
       }
       for (const field of lib.LIBRARY_FIELDS) record.set(field, game[field] === undefined ? null : game[field]);
+      if (lib.isOffensive(record.get("review"))) record.set("review", "");
       tx.save(record);
     }
   });

@@ -25,16 +25,6 @@ struct SettingsView: View {
     
     var body: some View {
         List {
-            // Appearance Section
-            Section {
-                NavigationLink(destination: AppIconPickerView()) {
-                    SettingsRow(icon: "app.fill", title: String(localized: "Icône de l'app"), color: .blue)
-                }
-            } header: {
-                Text("Apparence")
-            }
-            .listRowBackground(Color.gbCard)
-            
             // Notifications Section
             Section {
                 NavigationLink(destination: NotificationsSettingsView()) {
@@ -163,7 +153,7 @@ struct SettingsView: View {
                         Text(AppInfo.name)
                             .font(DS.Typography.headline)
                             .foregroundColor(.textSecondary)
-                        Text("Version 1.0.0")
+                        Text("Version \(AppInfo.version)")
                             .font(DS.Typography.caption)
                             .foregroundColor(.textSecondary.opacity(0.7))
                     }
@@ -279,45 +269,6 @@ struct SettingsRow: View {
             
             Spacer()
         }
-    }
-}
-
-// MARK: - App Icon Picker
-struct AppIconPickerView: View {
-    let iconNames = ["AppIcon", "AppIcon-Dark", "AppIcon-Retro", "AppIcon-Minimal"]
-    @State private var selectedIcon: String? = nil
-    
-    var body: some View {
-        ScrollView {
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 20) {
-                ForEach(iconNames, id: \.self) { iconName in
-                    Button(action: { setAppIcon(iconName) }) {
-                        VStack(spacing: 8) {
-                            RoundedRectangle(cornerRadius: 16)
-                                .fill(Color.gbCard)
-                                .frame(width: 80, height: 80)
-                                .overlay(
-                                    Image(systemName: "gamecontroller.fill")
-                                        .font(DS.Typography.largeTitle)
-                                        .foregroundColor(.gbCoral)
-                                )
-                            
-                            Text(iconName.replacingOccurrences(of: "AppIcon-", with: ""))
-                                .font(DS.Typography.caption)
-                                .foregroundColor(.textPrimary)
-                        }
-                    }
-                }
-            }
-            .padding()
-        }
-        .background(Color.gbDark.ignoresSafeArea())
-        .navigationTitle("Icône de l'app")
-    }
-    
-    func setAppIcon(_ name: String) {
-        let iconName = name == "AppIcon" ? nil : name
-        UIApplication.shared.setAlternateIconName(iconName)
     }
 }
 
@@ -631,7 +582,7 @@ struct AboutView: View {
                     .fontWeight(.bold)
                     .foregroundColor(.textPrimary)
                 
-                Text("Version 1.0.0")
+                Text("Version \(AppInfo.version)")
                     .font(DS.Typography.body)
                     .foregroundColor(.textSecondary)
                 

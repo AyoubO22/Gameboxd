@@ -46,7 +46,7 @@ enum LegalPage: String, Identifiable {
         ]
         case .privacy: [
             Section(title: String(localized: "Sans compte"),
-                    text: String(localized: "Ta collection, ton journal et tes notes restent sur ton téléphone, et dans ton iCloud si tu actives la synchronisation. Nous ne les recevons pas.")),
+                    text: String(localized: "Ta collection, ton journal et tes notes restent sur ton téléphone. Nous ne les recevons pas.")),
             Section(title: String(localized: "Avec un compte"),
                     text: String(localized: "Notre serveur garde ton adresse e-mail, ton pseudo, ton mot de passe sous une forme illisible, tes abonnements, tes likes, tes commentaires, les joueurs que tu bloques et tes signalements. Si tu relies Steam pour tes amis, il garde aussi ton identifiant Steam.")),
             Section(title: String(localized: "Ce que voient les autres"),
@@ -54,7 +54,7 @@ enum LegalPage: String, Identifiable {
             Section(title: String(localized: "La sauvegarde en ligne"),
                     text: String(localized: "Quand elle est activée, elle contient aussi ton journal, tes listes et tes notes privées. Les autres joueurs ne peuvent pas la lire. La désactiver l'efface.")),
             Section(title: String(localized: "Les autres services"),
-                    text: String(localized: "Pour trouver les jeux et leurs images, l'app contacte RAWG, IGDB et Steam. Si tu relies PlayStation ou Steam, elle leur demande tes jeux et tes trophées. Ta connexion PlayStation reste sur ton téléphone. Notre serveur garde aussi un journal technique (adresse IP, pages demandées) pendant quelques jours. Ces services reçoivent les données techniques nécessaires, comme ton adresse IP, et ont leurs propres règles.")),
+                    text: String(localized: "Pour trouver les jeux et leurs images, l'app contacte RAWG, IGDB et Steam. Si tu relies PlayStation ou Steam, elle leur demande tes jeux et tes trophées. Ta connexion PlayStation reste sur ton téléphone. Ces services reçoivent les données techniques nécessaires, comme ton adresse IP, et ont leurs propres règles. Notre serveur garde aussi un journal technique (adresse IP, pages demandées) pendant quelques jours.")),
             Section(title: String(localized: "Ce que nous ne faisons pas"),
                     text: String(localized: "Pas de publicité, pas de pistage, pas de vente de données.")),
             Section(title: String(localized: "Supprimer tes données"),

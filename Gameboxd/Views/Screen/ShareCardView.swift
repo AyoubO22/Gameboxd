@@ -14,7 +14,7 @@ struct ShareCardView: View {
     @State private var renderedImage: UIImage?
     @State private var showingShareSheet = false
     
-    enum ShareCardStyle: String, CaseIterable {
+    enum ShareCardStyle: String, CaseIterable, LocalizedLabel {
         case dark = "Sombre"
         case light = "Clair"
         case gradient = "Dégradé"
@@ -40,7 +40,7 @@ struct ShareCardView: View {
                         HStack(spacing: 12) {
                             ForEach(ShareCardStyle.allCases, id: \.self) { style in
                                 Button(action: { selectedStyle = style }) {
-                                    Text(style.rawValue)
+                                    Text(style.label)
                                         .font(DS.Typography.body)
                                         .padding(.horizontal, 16)
                                         .padding(.vertical, 10)

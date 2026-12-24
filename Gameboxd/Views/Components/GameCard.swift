@@ -56,7 +56,7 @@ struct GameCard: View {
                             HStack(spacing: 3) {
                                 Image(systemName: game.status.icon)
                                     .font(DS.Typography.glyph)
-                                Text(game.status.rawValue)
+                                Text(game.status.label)
                                     .font(DS.Typography.label)
                                     .lineLimit(1)
                             }
@@ -112,7 +112,7 @@ struct GameCard: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(game.title), \(game.rating > 0 ? Stars.spoken(game.rating) : "non noté"), \(game.status.rawValue)")
+        .accessibilityLabel("\(game.title), \(game.rating > 0 ? Stars.spoken(game.rating) : String(localized: "non noté")), \(game.status.label)")
         .accessibilityHint("Ouvre la fiche du jeu")
     }
 }
@@ -159,7 +159,7 @@ struct CompactGameCard: View {
                     }
 
                     if game.status != .none {
-                        TagPill(label: game.status.rawValue, icon: game.status.icon, isSelected: true, tint: game.status.color)
+                        TagPill(label: game.status.label, icon: game.status.icon, isSelected: true, tint: game.status.color)
                     }
                 }
             }

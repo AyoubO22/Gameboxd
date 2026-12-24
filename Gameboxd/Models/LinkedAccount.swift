@@ -45,25 +45,25 @@ enum GamingPlatform: String, CaseIterable, Codable, Identifiable {
     
     var description: String {
         switch self {
-        case .playstation: return "Importe ta bibliothèque PlayStation et tes trophées"
-        case .steam: return "Importe ta bibliothèque Steam et tes succès"
+        case .playstation: return String(localized: "Importe ta bibliothèque PlayStation et tes trophées")
+        case .steam: return String(localized: "Importe ta bibliothèque Steam et tes succès")
         }
     }
     
     var setupInstructions: String {
         switch self {
         case .playstation:
-            return """
-            Connecte-toi avec ton compte PlayStation : Gameboxd importe les jeux auxquels tu as joué sur PS4 et PS5, avec ton temps de jeu, et tes trophées (PS3 et Vita compris).
+            return String(localized: """
+            Connecte-toi avec ton compte PlayStation : \(AppInfo.name) importe les jeux auxquels tu as joué sur PS4 et PS5, avec ton temps de jeu, et tes trophées (PS3 et Vita compris).
             Ta connexion reste sur ce téléphone, même si ton profil PSN est privé.
-            """
+            """)
         case .steam:
-            return """
+            return String(localized: """
             Pour lier ton compte Steam :
             1. Va dans les paramètres Steam → Profil
             2. Assure-toi que ton profil est public
             3. Copie ton Steam ID ou URL de profil personnalisée
-            """
+            """)
         }
     }
 }
@@ -189,10 +189,10 @@ struct PlatformSyncResult {
     
     var summary: String {
         if isSuccess {
-            let line = "\(gamesFound) jeux trouvés, \(newGames) nouveaux, \(updatedGames) mis à jour"
+            let line = String(localized: "\(gamesFound) jeux trouvés, \(newGames) nouveaux, \(updatedGames) mis à jour")
             return note.map { "\(line)\n\($0)" } ?? line
         } else {
-            return "Erreurs : \(errors.joined(separator: ", "))"
+            return String(localized: "Erreurs : \(errors.joined(separator: ", "))")
         }
     }
 }

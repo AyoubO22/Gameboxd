@@ -124,8 +124,8 @@ extension GameStore {
             updated = refreshPlayStationGames(games)
             let check = psnService.lastStoryCheck
             let finished = games.filter { $0.storyCompleted == true }.count
-            note = "Trophées de fin : \(check.checked) jeux lus, \(finished) jeux finis repérés"
-                + (check.failed > 0 ? ", \(check.failed) échecs (\(check.firstError ?? "?"))" : "")
+            note = String(localized: "Trophées de fin : \(check.checked) jeux lus, \(finished) jeux finis repérés")
+                + (check.failed > 0 ? String(localized: ", \(check.failed) échecs (\(check.firstError ?? "?"))") : "")
             if let index = linkedAccounts.firstIndex(where: { $0.id == account.id }) {
                 linkedAccounts[index].trophyCount = profile.earnedTrophies?.total
                 linkedAccounts[index].level = profile.trophyLevel

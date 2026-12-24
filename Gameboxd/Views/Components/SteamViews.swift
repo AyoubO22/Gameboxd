@@ -69,7 +69,7 @@ struct SteamAchievementsSection: View {
         Group {
             if let progress {
                 VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-                    DetailSectionTitle(title: "Succès Steam", trailing: "\(progress.unlocked) / \(progress.total)")
+                    DetailSectionTitle(title: String(localized: "Succès Steam"), trailing: "\(progress.unlocked) / \(progress.total)")
                     ProgressView(value: Double(progress.unlocked), total: Double(max(progress.total, 1)))
                         .tint(.accent)
                     if !rarest.isEmpty {

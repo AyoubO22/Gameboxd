@@ -166,7 +166,7 @@ struct GameComparisonView: View {
     // MARK: - Rating Section
 
     private func ratingSection(left: Game, right: Game) -> some View {
-        ComparisonCard(label: "Note globale", icon: "star.fill") {
+        ComparisonCard(label: String(localized: "Note globale"), icon: "star.fill") {
             HStack(spacing: 0) {
                 // Left
                 HStack(spacing: DS.Spacing.xxs) {
@@ -191,28 +191,28 @@ struct GameComparisonView: View {
     // MARK: - Sub-ratings Section
 
     private func subRatingsSection(left: Game, right: Game) -> some View {
-        ComparisonCard(label: "Sous-notes", icon: "slider.horizontal.3") {
+        ComparisonCard(label: String(localized: "Sous-notes"), icon: "slider.horizontal.3") {
             VStack(spacing: DS.Spacing.sm) {
                 ComparisonSubRatingRow(
-                    label: "Histoire",
+                    label: String(localized: "Histoire"),
                     leftValue: left.subRatings.story,
                     rightValue: right.subRatings.story
                 )
                 Divider().background(Color.separator)
                 ComparisonSubRatingRow(
-                    label: "Gameplay",
+                    label: String(localized: "Gameplay"),
                     leftValue: left.subRatings.gameplay,
                     rightValue: right.subRatings.gameplay
                 )
                 Divider().background(Color.separator)
                 ComparisonSubRatingRow(
-                    label: "Graphismes",
+                    label: String(localized: "Graphismes"),
                     leftValue: left.subRatings.graphics,
                     rightValue: right.subRatings.graphics
                 )
                 Divider().background(Color.separator)
                 ComparisonSubRatingRow(
-                    label: "Son",
+                    label: String(localized: "Son"),
                     leftValue: left.subRatings.sound,
                     rightValue: right.subRatings.sound
                 )
@@ -223,7 +223,7 @@ struct GameComparisonView: View {
     // MARK: - Play Time Section
 
     private func playTimeSection(left: Game, right: Game) -> some View {
-        ComparisonCard(label: "Temps de jeu", icon: "clock.fill") {
+        ComparisonCard(label: String(localized: "Temps de jeu"), icon: "clock.fill") {
             HStack(spacing: 0) {
                 ComparisonValueCell(
                     value: left.formattedPlayTime,
@@ -245,7 +245,7 @@ struct GameComparisonView: View {
     // MARK: - Completion Section
 
     private func completionSection(left: Game, right: Game) -> some View {
-        ComparisonCard(label: "Complétion", icon: "chart.bar.fill") {
+        ComparisonCard(label: String(localized: "Complétion"), icon: "chart.bar.fill") {
             HStack(spacing: 0) {
                 ComparisonValueCell(
                     value: "\(left.completionPercentage)%",
@@ -267,7 +267,7 @@ struct GameComparisonView: View {
     // MARK: - Status Section
 
     private func statusSection(left: Game, right: Game) -> some View {
-        ComparisonCard(label: "Statut", icon: "tag.fill") {
+        ComparisonCard(label: String(localized: "Statut"), icon: "tag.fill") {
             HStack(spacing: 0) {
                 // Left status
                 HStack(spacing: DS.Spacing.xxs) {
@@ -275,7 +275,7 @@ struct GameComparisonView: View {
                     Image(systemName: left.status.icon)
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(left.status.color)
-                    Text(left.status.rawValue)
+                    Text(left.status.label)
                         .font(DS.Typography.captionMedium)
                         .foregroundStyle(left.status.color)
                 }
@@ -288,7 +288,7 @@ struct GameComparisonView: View {
                     Image(systemName: right.status.icon)
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(right.status.color)
-                    Text(right.status.rawValue)
+                    Text(right.status.label)
                         .font(DS.Typography.captionMedium)
                         .foregroundStyle(right.status.color)
                     Spacer()
@@ -305,7 +305,7 @@ struct GameComparisonView: View {
         let rightSet = Set(right.genres)
         let shared = leftSet.intersection(rightSet)
 
-        return ComparisonCard(label: "Genres", icon: "theatermasks.fill") {
+        return ComparisonCard(label: String(localized: "Genres"), icon: "theatermasks.fill") {
             HStack(alignment: .top, spacing: 0) {
                 // Left genres
                 GenrePillGroup(
@@ -706,10 +706,10 @@ struct GamePickerSheet: View {
                     if filteredGames.isEmpty {
                         EmptyState(
                             icon: "magnifyingglass",
-                            title: searchText.isEmpty ? "Bibliothèque vide" : "Aucun résultat",
+                            title: searchText.isEmpty ? String(localized: "Bibliothèque vide") : String(localized: "Aucun résultat"),
                             message: searchText.isEmpty
-                                ? "Ajoute des jeux à ta bibliothèque d'abord."
-                                : "Essaie un autre terme de recherche."
+                                ? String(localized: "Ajoute des jeux à ta bibliothèque d'abord.")
+                                : String(localized: "Essaie un autre terme de recherche.")
                         )
                     } else {
                         List(filteredGames) { game in
@@ -790,7 +790,7 @@ private struct PickerGameRow: View {
                     }
 
                     TagPill(
-                        label: game.status.rawValue,
+                        label: game.status.label,
                         icon: game.status.icon
                     )
                     .scaleEffect(0.85, anchor: .leading)

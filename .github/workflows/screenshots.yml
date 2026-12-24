@@ -48,7 +48,8 @@ jobs:
           # shot NAME SECONDS [launch arguments]
           shot() {
             name=$1; wait=$2; shift 2
-            xcrun simctl launch --terminate-running-process "$SIM_ID" personal.Gameboxd "$@"
+            if [[ $name == en-* ]]; then language=(-AppleLanguages "(en)" -AppleLocale en_US); else language=(-AppleLanguages "(fr)" -AppleLocale fr_FR); fi
+            xcrun simctl launch --terminate-running-process "$SIM_ID" personal.Gameboxd "$@" "${language[@]}"
             sleep "$wait"
             for attempt in 1 2 3 4 5; do
               xcrun simctl io "$SIM_ID" screenshot "shots/$name.png"
@@ -70,14 +71,23 @@ jobs:
           for screen in stats goals achievements accounts social recommendations settings auth; do
             shot "10-$screen" 8 "${demo[@]}" -debugScreen "$screen"
           done
+          # The same app in English.
+          shot en-01-onboarding 12 -hasCompletedOnboarding NO
+          shot en-02-collection 12 "${demo[@]}" -initialTab 0
+          shot en-04-search 8 "${demo[@]}" -initialTab 2
+          shot en-06-diary 8 "${demo[@]}" -initialTab 3
+          shot en-07-profile 8 "${demo[@]}" -initialTab 4
+          for screen in stats goals achievements accounts social settings auth poster; do
+            shot "en-10-$screen" 10 "${demo[@]}" -debugScreen "$screen"
+          done
           # The heaviest screens, once the simulator has settled. Collection is also taken
           # early: a blank first picture next to a full second one means a slow start.
           shot 02-collection-5s 5 "${demo[@]}" -initialTab 0
           shot 02-collection-30s 30 "${demo[@]}" -initialTab 0
           shot 03-discover 30 "${demo[@]}" -initialTab 1
           shot 22-poster 25 "${demo[@]}" -debugScreen poster
-          shot 21-game-rated 15 "${demo[@]}" -debugOpenGame "Horizon Forbidden West"
-          # Waits up to 90 s for the cover, which needs the Gameboxd server.
+          # Both wait up to 90 s for the cover, which needs the Gameboxd server.
+          shot 21-game-rated 105 "${demo[@]}" -debugOpenGame "Horizon Forbidden West"
           shot 20-game 105 "${demo[@]}" -debugOpenGame "Hades"
 
       - name: Upload

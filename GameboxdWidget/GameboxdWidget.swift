@@ -42,7 +42,7 @@ struct CurrentGameProvider: TimelineProvider {
                 coverURL: nil,
                 platform: "PC",
                 playTimeMinutes: 2700,
-                status: "En cours"
+                status: String(localized: "En cours")
             )
         )
     }
@@ -267,7 +267,7 @@ struct BacklogPickProvider: TimelineProvider {
                 coverURL: nil,
                 platform: "Switch",
                 playTimeMinutes: 0,
-                status: "À jouer"
+                status: String(localized: "À jouer")
             )
         )
     }

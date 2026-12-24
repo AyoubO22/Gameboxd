@@ -458,7 +458,7 @@ struct LinkPlatformSheet: View {
                                         .tint(.black)
                                 } else if linkSuccess {
                                     Image(systemName: "checkmark")
-                                    Text("Terminé")
+                                    Text(String(localized: "action.done", defaultValue: "Terminé"))
                                 } else {
                                     Image(systemName: "link")
                                     Text("Lier le compte")
@@ -503,7 +503,7 @@ struct LinkPlatformSheet: View {
                         ProgressView().tint(.white)
                     } else if linkSuccess {
                         Image(systemName: "checkmark")
-                        Text("Terminé")
+                        Text(String(localized: "action.done", defaultValue: "Terminé"))
                     } else {
                         Image(systemName: "playstation.logo")
                         Text("Se connecter avec PlayStation")
@@ -721,7 +721,7 @@ struct AllImportedGamesView: View {
             // Platform Filter
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    LinkedAccountsFilterChip(label: "Tout", isSelected: selectedPlatform == nil) {
+                    LinkedAccountsFilterChip(label: String(localized: "Tout"), isSelected: selectedPlatform == nil) {
                         selectedPlatform = nil
                     }
                     

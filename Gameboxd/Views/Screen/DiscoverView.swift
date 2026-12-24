@@ -15,7 +15,7 @@ struct DiscoverView: View {
 
     private static let shortDate: DateFormatter = {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "fr_FR")
+        f.locale = .app
         f.dateFormat = "d MMM"
         return f
     }()
@@ -35,9 +35,9 @@ struct DiscoverView: View {
                     if !RAWGService.shared.hasValidAPIKey {
                         APIKeyWarningView()
                     } else if store.discoverUnavailable && store.trendingGames.isEmpty {
-                        EmptyState(icon: "wifi.exclamationmark", title: "Les rayons sont vides pour l'instant",
-                                   message: "Le service de jeux ne répond pas. Ta collection reste disponible ; réessaie dans un moment.",
-                                   actionTitle: "Réessayer", actionIcon: "arrow.clockwise") {
+                        EmptyState(icon: "wifi.exclamationmark", title: String(localized: "Les rayons sont vides pour l'instant"),
+                                   message: String(localized: "Le service de jeux ne répond pas. Ta collection reste disponible ; réessaie dans un moment."),
+                                   actionTitle: String(localized: "Réessayer"), actionIcon: "arrow.clockwise") {
                             Task { await store.loadDiscoverData() }
                         }
                         .frame(minHeight: 360)
@@ -49,26 +49,26 @@ struct DiscoverView: View {
 
                     // Picked from your own tastes (genres, ratings), next to what's popular.
                     NavigationLink(destination: RecommendationsView()) {
-                        ProfileNavRow(icon: "sparkles", title: "Pour toi", subtitle: "Des jeux choisis selon tes goûts")
+                        ProfileNavRow(icon: "sparkles", title: String(localized: "Pour toi"), subtitle: String(localized: "Des jeux choisis selon tes goûts"))
                             .background(Color.surfacePrimary, in: RoundedRectangle(cornerRadius: DS.Radius.md, style: .continuous))
                     }
                     .buttonStyle(.plain)
                     .padding(.horizontal)
 
-                    StoreShelf(title: "Tendances", subtitle: "Ce qui se joue en ce moment",
+                    StoreShelf(title: String(localized: "Tendances"), subtitle: String(localized: "Ce qui se joue en ce moment"),
                                games: Array(store.trendingGames.dropFirst()), isLoading: store.isLoadingTrending,
                                namespace: aisle) { _, index in
                         // Ranks continue after the endcap's n° 1.
                         StoreSticker(text: "N° \(index + 2)")
                     }
 
-                    StoreShelf(title: "Sorties récentes", subtitle: "Arrivés ces deux derniers mois",
+                    StoreShelf(title: String(localized: "Sorties récentes"), subtitle: String(localized: "Arrivés ces deux derniers mois"),
                                games: store.newReleases, isLoading: store.isLoadingNewReleases,
                                namespace: aisle) { game, _ in
                         releaseSticker(game, tint: DS.Colors.success)
                     }
 
-                    StoreShelf(title: "Les mieux notés", subtitle: "Plébiscités par la critique",
+                    StoreShelf(title: String(localized: "Les mieux notés"), subtitle: String(localized: "Plébiscités par la critique"),
                                games: store.topRated, isLoading: store.isLoadingTopRated,
                                namespace: aisle) { game, _ in
                         if let score = game.metacriticScore {
@@ -76,7 +76,7 @@ struct DiscoverView: View {
                         }
                     }
 
-                    StoreShelf(title: "Bientôt", subtitle: "Les sorties des prochains mois",
+                    StoreShelf(title: String(localized: "Bientôt"), subtitle: String(localized: "Les sorties des prochains mois"),
                                games: store.upcomingGames, isLoading: store.isLoadingUpcoming,
                                namespace: aisle) { game, _ in
                         releaseSticker(game, tint: GameStatus.completed.color)
@@ -186,7 +186,7 @@ struct StoreShelf<Sticker: View>: View {
                                     .overlay(alignment: .topTrailing) {
                                         Group {
                                             if store.isInLibrary(game) {
-                                                StoreSticker(text: "À toi", tint: Color.accent)
+                                                StoreSticker(text: String(localized: "À toi"), tint: Color.accent)
                                             } else {
                                                 sticker(game, index)
                                             }

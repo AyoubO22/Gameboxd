@@ -99,7 +99,7 @@ struct ListRowView: View {
                     }
                 }
                 
-                Text("\(games.count) jeu\(games.count > 1 ? "x" : "")")
+                Text("\(games.count) jeux")
                     .font(DS.Typography.body)
                     .foregroundColor(.textSecondary)
                 
@@ -188,7 +188,7 @@ struct ListDetailView: View {
                             .multilineTextAlignment(.center)
                     }
                     
-                    Text("\(games.count) jeu\(games.count > 1 ? "x" : "")")
+                    Text("\(games.count) jeux")
                         .font(DS.Typography.caption)
                         .foregroundColor(.textSecondary)
                 }
@@ -444,7 +444,7 @@ struct AddGameToListView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Terminé") { dismiss() }
+                    Button(String(localized: "action.done", defaultValue: "Terminé")) { dismiss() }
                         .foregroundColor(.gbCoral)
                 }
             }

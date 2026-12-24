@@ -144,19 +144,19 @@ enum SteamServiceError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notConfigured:
-            return "L'import Steam n'est pas disponible dans cette version."
+            return String(localized: "L'import Steam n'est pas disponible dans cette version.")
         case .invalidSteamId:
-            return "Steam ID invalide. Vérifie ton identifiant Steam."
+            return String(localized: "Steam ID invalide. Vérifie ton identifiant Steam.")
         case .profilePrivate:
-            return "Ta liste de jeux Steam est privée. Dans Steam : Profil → Modifier le profil → Confidentialité → « Détails des jeux » sur Public, puis réessaie."
+            return String(localized: "Ta liste de jeux Steam est privée. Dans Steam : Profil → Modifier le profil → Confidentialité → « Détails des jeux » sur Public, puis réessaie.")
         case .networkError(let msg):
-            return "Erreur réseau Steam : \(msg)"
+            return String(localized: "Erreur réseau Steam : \(msg)")
         case .decodingError(let msg):
-            return "Erreur de données Steam : \(msg)"
+            return String(localized: "Erreur de données Steam : \(msg)")
         case .noGamesFound:
-            return "Aucun jeu trouvé sur ce compte Steam."
+            return String(localized: "Aucun jeu trouvé sur ce compte Steam.")
         case .rateLimited:
-            return "Trop de requêtes. Réessaie dans quelques minutes."
+            return String(localized: "Trop de requêtes. Réessaie dans quelques minutes.")
         }
     }
 }

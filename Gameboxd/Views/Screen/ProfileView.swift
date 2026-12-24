@@ -106,25 +106,25 @@ struct ProfileNavigationSection: View {
     var body: some View {
         VStack(spacing: 0) {
             NavigationLink(destination: SocialView()) {
-                ProfileNavRow(icon: "person.2.fill", title: "Amis", subtitle: "Suis tes amis et vois ce qu'ils jouent")
+                ProfileNavRow(icon: "person.2.fill", title: String(localized: "Amis"), subtitle: String(localized: "Suis tes amis et vois ce qu'ils jouent"))
             }
             Divider().overlay(Color.gbBorder)
             NavigationLink(destination: StatisticsView()) {
-                ProfileNavRow(icon: "chart.bar.fill", title: "Statistiques", subtitle: "Graphiques détaillés")
+                ProfileNavRow(icon: "chart.bar.fill", title: String(localized: "Statistiques"), subtitle: String(localized: "Graphiques détaillés"))
             }
             Divider().overlay(Color.gbBorder)
             NavigationLink(destination: AchievementsView()) {
-                ProfileNavRow(icon: "trophy.fill", title: "Succès", subtitle: "Tes badges")
+                ProfileNavRow(icon: "trophy.fill", title: String(localized: "Succès"), subtitle: String(localized: "Tes badges"))
             }
             Divider().overlay(Color.gbBorder)
             NavigationLink(destination: GoalsView()) {
-                ProfileNavRow(icon: "target", title: "Objectifs", subtitle: "Défis mensuels")
+                ProfileNavRow(icon: "target", title: String(localized: "Objectifs"), subtitle: String(localized: "Défis mensuels"))
             }
             Divider().overlay(Color.gbBorder)
             NavigationLink(destination: LinkedAccountsView()) {
                 ProfileNavRow(
                     icon: "link.badge.plus",
-                    title: "Comptes liés",
+                    title: String(localized: "Comptes liés"),
                     subtitle: "PlayStation, Steam",
                     count: store.linkedAccounts.isEmpty ? nil : store.linkedAccounts.count
                 )
@@ -187,7 +187,7 @@ struct MyListsSection: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHeader(title: "Mes listes", trailing: "Voir tout") { showingLists = true }
+            SectionHeader(title: String(localized: "Mes listes"), trailing: String(localized: "Voir tout")) { showingLists = true }
                 .padding(.horizontal)
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -281,17 +281,17 @@ struct YearInReviewView: View {
                 
                 // Stats Cards
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: DS.Spacing.xs) {
-                    MetricCard(value: "\(stats.gamesPlayed)", label: "Jeux joués", icon: "gamecontroller.fill")
-                    MetricCard(value: "\(stats.gamesCompleted)", label: "Terminés", icon: "checkmark.circle.fill")
-                    MetricCard(value: "\(stats.totalPlayTime / 60)h", label: "Temps de jeu", icon: "clock.fill")
-                    MetricCard(value: Stars.average(stats.averageRating), label: "Note moyenne", icon: "star.fill")
+                    MetricCard(value: "\(stats.gamesPlayed)", label: String(localized: "Jeux joués"), icon: "gamecontroller.fill")
+                    MetricCard(value: "\(stats.gamesCompleted)", label: String(localized: "Terminés"), icon: "checkmark.circle.fill")
+                    MetricCard(value: "\(stats.totalPlayTime / 60)h", label: String(localized: "Temps de jeu"), icon: "clock.fill")
+                    MetricCard(value: Stars.average(stats.averageRating), label: String(localized: "Note moyenne"), icon: "star.fill")
                 }
                 .padding(.horizontal)
                 
                 // Top Genres
                 if !stats.topGenres.isEmpty {
                     VStack(alignment: .leading, spacing: 12) {
-                        SectionHeader(title: "Top Genres")
+                        SectionHeader(title: String(localized: "Top Genres"))
                         
                         ForEach(stats.topGenres.prefix(3), id: \.0) { genre, count in
                             HStack {
@@ -312,7 +312,7 @@ struct YearInReviewView: View {
                 // Favorite Game
                 if let favorite = stats.favoriteGame {
                     VStack(alignment: .leading, spacing: 12) {
-                        SectionHeader(title: "Jeu préféré")
+                        SectionHeader(title: String(localized: "Jeu préféré"))
                         
                         HStack {
                             Rectangle()
@@ -386,7 +386,7 @@ struct ListDetailViewFromProfile: View {
 
                 // Games
                 if gamesInList.isEmpty {
-                    EmptyState(icon: "tray", title: "Liste vide", message: "Ajoute des jeux depuis leur page de détail")
+                    EmptyState(icon: "tray", title: String(localized: "Liste vide"), message: String(localized: "Ajoute des jeux depuis leur page de détail"))
                         .frame(height: 220)
                 } else {
                     LazyVStack(spacing: 12) {
@@ -517,7 +517,7 @@ struct ShowcaseSection: View {
         let coverWidth = slotWidth.rounded(.down)
 
         VStack(alignment: .leading, spacing: DS.Spacing.sm) {
-            ShelfLabel(title: "Ma vitrine", count: favorites.count)
+            ShelfLabel(title: String(localized: "Ma vitrine"), count: favorites.count)
 
             HStack(alignment: .bottom, spacing: gap) {
                 ForEach(favorites) { game in
@@ -610,8 +610,8 @@ struct ShowcasePicker: View {
             }
             .overlay {
                 if candidates.isEmpty {
-                    EmptyState(icon: "books.vertical", title: "Ta collection est vide",
-                               message: "Ajoute des jeux depuis Recherche pour les exposer ici.")
+                    EmptyState(icon: "books.vertical", title: String(localized: "Ta collection est vide"),
+                               message: String(localized: "Ajoute des jeux depuis Recherche pour les exposer ici."))
                 }
             }
         }
@@ -628,19 +628,23 @@ struct YearStorySection: View {
     private var headline: String {
         let done = store.completedThisYear
         let goal = store.userProfile.yearlyGoal
-        let jeux = done > 1 ? "jeux" : "jeu"
-        if goal > 0 && done >= goal { return "Objectif \(year) atteint : \(done) \(jeux) terminés." }
-        if done == 0 { return goal > 0 ? "Aucun jeu terminé en \(year) pour l'instant. Ton objectif : \(goal)." : "Aucun jeu terminé en \(year) pour l'instant." }
-        return goal > 0 ? "En \(year), tu as terminé \(done) \(jeux) sur \(goal)." : "En \(year), tu as terminé \(done) \(jeux)."
+        let games = String(localized: "\(done) jeux")
+        let year = String(self.year) // not "2 026"
+        if goal > 0 && done >= goal { return String(localized: "Objectif \(year) atteint, avec \(games) au compteur.") }
+        if done == 0 {
+            return goal > 0 ? String(localized: "Aucun jeu terminé en \(year) pour l'instant. Ton objectif : \(goal).")
+                : String(localized: "Aucun jeu terminé en \(year) pour l'instant.")
+        }
+        return goal > 0 ? String(localized: "En \(year), tu as terminé \(games) sur \(goal).") : String(localized: "En \(year), tu as terminé \(games).")
     }
 
     private var detail: String {
         var parts: [String] = []
         let hours = store.totalPlayTimeMinutes / 60
-        if hours > 0 { parts.append("\(hours) h de jeu au compteur.") }
-        if let genre = store.topGenres.first?.0 { parts.append("Genre favori : \(genre).") }
+        if hours > 0 { parts.append(String(localized: "\(hours) h de jeu au compteur.")) }
+        if let genre = store.topGenres.first?.0 { parts.append(String(localized: "Genre favori : \(genre).")) }
         if store.averageRating > 0 {
-            parts.append("Note moyenne : \(Stars.average(store.averageRating)) sur 5.")
+            parts.append(String(localized: "Note moyenne : \(Stars.average(store.averageRating)) sur 5."))
         }
         return parts.joined(separator: " ")
     }
@@ -702,6 +706,6 @@ struct GoalNotches: View {
             }
         }
         .accessibilityElement()
-        .accessibilityLabel("\(done) jeux terminés sur un objectif de \(goal)")
+        .accessibilityLabel("\(done) jeux terminés, objectif : \(goal)")
     }
 }

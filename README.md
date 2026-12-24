@@ -10,6 +10,7 @@
 
 - **Your library as a shelf.** Games you're playing stand face out, everything else spine out, on walnut planks. Each game has a status: playing, want to play, completed, platinum or shelved.
 - **The box in 3D.** Open a game and its case turns in RealityKit: cover on the front, a spine in the cover's color, your notes on the back. Drag it and it keeps its momentum.
+- **Shareable shelf.** Your bookcase as a picture the size of a phone story.
 - **Ratings and reviews.** Ratings by half stars, written reviews with a spoiler flag, mood tags, custom tags and your own lists.
 - **Play sessions.** A live play timer, and a diary with a calendar of every session you logged.
 - **Stats.** Swift Charts of games per month, genres and platforms, plus total play time, for any period.

@@ -20,6 +20,7 @@ struct LibraryView: View {
     @State private var gameToDelete: Game? = nil
     @State private var showingDeleteConfirm = false
     @State private var showingComparison = false
+    @State private var showingPoster = false
     @State private var searchText = ""
     
     // Advanced Filters
@@ -295,6 +296,14 @@ struct LibraryView: View {
             // hand-made buttons above the covers.
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
+                    if !store.myGames.isEmpty {
+                        Button { showingPoster = true } label: {
+                            Image(systemName: "square.and.arrow.up")
+                                .foregroundStyle(Color.textPrimary)
+                        }
+                        .accessibilityLabel("Partager mon étagère")
+                    }
+
                     Button(action: { showingAdvancedFilters = true }) {
                         Image(systemName: activeFiltersCount > 0
                               ? "line.3.horizontal.decrease.circle.fill"
@@ -339,6 +348,9 @@ struct LibraryView: View {
                     }
                     .accessibilityLabel("Affichage et tri")
                 }
+            }
+            .sheet(isPresented: $showingPoster) {
+                ShelfPosterView()
             }
             .sheet(isPresented: $showingComparison) {
                 GameComparisonView()

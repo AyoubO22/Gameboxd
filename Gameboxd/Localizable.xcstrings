@@ -1644,22 +1644,6 @@
         }
       }
     },
-    "Apparence" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appearance"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apparence"
-          }
-        }
-      }
-    },
     "Appliquer" : {
       "localizations" : {
         "en" : {
@@ -5129,22 +5113,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Icône"
-          }
-        }
-      }
-    },
-    "Icône de l'app" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App icon"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Icône de l'app"
           }
         }
       }
@@ -8933,18 +8901,18 @@
         }
       }
     },
-    "Pour trouver les jeux et leurs images, l'app contacte RAWG, IGDB et Steam. Si tu relies PlayStation ou Steam, elle leur demande tes jeux et tes trophées. Ta connexion PlayStation reste sur ton téléphone. Notre serveur garde aussi un journal technique (adresse IP, pages demandées) pendant quelques jours. Ces services reçoivent les données techniques nécessaires, comme ton adresse IP, et ont leurs propres règles." : {
+    "Pour trouver les jeux et leurs images, l'app contacte RAWG, IGDB et Steam. Si tu relies PlayStation ou Steam, elle leur demande tes jeux et tes trophées. Ta connexion PlayStation reste sur ton téléphone. Ces services reçoivent les données techniques nécessaires, comme ton adresse IP, et ont leurs propres règles. Notre serveur garde aussi un journal technique (adresse IP, pages demandées) pendant quelques jours." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To find games and their images, the app contacts RAWG, IGDB and Steam. If you link PlayStation or Steam, it asks them for your games and trophies. Your PlayStation sign-in stays on your phone. Our server also keeps a technical log (IP address, requests) for a few days. These services receive the technical data they need, such as your IP address, and have their own policies."
+            "value" : "To find games and their images, the app contacts RAWG, IGDB and Steam. If you link PlayStation or Steam, it asks them for your games and trophies. Your PlayStation sign-in stays on your phone. These services receive the technical data they need, such as your IP address, and have their own policies. Our server also keeps a technical log (IP address, requests) for a few days."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour trouver les jeux et leurs images, l'app contacte RAWG, IGDB et Steam. Si tu relies PlayStation ou Steam, elle leur demande tes jeux et tes trophées. Ta connexion PlayStation reste sur ton téléphone. Notre serveur garde aussi un journal technique (adresse IP, pages demandées) pendant quelques jours. Ces services reçoivent les données techniques nécessaires, comme ton adresse IP, et ont leurs propres règles."
+            "value" : "Pour trouver les jeux et leurs images, l'app contacte RAWG, IGDB et Steam. Si tu relies PlayStation ou Steam, elle leur demande tes jeux et tes trophées. Ta connexion PlayStation reste sur ton téléphone. Ces services reçoivent les données techniques nécessaires, comme ton adresse IP, et ont leurs propres règles. Notre serveur garde aussi un journal technique (adresse IP, pages demandées) pendant quelques jours."
           }
         }
       }
@@ -11043,18 +11011,18 @@
         }
       }
     },
-    "Ta collection, ton journal et tes notes restent sur ton téléphone, et dans ton iCloud si tu actives la synchronisation. Nous ne les recevons pas." : {
+    "Ta collection, ton journal et tes notes restent sur ton téléphone. Nous ne les recevons pas." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your collection, diary and notes stay on your phone, and in your iCloud if you turn on sync. We don't receive them."
+            "value" : "Your collection, diary and notes stay on your phone. We don't receive them."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta collection, ton journal et tes notes restent sur ton téléphone, et dans ton iCloud si tu actives la synchronisation. Nous ne les recevons pas."
+            "value" : "Ta collection, ton journal et tes notes restent sur ton téléphone. Nous ne les recevons pas."
           }
         }
       }
@@ -12457,18 +12425,18 @@
         }
       }
     },
-    "Version 1.0.0" : {
+    "Version %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Version 1.0.0"
+            "value" : "Version %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Version 1.0.0"
+            "value" : "Version %@"
           }
         }
       }

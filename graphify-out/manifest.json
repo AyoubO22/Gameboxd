@@ -1,8 +1,8 @@
 {
   ".github/workflows/ci.yml": {
-    "mtime": 1798117429.917367,
-    "seen": 1798117452.783029,
-    "ast_hash": "417ac1dae3a75d646f1fc833c2f2c779",
+    "mtime": 1798138289.8928921,
+    "seen": 1798138303.1353123,
+    "ast_hash": "b7bc74577d62bb3b026a96feb73b35bc",
     "semantic_hash": ""
   },
   ".github/workflows/release.yml": {
@@ -468,9 +468,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/SettingsView.swift": {
-    "mtime": 1798134669.134807,
-    "seen": 1798134700.4184794,
-    "ast_hash": "956e3494de0069f3b40b208adfd03eb7",
+    "mtime": 1798138289.8883219,
+    "seen": 1798138303.1354463,
+    "ast_hash": "77748b6a847fc442820c7c858f1a1849",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/ShareCardView.swift": {
@@ -666,63 +666,63 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798134698.2813768,
-    "seen": 1798134700.4185362,
-    "ast_hash": "46404833b566ad6dc3e9194ed5423dc0",
+    "mtime": 1798138438.7061787,
+    "seen": 1798138440.2564516,
+    "ast_hash": "475581f5823032c9516ff6f6684c07f0",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-120x120 1.png": {
-    "mtime": 1798073718.5752587,
-    "seen": 1798073834.7717996,
-    "ast_hash": "1d8cc75fd305defb43ef4290ef871850",
+    "mtime": 1798138287.6096938,
+    "seen": 1798138303.1355107,
+    "ast_hash": "a9f8fac2388d9cbc5a2ece104f172783",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-120x120.png": {
-    "mtime": 1798073718.5752587,
-    "seen": 1798073834.7718003,
-    "ast_hash": "1d8cc75fd305defb43ef4290ef871850",
+    "mtime": 1798138287.6296937,
+    "seen": 1798138303.135512,
+    "ast_hash": "a9f8fac2388d9cbc5a2ece104f172783",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-180x180.png": {
-    "mtime": 1798073718.5752587,
-    "seen": 1798073834.771801,
-    "ast_hash": "fbd2393682a9cdb2a9bbae2519d4acc5",
+    "mtime": 1798138287.673694,
+    "seen": 1798138303.135513,
+    "ast_hash": "1b4061cf8f9fa1408aa8400b6db8e207",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-40x40.png": {
-    "mtime": 1798073718.5752587,
-    "seen": 1798073834.771802,
-    "ast_hash": "a579a20db77a4404f54099858c7cae46",
+    "mtime": 1798138287.6186848,
+    "seen": 1798138303.1355143,
+    "ast_hash": "aafec65b89c01b8616147c6cf2a9f93a",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-58x58.png": {
-    "mtime": 1798073718.5752587,
-    "seen": 1798073834.7718027,
-    "ast_hash": "04083ed98a2d1923f20923bd5578ae90",
+    "mtime": 1798138289.8873138,
+    "seen": 1798138303.1355157,
+    "ast_hash": "cc3d6b390d35189b6f944d3922fcceb8",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-60x60.png": {
-    "mtime": 1798073718.5752587,
-    "seen": 1798073834.7718034,
-    "ast_hash": "7fafe7332ac736c451f9919f5dcd511d",
+    "mtime": 1798138287.6167233,
+    "seen": 1798138303.135517,
+    "ast_hash": "552c6be680a780f1a07b85ad61fa7462",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-80x80.png": {
-    "mtime": 1798073718.5752587,
-    "seen": 1798073834.771804,
-    "ast_hash": "fca0f9f5b7a422eedbc1831061fb84a1",
+    "mtime": 1798138287.6776938,
+    "seen": 1798138303.1355183,
+    "ast_hash": "4c390dceed1dd9b6fbbbc28004417f6f",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-87x87.png": {
-    "mtime": 1798073718.5752587,
-    "seen": 1798073834.7718048,
-    "ast_hash": "6a17093a48991955fb2d1f437b39adbd",
+    "mtime": 1798138287.6816938,
+    "seen": 1798138303.1355193,
+    "ast_hash": "d31825bee51a3381721b2cf13cb9c3e0",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore.png": {
-    "mtime": 1798073718.577951,
-    "seen": 1798073834.771806,
-    "ast_hash": "26f243dd53c96185d5bcc2f8718c98c2",
+    "mtime": 1798138289.877694,
+    "seen": 1798138303.1355205,
+    "ast_hash": "df1dfb5f89e14cb3626e7bc3d6568ec1",
     "semantic_hash": ""
   },
   ".github/workflows/screenshots.yml": {
@@ -786,9 +786,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Utils/AppInfo.swift": {
-    "mtime": 1798134669.132215,
-    "seen": 1798134700.418409,
-    "ast_hash": "db15d32090778ed3459d91375ca729c0",
+    "mtime": 1798138289.8888464,
+    "seen": 1798138303.135369,
+    "ast_hash": "db488016b043cfb622d93f52fe589cfc",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/LocalizedLabel.swift": {
@@ -822,15 +822,27 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/LegalView.swift": {
-    "mtime": 1798134697.8704555,
-    "seen": 1798134700.4184678,
-    "ast_hash": "a014ff62816616ebe0e52271d3da503f",
+    "mtime": 1798138289.8921623,
+    "seen": 1798138303.1354315,
+    "ast_hash": "cad96fde69b170ee9ce08f69f569b179",
     "semantic_hash": ""
   },
   "scripts/screenshots-from-log.sh": {
     "mtime": 1798134613.5629554,
     "seen": 1798134700.4185197,
     "ast_hash": "92f4dfe7adaa583862ffb5f3adc2ae01",
+    "semantic_hash": ""
+  },
+  "scripts/check-archive.py": {
+    "mtime": 1798138289.9052474,
+    "seen": 1798138303.1354897,
+    "ast_hash": "8e0861c51b79744b890e8c29ed23c4bb",
+    "semantic_hash": ""
+  },
+  "scripts/testflight.sh": {
+    "mtime": 1798138426.485697,
+    "seen": 1798138440.2564287,
+    "ast_hash": "16f726961f66a4d937c5b520bf8e6656",
     "semantic_hash": ""
   }
 }

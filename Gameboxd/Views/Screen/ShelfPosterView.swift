@@ -50,8 +50,20 @@ struct ShelfPosterLayout {
             used += spine
         }
         if !row.isEmpty { rows.append(row) }
+        // Everything fits: share the spines out, rather than a full shelf over a near-empty one.
+        let shelved = front.count + rows.reduce(0) { $0 + $1.count }
+        if rows.count == 2, shelved == games.count {
+            let all = rows[0] + rows[1]
+            let half = (all.count + 1) / 2
+            let shared = [Array(all[..<half]), Array(all[half...])]
+            // Thin Switch cases on one side can leave the other too wide.
+            let fits = shared.allSatisfy { row in
+                row.reduce(CGFloat(0)) { $0 + PlatformBand(platform: $1.platform).spineWidth } <= width
+            }
+            if fits { rows = shared }
+        }
         spines = rows
-        hidden = games.count - front.count - rows.reduce(0) { $0 + $1.count }
+        hidden = games.count - shelved
     }
 
     private static func rank(_ game: Game) -> Double {
@@ -209,7 +221,7 @@ struct ShelfPosterView: View {
 
     private var title: String {
         let name = store.userProfile.username.trimmingCharacters(in: .whitespaces)
-        return name.isEmpty || store.userProfile.needsUsernameSetup ? "Mon étagère" : "L'étagère de \(name)"
+        return name.isEmpty || name == UserProfile.defaultUsername || store.userProfile.needsUsernameSetup ? "Mon étagère" : "L'étagère de \(name)"
     }
 
     private var facts: String {
@@ -217,7 +229,7 @@ struct ShelfPosterView: View {
         var parts = ["\(count) jeu\(count > 1 ? "x" : "")"]
         if store.totalPlayTimeMinutes >= 60 { parts.append("\(store.totalPlayTimeFormatted) de jeu") }
         if store.averageRating > 0 {
-            let average = store.averageRating.formatted(.number.precision(.fractionLength(1)).locale(.app))
+            let average = Stars.average(store.averageRating)
             parts.append("\(average)/5 de moyenne")
         }
         return parts.joined(separator: " · ")

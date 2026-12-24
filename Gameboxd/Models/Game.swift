@@ -469,6 +469,9 @@ struct UserProfile: Codable {
         }
     }
 
+    /// Until the player picks a pseudo.
+    static let defaultUsername = "Gamer"
+
     /// Colours the player can give their profile, coral first.
     static let themePalette = ["F2553C", "FF9F0A", "FFD60A", "30D158", "64D2FF", "0A84FF", "BF5AF2", "FF375F"]
 
@@ -480,7 +483,7 @@ struct UserProfile: Codable {
     var themeColor: Color { themeHex.map(Color.init(hex:)) ?? .gbCoral }
     
     init(
-        username: String = "Gamer",
+        username: String = UserProfile.defaultUsername,
         bio: String = "",
         avatarEmoji: String = "🎮",
         favoriteGameIds: [UUID] = [],

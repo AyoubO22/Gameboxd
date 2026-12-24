@@ -94,7 +94,7 @@ struct UsernameSetupView: View {
         .interactiveDismissDisabled(true)
         .onAppear {
             // Pre-fill from social auth data
-            if store.userProfile.username != "Gamer" && store.userProfile.username != "Joueur Apple" && store.userProfile.username != "Joueur Google" {
+            if store.userProfile.username != UserProfile.defaultUsername && store.userProfile.username != "Joueur Apple" && store.userProfile.username != "Joueur Google" {
                 username = store.userProfile.username
             }
         }

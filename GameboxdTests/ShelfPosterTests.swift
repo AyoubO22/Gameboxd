@@ -30,6 +30,14 @@ final class ShelfPosterTests: XCTestCase {
         XCTAssertGreaterThan(layout.hidden, 0)
     }
 
+    func testSpinesAreSharedBetweenTheTwoShelves() {
+        let games = (0..<29).map { game("Jeu \($0)", rating: 3) }
+        let layout = ShelfPosterLayout(games: games, favorites: [])
+        XCTAssertEqual(layout.spines.map(\.count), [13, 13])
+        XCTAssertEqual(layout.hidden, 0)
+        XCTAssertEqual(Set(layout.faceOut.map(\.id) + layout.spines.joined().map(\.id)).count, 29)
+    }
+
     /// The tallest cases (PC) on every shelf must still leave room for the title and the footer.
     func testTheTallestCasesFitOnThePage() {
         let games = (0..<200).map { game("Jeu \($0)", platform: "PC") }

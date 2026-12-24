@@ -57,8 +57,6 @@ jobs:
           shot 00-warm-up 30 "${demo[@]}" # the first launch is slow
           rm shots/00-warm-up.jpg
           shot 01-onboarding 15 -hasCompletedOnboarding NO
-          shot 02-collection 10 "${demo[@]}" -initialTab 0
-          shot 03-discover 15 "${demo[@]}" -initialTab 1
           shot 04-search 8 "${demo[@]}" -initialTab 2
           shot 05-search-results 12 "${demo[@]}" -initialTab 2 -debugSearch zelda
           shot 06-diary 8 "${demo[@]}" -initialTab 3
@@ -66,6 +64,11 @@ jobs:
           for screen in stats goals achievements accounts social recommendations settings auth; do
             shot "10-$screen" 8 "${demo[@]}" -debugScreen "$screen"
           done
+          # The heaviest screens, once the simulator has settled. Collection is also taken
+          # early: a blank first picture next to a full second one means a slow start.
+          shot 02-collection-5s 5 "${demo[@]}" -initialTab 0
+          shot 02-collection-30s 30 "${demo[@]}" -initialTab 0
+          shot 03-discover 30 "${demo[@]}" -initialTab 1
           # Waits up to 90 s for the cover, which needs the Gameboxd server.
           shot 20-game 105 "${demo[@]}" -debugOpenGame "Hades"
 

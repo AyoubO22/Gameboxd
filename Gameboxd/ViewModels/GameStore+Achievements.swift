@@ -37,6 +37,7 @@ extension GameStore {
     
     func saveAchievements() {
         fileStore.save(achievements, key: StorageKeys.achievements)
+        OnlineBackup.shared.schedule(self)
     }
     
     func checkAchievements() {
@@ -179,6 +180,7 @@ extension GameStore {
     
     func saveCustomTags() {
         fileStore.save(customTags, key: StorageKeys.customTags)
+        OnlineBackup.shared.schedule(self)
     }
     
     func addCustomTag(_ tag: CustomTag) {
@@ -201,6 +203,7 @@ extension GameStore {
     func saveMonthlyGoals() {
         fileStore.save(monthlyGoals, key: StorageKeys.monthlyGoals)
         fileStore.save(completedGoals, key: StorageKeys.completedGoals)
+        OnlineBackup.shared.schedule(self)
     }
     
     func addMonthlyGoal(_ goal: MonthlyGoal) {

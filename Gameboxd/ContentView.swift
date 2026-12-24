@@ -19,6 +19,7 @@ struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     #if DEBUG
     @State private var debugGame: Game?
+    @State private var showingDebugScreen = false
     #endif
 
     var body: some View {
@@ -74,7 +75,8 @@ struct ContentView: View {
             // Offline, the profile can't load: stay on the space the app opened with.
             if let id = AccountService.shared.profile?.id {
                 store.switchAccount(to: id)
-                await LibrarySync.shared.restore(into: store)
+                // The backup first: it has everything, the public mirror only the games.
+                if await OnlineBackup.shared.sync(store) { await LibrarySync.shared.restore(into: store) }
             }
             await SocialService.shared.migrateLegacySharing()
             await SocialService.shared.loadFollowing()
@@ -106,6 +108,22 @@ struct ContentView: View {
         }
         .fullScreenCover(item: $debugGame) { game in
             NavigationStack { GameDetailView(game: game) }
+        }
+        // Launch argument `-debugScreen stats`: open a page that sits behind the tabs.
+        .task { showingDebugScreen = UserDefaults.standard.string(forKey: "debugScreen") != nil }
+        .fullScreenCover(isPresented: $showingDebugScreen) {
+            NavigationStack {
+                switch UserDefaults.standard.string(forKey: "debugScreen") {
+                case "stats": StatisticsView()
+                case "goals": GoalsView()
+                case "achievements": AchievementsView()
+                case "accounts": LinkedAccountsView()
+                case "social": SocialView()
+                case "recommendations": RecommendationsView()
+                case "auth": AuthView()
+                default: SettingsView()
+                }
+            }
         }
         #endif
     }

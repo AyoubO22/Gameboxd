@@ -205,7 +205,7 @@ struct SocialView: View {
             Text("Suis tes amis")
                 .font(DS.Typography.title)
                 .foregroundStyle(Color.textPrimary)
-            Text("Crée un compte gratuit pour suivre des joueurs et partager ce que tu joues. Ta collection reste sur ton téléphone.")
+            Text("Crée un compte gratuit pour suivre des joueurs et partager ce que tu joues. Il sauvegarde aussi ta collection en ligne.")
                 .font(DS.Typography.body)
                 .foregroundStyle(Color.textSecondary)
                 .multilineTextAlignment(.center)

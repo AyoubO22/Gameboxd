@@ -98,6 +98,16 @@ struct SettingsView: View {
                     }
                     .tint(.accent)
 
+                    Toggle(isOn: Bindable(OnlineBackup.shared).isOn) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Sauvegarde en ligne")
+                            Text("Tes jeux, ton journal, tes listes et tes notes privées te suivent si tu changes de téléphone. Les autres joueurs ne peuvent pas la voir. La désactiver efface la copie en ligne.")
+                                .font(DS.Typography.caption)
+                                .foregroundStyle(Color.textSecondary)
+                        }
+                    }
+                    .tint(.accent)
+
                     Button(action: { showingDeleteAccount = true }) {
                         SettingsRow(icon: "person.crop.circle.badge.xmark", title: "Supprimer mon compte", color: .red)
                     }
@@ -175,7 +185,7 @@ struct SettingsView: View {
                 }
             }
         } message: {
-            Text("Ton profil public, tes abonnements et ton activité seront effacés. Les jeux enregistrés sur ce téléphone restent.")
+            Text("Ton profil public, tes abonnements, ton activité et ta sauvegarde en ligne seront effacés. Les jeux enregistrés sur ce téléphone restent.")
         }
         .alert("Oups", isPresented: Binding(get: { accountError != nil }, set: { if !$0 { accountError = nil } })) {
             Button("OK", role: .cancel) {}

@@ -103,7 +103,7 @@ struct SocialView: View {
                                message: String(localized: "Suis des joueurs dans l'onglet Joueurs pour voir ce qu'ils jouent. Ton activité apparaît aussi ici."))
                         .frame(minHeight: 360)
                 } else {
-                    ForEach(feed) { activity in
+                    ForEach(feed.filter { !social.isHidden($0) }) { activity in
                         ActivityRow(activity: activity, isMine: activity.userId == account.profile?.id)
                     }
                 }
@@ -235,7 +235,7 @@ struct PlayerProfileView: View {
     @State private var counts: (followers: Int, following: Int) = (0, 0)
     @State private var error: String?
 
-    private var isFollowing: Bool { social.following.contains(player.id) }
+    private var isBlocked: Bool { social.blocked.contains(player.id) }
 
     var body: some View {
         ScrollView {
@@ -263,28 +263,10 @@ struct PlayerProfileView: View {
                     Text(bio).font(DS.Typography.body).foregroundStyle(Color.textSecondary)
                 }
 
-                HStack(spacing: DS.Spacing.lg) {
-                    Label("\(counts.followers) abonnés", systemImage: "person.2")
-                    Label("\(counts.following) abonnements", systemImage: "person.badge.plus")
-                }
-                .font(DS.Typography.caption)
-                .foregroundStyle(Color.textSecondary)
-
-                FollowButton(player: player, followerCount: $counts.followers, error: $error)
-
-                PlayerLibrarySection(games: library)
-
-                Text("Activité récente")
-                    .font(DS.Typography.title3)
-                    .foregroundStyle(Color.textPrimary)
-                if activities.isEmpty {
-                    Text("Rien de partagé pour l'instant.")
-                        .font(DS.Typography.body)
-                        .foregroundStyle(Color.textTertiary)
+                if isBlocked {
+                    BlockedPlayerNotice(player: player, error: $error)
                 } else {
-                    LazyVStack(spacing: 0) {
-                        ForEach(activities) { ActivityRow(activity: $0, isMine: false, showsAuthor: false) }
-                    }
+                    page
                 }
             }
             .padding()
@@ -293,22 +275,61 @@ struct PlayerProfileView: View {
         .background(Color.gbDark.ignoresSafeArea())
         .navigationTitle("@\(player.username)")
         .navigationBarTitleDisplayMode(.inline)
-        .task {
-            async let list = social.activities(of: player.id)
-            async let numbers = social.counts(for: player.id)
-            async let games = LibrarySync.shared.library(of: player.id)
-            library = (try? await games) ?? []
-            if let steamId = player.steamId {
-                playing = await SteamService.shared.summaries(steamIds: [steamId]).first?.gameextrainfo
+        .toolbar {
+            if !isBlocked {
+                ToolbarItem(placement: .topBarTrailing) {
+                    ModerationMenu(kind: .player, targetId: player.id, playerId: player.id, playerName: player.username)
+                }
             }
-            activities = (try? await list) ?? []
-            counts = (try? await numbers) ?? (0, 0)
+        }
+        .task(id: isBlocked) {
+            guard !isBlocked else { return }
+            await load()
         }
         .alert("Oups", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(error ?? "")
         }
+    }
+
+    @ViewBuilder
+    private var page: some View {
+        HStack(spacing: DS.Spacing.lg) {
+            Label("\(counts.followers) abonnés", systemImage: "person.2")
+            Label("\(counts.following) abonnements", systemImage: "person.badge.plus")
+        }
+        .font(DS.Typography.caption)
+        .foregroundStyle(Color.textSecondary)
+
+        FollowButton(player: player, followerCount: $counts.followers, error: $error)
+
+        PlayerLibrarySection(games: library)
+
+        Text("Activité récente")
+            .font(DS.Typography.title3)
+            .foregroundStyle(Color.textPrimary)
+        if activities.isEmpty {
+            Text("Rien de partagé pour l'instant.")
+                .font(DS.Typography.body)
+                .foregroundStyle(Color.textTertiary)
+        } else {
+            LazyVStack(spacing: 0) {
+                ForEach(activities.filter { !social.isHidden($0) }) { ActivityRow(activity: $0, isMine: false, showsAuthor: false) }
+            }
+        }
+    }
+
+    private func load() async {
+        async let list = social.activities(of: player.id)
+        async let numbers = social.counts(for: player.id)
+        async let games = LibrarySync.shared.library(of: player.id)
+        library = (try? await games) ?? []
+        if let steamId = player.steamId {
+            playing = await SteamService.shared.summaries(steamIds: [steamId]).first?.gameextrainfo
+        }
+        activities = (try? await list) ?? []
+        counts = (try? await numbers) ?? (0, 0)
     }
 }
 
@@ -598,6 +619,9 @@ struct ActivityRow: View {
     let activity: RemoteActivity
     let isMine: Bool
     var showsAuthor = true
+    var showsReactions = true
+
+    private var hasReactionBar: Bool { showsReactions && SocialService.shared.reactions[activity.id] != nil }
 
     private var who: String {
         if isMine { return String(localized: "Tu") }
@@ -644,12 +668,15 @@ struct ActivityRow: View {
                     Text(review)
                         .font(DS.Typography.body)
                         .foregroundStyle(Color.textSecondary)
-                        .lineLimit(4)
+                        .lineLimit(showsReactions ? 4 : nil) // whole above its comments
                 }
+
+                if hasReactionBar { ReactionBar(activity: activity, isMine: isMine) }
             }
             Spacer(minLength: 0)
         }
-        .padding(.vertical, DS.Spacing.sm)
+        .padding(.top, DS.Spacing.sm)
+        .padding(.bottom, hasReactionBar ? 0 : DS.Spacing.sm) // the bar has its own margins
         .overlay(alignment: .bottom) {
             Rectangle().fill(Color.gbBorder).frame(height: 0.5).padding(.leading, 52)
         }

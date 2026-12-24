@@ -58,20 +58,80 @@ routerAdd("GET", "/api/gameboxd/mail-enabled", (e) => {
 // ── Flood limits: one account can't bury everyone's feed ─────────────────────
 
 onRecordCreateRequest((e) => {
-  const since = new Date(Date.now() - 3600 * 1000).toISOString().replace("T", " ");
-  const recent = $app.findRecordsByFilter("activities", "user_id = {:u} && created_at > {:since}", "", 60, 0,
-    { u: e.record.get("user_id"), since }).length;
-  if (recent >= 60) throw new TooManyRequestsError("rate limit: too many activities");
+  const lib = require(`${__hooks}/lib.js`);
+  lib.limitPerHour("activities", "user_id", e.record.get("user_id"), 60);
   e.next();
 }, "activities");
 
 onRecordCreateRequest((e) => {
-  const since = new Date(Date.now() - 3600 * 1000).toISOString().replace("T", " ");
-  const recent = $app.findRecordsByFilter("follows", "follower_id = {:u} && created_at > {:since}", "", 100, 0,
-    { u: e.record.get("follower_id"), since }).length;
-  if (recent >= 100) throw new TooManyRequestsError("rate limit: too many follows");
+  const lib = require(`${__hooks}/lib.js`);
+  lib.limitPerHour("follows", "follower_id", e.record.get("follower_id"), 100);
   e.next();
 }, "follows");
+
+onRecordCreateRequest((e) => {
+  const lib = require(`${__hooks}/lib.js`);
+  lib.limitPerHour("likes", "user_id", e.record.get("user_id"), 300);
+  e.next();
+}, "likes");
+
+onRecordCreateRequest((e) => {
+  const lib = require(`${__hooks}/lib.js`);
+  lib.limitPerHour("comments", "user_id", e.record.get("user_id"), 60);
+  e.record.set("text", String(e.record.get("text") || "").trim());
+  e.next();
+}, "comments");
+
+// ── Likes, comments, blocking, reports ───────────────────────────────────────
+
+// Each activity comes with its number of likes and comments, and whether you like it.
+// Players you blocked, or who blocked you, don't count: you can't see them either.
+onRecordEnrich((e) => {
+  const me = e.requestInfo && e.requestInfo.auth ? e.requestInfo.auth.id : "";
+  const count = (collection, extra) => $app.countRecords(collection, $dbx.exp(
+    "activity_id = {:a} AND user_id NOT IN (SELECT blocked_id FROM blocks WHERE blocker_id = {:me})"
+      + " AND user_id NOT IN (SELECT blocker_id FROM blocks WHERE blocked_id = {:me})" + (extra || ""),
+    { a: e.record.id, me }));
+  e.record.withCustomData(true);
+  e.record.set("likes", count("likes"));
+  e.record.set("liked", count("likes", " AND user_id = {:me}") > 0);
+  e.record.set("comments", count("comments"));
+  e.next();
+}, "activities");
+
+// Blocking someone also ends the follows between the two players.
+onRecordAfterCreateSuccess((e) => {
+  const pair = { a: e.record.get("blocker_id"), b: e.record.get("blocked_id") };
+  const follows = $app.findRecordsByFilter("follows",
+    "(follower_id = {:a} && followee_id = {:b}) || (follower_id = {:b} && followee_id = {:a})", "", 0, 0, pair);
+  for (const follow of follows) $app.delete(follow);
+  e.next();
+}, "blocks");
+
+// The server copies what was reported, so deleting it afterwards doesn't hide it, and
+// nobody can report words that were never written.
+onRecordCreateRequest((e) => {
+  const lib = require(`${__hooks}/lib.js`);
+  lib.limitPerHour("reports", "reporter_id", e.record.get("reporter_id"), 30);
+  const collections = { player: "users", activity: "activities", comment: "comments" };
+  const kind = e.record.get("kind");
+  if (!collections[kind]) throw new BadRequestError("bad request");
+  let target, player;
+  try {
+    target = $app.findRecordById(collections[kind], e.record.get("target_id"));
+    player = kind === "player" ? target : $app.findRecordById("users", target.get("user_id"));
+  } catch (_) {
+    throw new NotFoundError("nothing to report");
+  }
+  e.record.set("player", player.get("username"));
+  e.record.set("content", {
+    player: () => [target.get("display_name"), target.get("bio")].filter(Boolean).join("\n"),
+    activity: () => [target.get("game_title"), target.get("review")].filter(Boolean).join("\n"),
+    comment: () => target.get("text"),
+  }[kind]());
+  e.record.set("handled", false);
+  e.next();
+}, "reports");
 
 // ── Library mirror: upsert by game, remove, or clear, in one call ────────────
 // { upsert: [library game], remove: [game id], removeAll: bool }

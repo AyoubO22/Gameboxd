@@ -84,5 +84,53 @@ enum DemoShelf {
         Game(title: "Death Stranding", developer: "Kojima Productions", platform: "PlayStation 4", releaseYear: "2019", ageRating: "mature", boxArtURL: "", coverColor: Color(hex: "2F3B44"), status: .shelved, playTimeMinutes: 9 * 60, startedDate: daysAgo(600), genres: ["Action"]),
         Game(title: "Sea of Thieves", developer: "Rare", platform: "Xbox One", releaseYear: "2018", ageRating: "teen", boxArtURL: "", coverColor: Color(hex: "2E7D8C"), status: .shelved, playTimeMinutes: 6 * 60, startedDate: daysAgo(800), genres: ["Adventure"]),
     ]
+
+    // MARK: - A friends' feed (`-debugScreen feed` or `comments`)
+
+    static let feed: [RemoteActivity] = decode("""
+    [{"id":"00000000-0000-4000-8000-000000000001","user_id":"00000000-0000-4000-8000-0000000000a1","kind":"reviewed",
+      "game_title":"Hollow Knight","rating":4.5,"review":"Forty hours lost in Hallownest, and I'd go back tomorrow.",
+      "likes":12,"liked":true,"comments":3,"created_at":"\(serverDate(hoursAgo: 2))","expand":{"user_id":{"username":"lea_plays"}}},
+     {"id":"00000000-0000-4000-8000-000000000002","user_id":"00000000-0000-4000-8000-0000000000a2","kind":"platinum",
+      "game_title":"Elden Ring","likes":28,"liked":false,"comments":7,"created_at":"\(serverDate(hoursAgo: 5))","expand":{"user_id":{"username":"max_ps5"}}},
+     {"id":"00000000-0000-4000-8000-000000000003","user_id":"00000000-0000-4000-8000-0000000000a3","kind":"played",
+      "game_title":"Baldur's Gate 3","minutes":135,"likes":0,"liked":false,"comments":0,"created_at":"\(serverDate(hoursAgo: 26))","expand":{"user_id":{"username":"nour"}}}]
+    """)
+
+    static let comments: [RemoteComment] = decode("""
+    [{"id":"00000000-0000-4000-8000-000000000011","activity_id":"00000000-0000-4000-8000-000000000001","user_id":"00000000-0000-4000-8000-0000000000a2",
+      "text":"The soundtrack alone deserves five stars.","created_at":"\(serverDate(hoursAgo: 1.5))","expand":{"user_id":{"username":"max_ps5"}}},
+     {"id":"00000000-0000-4000-8000-000000000012","activity_id":"00000000-0000-4000-8000-000000000001","user_id":"00000000-0000-4000-8000-0000000000a3",
+      "text":"Did you beat the Radiance?","created_at":"\(serverDate(hoursAgo: 1))","expand":{"user_id":{"username":"nour"}}},
+     {"id":"00000000-0000-4000-8000-000000000013","activity_id":"00000000-0000-4000-8000-000000000001","user_id":"00000000-0000-4000-8000-0000000000a1",
+      "text":"On the 41st try 😅","created_at":"\(serverDate(hoursAgo: 0.5))","expand":{"user_id":{"username":"lea_plays"}}}]
+    """)
+
+    private static func serverDate(hoursAgo hours: Double) -> String {
+        ISO8601DateFormatter().string(from: Date(timeIntervalSinceNow: -hours * 3600))
+    }
+
+    private static func decode<T: Decodable>(_ json: String) -> [T] {
+        do {
+            return try Backend.decoder.decode([T].self, from: Data(json.utf8))
+        } catch {
+            assertionFailure("demo feed: \(error)")
+            return []
+        }
+    }
+}
+
+struct DemoFeedView: View {
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 0) {
+                ForEach(DemoShelf.feed) { ActivityRow(activity: $0, isMine: false) }
+            }
+            .padding(.horizontal)
+        }
+        .background(Color.gbDark.ignoresSafeArea())
+        .navigationTitle("Amis")
+        .onAppear { SocialService.shared.remember(DemoShelf.feed) }
+    }
 }
 #endif

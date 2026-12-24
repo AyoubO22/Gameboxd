@@ -17,6 +17,7 @@ Formerly Gameboxd: the repository, the code and the bundle identifier keep that 
 - **Play sessions.** A live play timer, and a diary with a calendar of every session you logged.
 - **Stats.** Swift Charts of games per month, genres and platforms, plus total play time, for any period.
 - **Goals and achievements.** Monthly goals and 19 achievements to unlock.
+- **Friends.** Follow players, see what they play, like and comment. Block or report anyone.
 - **Backlog picker.** Can't choose what to play next? Spin the wheel.
 - **Discover.** Trending games, new releases, top rated, upcoming and similar games from RAWG's database of 500,000+ titles, with portrait box art from IGDB.
 - **The rest.** Share cards in four styles, a home screen widget, Sign in with Apple, and an interface in English and French.
@@ -39,7 +40,7 @@ Formerly Gameboxd: the repository, the code and the bundle identifier keep that 
 | Home screen widget | ✅ Separate target, shares data through an App Group |
 | Steam | ⚠️ Real REST client, through the Gameboxd server's `steam` route (Steam Web API key stays on the server) |
 | PlayStation, Google sign-in | ⚠️ Stubs that show the intended API shape |
-| Social feed | ⚠️ Local demo data, no backend yet |
+| Friends: feed, likes, comments, blocking and reports | ✅ Through the Gameboxd server. Reports land in its `reports` collection, read in the admin console |
 
 ## Getting started
 

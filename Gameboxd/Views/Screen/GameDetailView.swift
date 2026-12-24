@@ -234,7 +234,7 @@ struct GameDetailView: View {
     }
     
     private func shareGame() {
-        let text = "\(game.title) - \(game.rating > 0 ? Stars.plain(game.rating) : "Non noté") sur Gameboxd"
+        let text = "\(game.title) - \(game.rating > 0 ? Stars.plain(game.rating) : "Non noté") sur \(AppInfo.name)"
         let activityVC = UIActivityViewController(activityItems: [text], applicationActivities: nil)
         
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,

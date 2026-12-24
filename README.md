@@ -1,4 +1,6 @@
-# Gameboxd
+# Kwestd
+
+Formerly Gameboxd: the repository, the code and the bundle identifier keep that name.
 
 **Letterboxd for video games.** An iOS app to rate, review and track the games you play, built with SwiftUI.
 

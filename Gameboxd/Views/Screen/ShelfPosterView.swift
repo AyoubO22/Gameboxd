@@ -117,7 +117,7 @@ struct ShelfPoster: View {
             }
 
             HStack {
-                Text(Self.appName).fontWeight(.semibold)
+                Text(AppInfo.name).fontWeight(.semibold)
                 Spacer()
                 if layout.hidden > 0 {
                     Text("et \(layout.hidden) autre\(layout.hidden > 1 ? "s" : "") jeu\(layout.hidden > 1 ? "x" : "")")
@@ -149,10 +149,6 @@ struct ShelfPoster: View {
     private func faceHeight(_ game: Game) -> CGFloat {
         CaseFront(kind: PlatformBand(platform: game.platform).kind, mm: ShelfPosterLayout.coverWidth / 135).size.height
     }
-
-    /// From the bundle, so the poster follows if the app is renamed.
-    static let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
-        ?? Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "Gameboxd"
 }
 
 /// Prepares the poster, shows it, shares it.

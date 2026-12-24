@@ -143,7 +143,7 @@ struct SocialView: View {
             }
             let newSteamFriends = steamFriends.filter { !social.following.contains($0.id) }
             if query.count < 2 && !newSteamFriends.isEmpty {
-                Section("Tes amis Steam sur Gameboxd") {
+                Section("Tes amis Steam sur \(AppInfo.name)") {
                     ForEach(newSteamFriends) { player in
                         NavigationLink(destination: PlayerProfileView(player: player)) {
                             PlayerRow(player: player, playing: nowPlaying[player.id])

@@ -142,7 +142,7 @@ struct SettingsView: View {
                 HStack {
                     Spacer()
                     VStack(spacing: 4) {
-                        Text("Gameboxd")
+                        Text(AppInfo.name)
                             .font(DS.Typography.headline)
                             .foregroundColor(.textSecondary)
                         Text("Version 1.0.0")
@@ -230,7 +230,7 @@ struct SettingsView: View {
             if let url = urls.first {
                 let success = store.importData(from: url)
                 if !success {
-                    importErrorMessage = "Le fichier sélectionné n'a pas pu être lu. Vérifie qu'il s'agit d'un export Gameboxd valide."
+                    importErrorMessage = "Le fichier sélectionné n'a pas pu être lu. Vérifie qu'il s'agit d'un export \(AppInfo.name) valide."
                     showingImportError = true
                 }
             }
@@ -425,7 +425,7 @@ struct NotificationsSettingsView: View {
                 } else if let error = error {
                     permissionAlertMessage = "Erreur : \(error.localizedDescription)"
                 } else {
-                    permissionAlertMessage = "Les notifications ont été refusées. Tu peux les activer dans Réglages > Gameboxd."
+                    permissionAlertMessage = "Les notifications ont été refusées. Tu peux les activer dans Réglages > \(AppInfo.name)."
                 }
                 showingPermissionAlert = true
             }
@@ -443,7 +443,7 @@ struct NotificationsSettingsView: View {
             }
             
             let content = UNMutableNotificationContent()
-            content.title = "Gameboxd"
+            content.title = AppInfo.name
             content.body = "Les notifications fonctionnent ! Tu seras rappelé de jouer."
             content.sound = .default
             
@@ -608,7 +608,7 @@ struct AboutView: View {
                         .foregroundColor(.gbDark)
                 }
                 
-                Text("Gameboxd")
+                Text(AppInfo.name)
                     .font(DS.Typography.largeTitle)
                     .fontWeight(.bold)
                     .foregroundColor(.textPrimary)

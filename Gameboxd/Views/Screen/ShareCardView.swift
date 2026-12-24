@@ -184,7 +184,7 @@ struct GameShareCard: View {
                 HStack(spacing: 6) {
                     Image(systemName: "gamecontroller.fill")
                         .font(DS.Typography.caption)
-                    Text("Gameboxd")
+                    Text(AppInfo.name)
                         .font(DS.Typography.caption)
                         .fontWeight(.medium)
                 }

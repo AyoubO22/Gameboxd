@@ -47,7 +47,7 @@ struct AuthView: View {
                         }
                         .shadow(color: .gbCoral.opacity(0.4), radius: 20)
 
-                        Text("Gameboxd")
+                        Text(AppInfo.name)
                             .font(DS.Typography.display(44))
                             .foregroundColor(.textPrimary)
 

@@ -40,6 +40,8 @@ call GET "/api/gameboxd/username-available?name=alice"
 check "free pseudo is available" "$(jq -r .available <<<"$BODY")" true
 call GET "/api/gameboxd/username-available?name=admin"
 check "reserved pseudo is not" "$(jq -r .available <<<"$BODY")" false
+call GET "/api/gameboxd/username-available?name=kwestd_team"
+check "nor is the app's own name" "$(jq -r .available <<<"$BODY")" false
 
 signup alice; ALICE=$(jq -r .token <<<"$BODY"); ALICE_ID=$(jq -r .record.id <<<"$BODY")
 signup bob;   BOB=$(jq -r .token <<<"$BODY");   BOB_ID=$(jq -r .record.id <<<"$BODY")

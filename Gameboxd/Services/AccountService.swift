@@ -43,7 +43,7 @@ enum AccountError: LocalizedError {
         case .usernameTaken: "Ce pseudo est déjà pris."
         case .invalidUsername: "Le pseudo doit faire 3 à 20 caractères : lettres minuscules, chiffres ou _."
         case .confirmEmail: "Compte créé ! Confirme ton adresse avec le lien reçu par e-mail, puis connecte-toi."
-        case .noMailServer: "Le serveur Gameboxd n'envoie pas encore d'e-mails : la réinitialisation n'est pas disponible. Demande à la personne qui gère le serveur de changer ton mot de passe."
+        case .noMailServer: "Le serveur \(AppInfo.name) n'envoie pas encore d'e-mails : la réinitialisation n'est pas disponible. Demande à la personne qui gère le serveur de changer ton mot de passe."
         case .message(let text): text
         }
     }
@@ -196,7 +196,7 @@ final class AccountService {
         }
         if error is URLError {
             // The server runs on the Mac: off, asleep, or not on this Wi-Fi.
-            return .message("Serveur Gameboxd injoignable. Vérifie que le Mac est allumé et sur le même Wi‑Fi.")
+            return .message("Serveur \(AppInfo.name) injoignable. Vérifie que le Mac est allumé et sur le même Wi‑Fi.")
         }
         return .message("Une erreur est survenue. Réessaie.")
     }

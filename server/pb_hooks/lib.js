@@ -18,6 +18,13 @@ function isReservedName(name) {
     /^(admin|administrateur|administrator|moderateur|moderator|modo|support|staff|team|official|officiel)([_ ]|$)/.test(n);
 }
 
+// Refuses the request once this player made `max` records in the last hour.
+function limitPerHour(collection, field, userId, max) {
+  const since = new Date(Date.now() - 3600 * 1000).toISOString().replace("T", " ");
+  const recent = $app.countRecords(collection, $dbx.exp(`${field} = {:u} AND created_at > {:since}`, { u: userId, since }));
+  if (recent >= max) throw new TooManyRequestsError(`rate limit: too many ${collection}`);
+}
+
 function query(params) {
   return Object.keys(params).map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(params[k])).join("&");
 }
@@ -188,6 +195,6 @@ const LIBRARY_FIELDS = ["rawg_id", "title", "platform", "release_year", "cover_u
 const LIBRARY_QUOTA = 10000;
 
 module.exports = {
-  STEAM_ID, env, isReservedName, parseQuery, igdb, steamURL, makeState, readState, steamLoginURL,
+  STEAM_ID, env, isReservedName, limitPerHour, parseQuery, igdb, steamURL, makeState, readState, steamLoginURL,
   verifiedSteamId, backToApp, LIBRARY_FIELDS, LIBRARY_QUOTA,
 };

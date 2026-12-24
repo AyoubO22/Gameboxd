@@ -45,6 +45,10 @@ nonisolated struct RemoteActivity: Codable, Identifiable, Equatable {
     let review: String?
     let minutes: Int?
     let createdAt: Date
+    /// Added by the server to each activity (pb_hooks); nil on a server without them yet.
+    let likes: Int?
+    let liked: Bool?
+    let comments: Int?
     private let expand: Expand?
     var author: Author? { expand?.user }
 
@@ -54,12 +58,68 @@ nonisolated struct RemoteActivity: Codable, Identifiable, Equatable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, kind, rating, review, minutes
+        case id, kind, rating, review, minutes, likes, liked, comments
         case userId = "user_id"
         case gameTitle = "game_title"
         case gameCoverURL = "game_cover_url"
         case expand
         case createdAt = "created_at"
+    }
+}
+
+/// A comment under an activity.
+nonisolated struct RemoteComment: Codable, Identifiable, Equatable {
+    static let maxLength = 500
+
+    let id: UUID
+    let activityId: UUID
+    let userId: UUID
+    let text: String
+    let createdAt: Date
+    private let expand: RemoteActivity.Expand?
+    var author: RemoteActivity.Author? { expand?.user }
+
+    enum CodingKeys: String, CodingKey {
+        case id, text, expand
+        case activityId = "activity_id"
+        case userId = "user_id"
+        case createdAt = "created_at"
+    }
+
+    /// Spaces around it removed; nil when there's nothing to send or it's too long. The
+    /// server counts Unicode scalars, not characters as shown (an emoji can hold several).
+    static func sendable(_ text: String) -> String? {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty || trimmed.unicodeScalars.count > maxLength ? nil : trimmed
+    }
+}
+
+/// Likes and comments of one activity, as shown under it.
+nonisolated struct Reactions: Equatable {
+    var likes: Int
+    var liked: Bool
+    var comments: Int
+
+    mutating func toggleLike() {
+        liked.toggle()
+        likes = max(0, likes + (liked ? 1 : -1))
+    }
+}
+
+/// What can be reported to the person who runs the server.
+nonisolated enum ReportKind: String { case player, activity, comment }
+
+nonisolated enum ReportReason: String, CaseIterable {
+    case harassment, hate, sexual, spam, other
+
+    var label: String {
+        switch self {
+        case .harassment: String(localized: "Harcèlement ou menaces")
+        case .hate: String(localized: "Propos haineux")
+        case .sexual: String(localized: "Contenu sexuel ou choquant")
+        case .spam: String(localized: "Spam ou arnaque")
+        case .other: String(localized: "Autre chose")
+        }
     }
 }
 
@@ -79,9 +139,16 @@ nonisolated private struct SteamLinkResponse: Decodable {
 }
 
 nonisolated private struct Follow: Codable {
-    var id: String?
     let follower_id: UUID
     let followee_id: UUID
+}
+
+nonisolated private struct Block: Decodable {
+    let blocked_id: UUID
+}
+
+nonisolated private struct RecordId: Decodable {
+    let id: String
 }
 
 nonisolated private struct NewFollow: Encodable {
@@ -96,6 +163,14 @@ final class SocialService {
 
     /// Ids of the players you follow.
     private(set) var following: Set<UUID> = []
+    /// Ids of the players you blocked.
+    private(set) var blocked: Set<UUID> = []
+    /// Likes and comments of the activities on screen, shared by the feed and the player pages.
+    private(set) var reactions: [UUID: Reactions] = [:]
+    /// Activities you just deleted, gone from the lists already loaded.
+    private var deletedActivities: Set<UUID> = []
+    /// Likes on their way to the server: a second tap waits its turn.
+    private var pendingLikes: Set<UUID> = []
 
     /// Public profile (Réglages): your collection and activity are visible to other players.
     /// On by default. Stored in `profiles.is_public`, so the server enforces it: while it's
@@ -161,7 +236,7 @@ final class SocialService {
         guard myId != nil, text.count >= 2 else { return [] }
         let players: [RemoteProfile] = try await backend.list("users", filter: "username ~ \(Backend.quoted(text))",
                                                               sort: "username", limit: 20)
-        return players.filter { $0.id != myId }
+        return players.filter { $0.id != myId && !blocked.contains($0.id) }
     }
 
     func profiles(ids: Set<UUID>) async throws -> [RemoteProfile] {
@@ -212,9 +287,11 @@ final class SocialService {
     // MARK: - Following
 
     func loadFollowing() async {
-        guard let myId else { following = []; return }
+        guard let myId else { following = []; blocked = []; return }
         let rows: [Follow]? = try? await backend.list("follows", filter: "follower_id = \(Backend.quoted(myId.serverId))", limit: 10_000)
         following = Set((rows ?? []).map(\.followee_id))
+        let blocks: [Block]? = try? await backend.list("blocks", limit: 10_000) // the server only lists yours
+        blocked = Set((blocks ?? []).map(\.blocked_id))
     }
 
     func follow(_ id: UUID) async throws {
@@ -233,8 +310,7 @@ final class SocialService {
         guard let myId else { return }
         following.remove(id)
         do {
-            let rows: [Follow] = try await backend.list("follows", filter: "follower_id = \(Backend.quoted(myId.serverId)) && followee_id = \(Backend.quoted(id.serverId))")
-            for row in rows { if let rowId = row.id { try await backend.send("DELETE", "/api/collections/follows/records/\(rowId)") } }
+            try await deleteRecords("follows", filter: "follower_id = \(Backend.quoted(myId.serverId)) && followee_id = \(Backend.quoted(id.serverId))")
         } catch {
             following.insert(id)
             throw AccountService.translate(error)
@@ -252,14 +328,18 @@ final class SocialService {
     /// What you and the players you follow did lately, newest first.
     func feed() async throws -> [RemoteActivity] {
         guard let myId else { return [] }
-        return try await backend.list("activities", filter: Self.feedFilter(for: myId.serverId),
-                                      sort: "-created_at", expand: "user_id", limit: 60)
+        let feed: [RemoteActivity] = try await backend.list("activities", filter: Self.feedFilter(for: myId.serverId),
+                                                            sort: "-created_at", expand: "user_id", limit: 60)
+        remember(feed)
+        return feed
     }
 
     func activities(of id: UUID) async throws -> [RemoteActivity] {
         guard myId != nil else { return [] }
-        return try await backend.list("activities", filter: "user_id = \(Backend.quoted(id.serverId))",
-                                      sort: "-created_at", expand: "user_id", limit: 30)
+        let list: [RemoteActivity] = try await backend.list("activities", filter: "user_id = \(Backend.quoted(id.serverId))",
+                                                            sort: "-created_at", expand: "user_id", limit: 30)
+        remember(list)
+        return list
     }
 
     /// Shares something you did. Silent no-op when signed out, sharing is off, or offline:
@@ -282,6 +362,119 @@ final class SocialService {
 
     func deleteActivity(_ id: UUID) async throws {
         guard myId != nil else { return }
-        try await backend.send("DELETE", "/api/collections/activities/records/\(id.serverId)")
+        do {
+            try await backend.send("DELETE", "/api/collections/activities/records/\(id.serverId)")
+            deletedActivities.insert(id)
+        } catch {
+            throw AccountService.translate(error)
+        }
+    }
+
+    /// Deleted, or by a player you blocked, since the list was loaded.
+    func isHidden(_ activity: RemoteActivity) -> Bool {
+        deletedActivities.contains(activity.id) || blocked.contains(activity.userId)
+    }
+
+    // MARK: - Likes and comments
+
+    /// Keeps the counts the server sent with these activities.
+    func remember(_ activities: [RemoteActivity]) {
+        for activity in activities where !pendingLikes.contains(activity.id) {
+            guard let likes = activity.likes, let comments = activity.comments else { continue }
+            reactions[activity.id] = Reactions(likes: likes, liked: activity.liked ?? false, comments: comments)
+        }
+    }
+
+    func toggleLike(_ id: UUID) async throws {
+        guard let myId, let before = reactions[id], !pendingLikes.contains(id) else { return }
+        pendingLikes.insert(id)
+        defer { pendingLikes.remove(id) }
+        reactions[id]?.toggleLike() // optimistic: the heart fills right away
+        do {
+            if before.liked {
+                try await deleteRecords("likes", filter: "activity_id = \(Backend.quoted(id.serverId)) && user_id = \(Backend.quoted(myId.serverId))")
+            } else {
+                try await backend.send("POST", "/api/collections/likes/records",
+                                       body: ["activity_id": id.serverId, "user_id": myId.serverId])
+            }
+        } catch {
+            reactions[id]?.toggleLike()
+            throw AccountService.translate(error)
+        }
+    }
+
+    /// The latest comments of an activity, oldest first.
+    func comments(on id: UUID) async throws -> [RemoteComment] {
+        guard myId != nil else { return [] }
+        do {
+            let latest: [RemoteComment] = try await backend.list("comments", filter: "activity_id = \(Backend.quoted(id.serverId))",
+                                                                 sort: "-created_at", expand: "user_id", limit: 200)
+            return latest.reversed()
+        } catch {
+            throw AccountService.translate(error)
+        }
+    }
+
+    func addComment(_ text: String, on id: UUID) async throws -> RemoteComment {
+        guard let myId else { throw AccountError.notConfigured }
+        do {
+            let comment: RemoteComment = try await backend.send(
+                "POST", "/api/collections/comments/records", query: ["expand": "user_id"],
+                body: ["activity_id": id.serverId, "user_id": myId.serverId, "text": text])
+            reactions[id]?.comments += 1
+            return comment
+        } catch {
+            throw AccountService.translate(error)
+        }
+    }
+
+    func deleteComment(_ comment: RemoteComment) async throws {
+        do {
+            try await backend.send("DELETE", "/api/collections/comments/records/\(comment.id.serverId)")
+            if let count = reactions[comment.activityId]?.comments { reactions[comment.activityId]?.comments = max(0, count - 1) }
+        } catch {
+            throw AccountService.translate(error)
+        }
+    }
+
+    // MARK: - Blocking and reporting
+
+    /// Neither of you sees the other any more; the server also ends the follows both ways.
+    func block(_ id: UUID) async throws {
+        guard let myId else { return }
+        do {
+            try await backend.send("POST", "/api/collections/blocks/records",
+                                   body: ["blocker_id": myId.serverId, "blocked_id": id.serverId])
+            blocked.insert(id)
+            following.remove(id)
+        } catch {
+            throw AccountService.translate(error)
+        }
+    }
+
+    func unblock(_ id: UUID) async throws {
+        do {
+            try await deleteRecords("blocks", filter: "blocked_id = \(Backend.quoted(id.serverId))")
+            blocked.remove(id)
+        } catch {
+            throw AccountService.translate(error)
+        }
+    }
+
+    func report(_ kind: ReportKind, id: UUID, reason: ReportReason) async throws {
+        guard let myId else { return }
+        do {
+            try await backend.send("POST", "/api/collections/reports/records",
+                                   body: ["reporter_id": myId.serverId, "kind": kind.rawValue, "target_id": id.serverId, "reason": reason.rawValue])
+        } catch let error as BackendError where error.fields.values.contains("validation_not_unique") {
+            // Already reported: nothing more to send.
+        } catch {
+            throw AccountService.translate(error)
+        }
+    }
+
+    private func deleteRecords(_ collection: String, filter: String) async throws {
+        let rows: [RecordId] = try await backend.list(collection, filter: filter)
+        for row in rows { try await backend.send("DELETE", "/api/collections/\(collection)/records/\(row.id)") }
     }
 }

@@ -68,7 +68,7 @@ jobs:
           shot 05-search-results 12 "${demo[@]}" -initialTab 2 -debugSearch zelda
           shot 06-diary 8 "${demo[@]}" -initialTab 3
           shot 07-profile 8 "${demo[@]}" -initialTab 4
-          for screen in stats goals achievements accounts social recommendations settings auth; do
+          for screen in stats goals achievements accounts social feed comments recommendations settings auth; do
             shot "10-$screen" 8 "${demo[@]}" -debugScreen "$screen"
           done
           # The same app in English.
@@ -77,7 +77,7 @@ jobs:
           shot en-04-search 8 "${demo[@]}" -initialTab 2
           shot en-06-diary 8 "${demo[@]}" -initialTab 3
           shot en-07-profile 8 "${demo[@]}" -initialTab 4
-          for screen in stats goals achievements accounts social settings auth poster; do
+          for screen in stats goals achievements accounts social feed comments settings auth poster; do
             shot "en-10-$screen" 10 "${demo[@]}" -debugScreen "$screen"
           done
           # The heaviest screens, once the simulator has settled. Collection is also taken

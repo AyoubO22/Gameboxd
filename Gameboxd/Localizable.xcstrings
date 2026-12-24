@@ -273,6 +273,46 @@
         }
       }
     },
+    "%lld commentaires" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld comment"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld comments"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld commentaire"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld commentaires"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld débloqués" : {
       "localizations" : {
         "en" : {
@@ -357,6 +397,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld h de jeu au compteur."
+          }
+        }
+      }
+    },
+    "%lld j'aime" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld like"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld likes"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld j'aime"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld j'aime"
+                }
+              }
+            }
           }
         }
       }
@@ -963,6 +1043,22 @@
         }
       }
     },
+    "Aimer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Like"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aimer"
+          }
+        }
+      }
+    },
     "Ajoute 10 jeux à ta bibliothèque" : {
       "localizations" : {
         "en" : {
@@ -1119,6 +1215,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajoute ton premier jeu"
+          }
+        }
+      }
+    },
+    "Ajoute un commentaire" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a comment"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute un commentaire"
           }
         }
       }
@@ -1596,6 +1708,22 @@
         }
       }
     },
+    "Aucun commentaire. Écris le premier." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No comments yet. Write the first one."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun commentaire. Écris le premier."
+          }
+        }
+      }
+    },
     "Aucun jeu dans « %@ »" : {
       "localizations" : {
         "en" : {
@@ -1868,6 +1996,22 @@
         }
       }
     },
+    "Autre chose" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something else"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autre chose"
+          }
+        }
+      }
+    },
     "Avatar" : {
       "localizations" : {
         "en" : {
@@ -1992,6 +2136,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bleu"
+          }
+        }
+      }
+    },
+    "Bloquer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquer"
+          }
+        }
+      }
+    },
+    "Bloquer @%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block @%@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquer @%@"
+          }
+        }
+      }
+    },
+    "Bloquer @%@ ?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block @%@?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloquer @%@ ?"
           }
         }
       }
@@ -2656,6 +2848,38 @@
         }
       }
     },
+    "Commentaires" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comments"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commentaires"
+          }
+        }
+      }
+    },
+    "Commenter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commenter"
+          }
+        }
+      }
+    },
     "Comparer" : {
       "localizations" : {
         "en" : {
@@ -2877,6 +3101,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Connexion"
+          }
+        }
+      }
+    },
+    "Contenu sexuel ou choquant" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sexual or shocking content"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenu sexuel ou choquant"
           }
         }
       }
@@ -3522,6 +3762,22 @@
         }
       }
     },
+    "Débloquer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unblock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloquer"
+          }
+        }
+      }
+    },
     "Débloqué le" : {
       "localizations" : {
         "en" : {
@@ -3971,6 +4227,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entre d'abord ton adresse e-mail."
+          }
+        }
+      }
+    },
+    "Envoyer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer"
           }
         }
       }
@@ -4616,6 +4888,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Grille"
+          }
+        }
+      }
+    },
+    "Harcèlement ou menaces" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harassment or threats"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harcèlement ou menaces"
           }
         }
       }
@@ -5518,6 +5806,22 @@
         }
       }
     },
+    "Joueurs bloqués" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocked players"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joueurs bloqués"
+          }
+        }
+      }
+    },
     "Journal" : {
       "localizations" : {
         "en" : {
@@ -5822,6 +6126,22 @@
         }
       }
     },
+    "Les commentaires n'ont pas pu être chargés." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The comments couldn't be loaded."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les commentaires n'ont pas pu être chargés."
+          }
+        }
+      }
+    },
     "Les comptes en ligne ne sont pas encore configurés dans cette version." : {
       "localizations" : {
         "en" : {
@@ -5898,6 +6218,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les jeux platinés apparaîtront ici"
+          }
+        }
+      }
+    },
+    "Les joueurs que tu bloques apparaissent ici." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Players you block show up here."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les joueurs que tu bloques apparaissent ici."
           }
         }
       }
@@ -6364,6 +6700,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mer"
+          }
+        }
+      }
+    },
+    "Merci, c'est signalé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thanks, it's reported"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merci, c'est signalé"
           }
         }
       }
@@ -6846,6 +7198,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Musique et son"
+          }
+        }
+      }
+    },
+    "Ne plus aimer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlike"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne plus aimer"
           }
         }
       }
@@ -7988,6 +8356,22 @@
         }
       }
     },
+    "Personne de bloqué" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody blocked"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personne de bloqué"
+          }
+        }
+      }
+    },
     "Plateforme" : {
       "localizations" : {
         "en" : {
@@ -8322,6 +8706,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Progression"
+          }
+        }
+      }
+    },
+    "Propos haineux" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hate speech"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Propos haineux"
           }
         }
       }
@@ -9312,6 +9712,38 @@
         }
       }
     },
+    "Si tu ne veux plus voir cette personne, tu peux aussi la bloquer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you don't want to see this person any more, you can also block them."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si tu ne veux plus voir cette personne, tu peux aussi la bloquer."
+          }
+        }
+      }
+    },
+    "Signaler" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler"
+          }
+        }
+      }
+    },
     "Social" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9438,6 +9870,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sous-notes"
+          }
+        }
+      }
+    },
+    "Spam ou arnaque" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spam or scam"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spam ou arnaque"
           }
         }
       }
@@ -9811,6 +10259,22 @@
         }
       }
     },
+    "Supprimer ce commentaire ?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this comment?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer ce commentaire ?"
+          }
+        }
+      }
+    },
     "Supprimer ce jeu ?" : {
       "localizations" : {
         "en" : {
@@ -9823,6 +10287,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer ce jeu ?"
+          }
+        }
+      }
+    },
+    "Supprimer cette activité ?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this activity?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer cette activité ?"
           }
         }
       }
@@ -11208,6 +11688,22 @@
         }
       }
     },
+    "Tu as bloqué cette personne." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You blocked this person."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu as bloqué cette personne."
+          }
+        }
+      }
+    },
     "Tu as joué %@ à %@" : {
       "localizations" : {
         "en" : {
@@ -11573,6 +12069,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voir tout"
+          }
+        }
+      }
+    },
+    "Vous ne verrez plus ce que l'autre partage et vous ne vous suivrez plus. Cette personne n'est pas prévenue. Tu peux la débloquer dans les réglages." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You won't see what each other shares, and you'll stop following each other. They aren't told. You can unblock them in Settings."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous ne verrez plus ce que l'autre partage et vous ne vous suivrez plus. Cette personne n'est pas prévenue. Tu peux la débloquer dans les réglages."
           }
         }
       }

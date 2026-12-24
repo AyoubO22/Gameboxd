@@ -138,6 +138,94 @@ FEED=$(jq -rn --arg me "$BOB_ID" '"user_id = \"\($me)\" || user_id.follows_via_f
 call GET "/api/collections/activities/records?filter=$FEED" "$BOB"
 check "the feed is yours and the players you follow" "$(jq -r '.items | map(.game_title) | sort | join(",")' <<<"$BODY")" "alice-game,bob-game"
 
+# Likes and comments. Alice (public) shared alice-game; Bob follows her.
+post() { call POST "/api/collections/$1/records" "$2" "$3"; }
+length() { jq -r '.items | length' <<<"$BODY"; }
+call GET "/api/collections/activities/records" "$ALICE"
+SHARED=$(jq -r '.items[] | select(.game_title == "alice-game") | .id' <<<"$BODY")
+CAROL_ID=$(jq -Rr 'split(".")[1] | gsub("-";"+") | gsub("_";"/") | @base64d | fromjson | .id' <<<"$CAROL")
+post likes "$BOB" "{\"activity_id\":\"$SHARED\",\"user_id\":\"$BOB_ID\"}"
+check "like" "$STATUS" 200
+LIKE=$(jq -r .id <<<"$BODY")
+post likes "$BOB" "{\"activity_id\":\"$SHARED\",\"user_id\":\"$BOB_ID\"}"
+check "only once" "$STATUS" 400
+post likes "$BOB" "{\"activity_id\":\"$SHARED\",\"user_id\":\"$ALICE_ID\"}"
+check "not in someone else's name" "$STATUS" 400
+post comments "$BOB" "{\"activity_id\":\"$SHARED\",\"user_id\":\"$BOB_ID\",\"text\":\"  Nice!  \"}"
+check "comment, trimmed" "$(jq -r .text <<<"$BODY")" "Nice!"
+COMMENT=$(jq -r .id <<<"$BODY")
+post comments "$BOB" "{\"activity_id\":\"$SHARED\",\"user_id\":\"$BOB_ID\",\"text\":\"   \"}"
+check "an empty comment is refused" "$STATUS" 400
+post comments "$CAROL" "{\"activity_id\":\"$SHARED\",\"user_id\":\"$CAROL_ID\",\"text\":\"Me too\"}"
+check "(setup) Carol comments too" "$STATUS" 200
+CAROLS=$(jq -r .id <<<"$BODY")
+counts() { call GET "/api/collections/activities/records/$SHARED" "$1"; jq -r '[.likes, .liked, .comments] | join(",")' <<<"$BODY"; }
+check "the activity comes with its counts" "$(counts "$BOB")" "1,true,2"
+check "liked is per player" "$(counts "$ALICE")" "1,false,2"
+call PATCH "/api/collections/comments/records/$COMMENT" "$BOB" '{"text":"changed"}'
+check "comments aren't edited" "$([ "$STATUS" -ge 400 ] && echo refused)" refused
+call DELETE "/api/collections/comments/records/$COMMENT" "$CAROL"
+check "nor deleted by a passer-by" "$STATUS" 404
+call PATCH "/api/collections/users/records/$ALICE_ID" "$ALICE" '{"is_public":false}'
+call GET /api/collections/comments/records "$BOB"
+check "a private profile's comments are hidden" "$(length)" 0
+post comments "$BOB" "{\"activity_id\":\"$SHARED\",\"user_id\":\"$BOB_ID\",\"text\":\"hi\"}"
+check "and closed" "$STATUS" 400
+call PATCH "/api/collections/users/records/$ALICE_ID" "$ALICE" '{"is_public":true}'
+
+# Reports: the server writes down what was said, and only the admin reads them.
+post reports "$ALICE" "{\"reporter_id\":\"$ALICE_ID\",\"kind\":\"comment\",\"target_id\":\"$COMMENT\",\"reason\":\"spam\",\"content\":\"made up\"}"
+check "report" "$STATUS" 200
+post reports "$ALICE" "{\"reporter_id\":\"$ALICE_ID\",\"kind\":\"comment\",\"target_id\":\"$COMMENT\",\"reason\":\"spam\"}"
+check "reported once" "$(jq -r '[.data[].code] | unique | join(",")' <<<"$BODY")" validation_not_unique
+call GET /api/collections/reports/records "$ALICE"
+check "players can't read reports" "$STATUS" 403
+call GET /api/collections/reports/records "$ADMIN"
+check "the admin sees who and what" "$(jq -r '.items[0] | .player + ": " + .content' <<<"$BODY")" "bob: Nice!"
+
+# Blocking: Alice blocks Dave then Bob (two, so the rules are tried on more than one row).
+post blocks "$ALICE" "{\"blocker_id\":\"$ALICE_ID\",\"blocked_id\":\"$DAVE_ID\"}"
+post blocks "$ALICE" "{\"blocker_id\":\"$ALICE_ID\",\"blocked_id\":\"$BOB_ID\"}"
+check "block" "$STATUS" 200
+BLOCK=$(jq -r .id <<<"$BODY")
+post blocks "$BOB" "{\"blocker_id\":\"$ALICE_ID\",\"blocked_id\":\"$CAROL_ID\"}"
+check "not in someone else's name" "$STATUS" 400
+call GET /api/collections/follows/records "$BOB"
+check "blocking ends the follow" "$(length)" 0
+post follows "$BOB" "{\"follower_id\":\"$BOB_ID\",\"followee_id\":\"$ALICE_ID\"}"
+check "which can't be made again" "$STATUS" 400
+call GET "/api/collections/users/records/$ALICE_ID" "$BOB"
+check "a blocked player doesn't find the profile" "$STATUS" 404
+call GET "/api/collections/activities/records/$SHARED" "$BOB"
+check "nor the activity" "$STATUS" 404
+post comments "$BOB" "{\"activity_id\":\"$SHARED\",\"user_id\":\"$BOB_ID\",\"text\":\"again\"}"
+check "nor comments on it" "$STATUS" 400
+post likes "$DAVE" "{\"activity_id\":\"$SHARED\",\"user_id\":\"$DAVE_ID\"}"
+check "nor likes it" "$STATUS" 400
+call GET /api/collections/blocks/records "$BOB"
+check "nor is told" "$(length)" 0
+PROBE=$(jq -rn --arg a "$ALICE_ID" '"blocks_via_blocked_id.blocker_id ?= \"\($a)\"" | @uri')
+call GET "/api/collections/users/records?filter=$PROBE" "$BOB"
+check "even by searching for it" "$(length)" 0
+call GET /api/collections/activities/records "$ALICE"
+check "the other way round too" "$(jq -r '.items | map(.game_title) | sort | join(",")' <<<"$BODY")" "alice-game"
+check "their likes and comments don't count any more" "$(counts "$ALICE")" "0,false,1"
+call GET /api/collections/comments/records "$ALICE"
+check "nor show" "$(jq -r '.items | map(.text) | join(",")' <<<"$BODY")" "Me too"
+check "others see everything" "$(counts "$CAROL")" "1,false,2"
+call GET "/api/collections/users/records/$BOB_ID" "$ALICE"
+check "a blocked player can be found to unblock them" "$(jq -r .username <<<"$BODY")" bob
+call DELETE "/api/collections/blocks/records/$BLOCK" "$ALICE"
+check "unblock" "$STATUS" 204
+check "and everything is back" "$(counts "$BOB")" "1,true,2"
+call DELETE "/api/collections/comments/records/$CAROLS" "$ALICE"
+check "you can remove a comment under your activity" "$STATUS" 204
+call DELETE "/api/collections/likes/records/$LIKE" "$BOB"
+check "unlike" "$(counts "$BOB")" "0,false,1"
+call DELETE "/api/collections/activities/records/$SHARED" "$ALICE"
+call GET /api/collections/comments/records "$BOB"
+check "deleting an activity deletes its comments" "$(length)" 0
+
 # Without keys or a mail server, the app is told so.
 call POST /api/gameboxd/igdb "" '{"endpoint":"games","query":"fields name;"}'
 check "IGDB proxy without keys" "$STATUS" 503

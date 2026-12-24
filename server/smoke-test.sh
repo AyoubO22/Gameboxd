@@ -98,6 +98,37 @@ check "library removeAll" "$STATUS" 204
 call GET "/api/collections/library_games/records" "$ALICE"
 check "the online copy is empty" "$(jq -r '.items | length' <<<"$BODY")" 0
 
+# Private backup: one per player, never readable by anyone else.
+REV=aaaaaaaa-2222-4333-8444-555555555555
+call PATCH "/api/collections/backups/records/$ALICE_ID" "$ALICE" "{\"revision\":\"$REV\",\"payload\":\"b25l\"}"
+check "no backup yet" "$STATUS" 404
+call POST /api/collections/backups/records "$ALICE" "{\"id\":\"$ALICE_ID\",\"user_id\":\"$ALICE_ID\",\"revision\":\"$REV\",\"payload\":\"b25l\"}"
+check "backup created" "$STATUS" 200
+{ printf '{"revision":"%s","payload":"' "$REV"; head -c 5000000 /dev/zero | tr '\0' 'A'; printf '"}'; } >"$DATA/big"
+call PATCH "/api/collections/backups/records/$ALICE_ID" "$ALICE" "@$DATA/big"
+check "a large backup fits" "$STATUS" 200
+call GET "/api/collections/backups/records/$ALICE_ID?fields=revision" "$ALICE"
+check "its owner reads it" "$(jq -r .revision <<<"$BODY")" "$REV"
+call PATCH "/api/collections/users/records/$ALICE_ID" "$ALICE" '{"is_public":true}'
+call GET "/api/collections/backups/records/$ALICE_ID" "$BOB"
+check "nobody else does, even on a public profile" "$STATUS" 404
+call GET /api/collections/backups/records "$BOB"
+check "nor in a list" "$(jq -r '.items | length' <<<"$BODY")" 0
+call PATCH "/api/collections/backups/records/$ALICE_ID" "$BOB" '{"payload":"eA=="}'
+check "nor overwrites it" "$STATUS" 404
+call POST /api/collections/backups/records "$BOB" "{\"id\":\"$BOB_ID\",\"user_id\":\"$ALICE_ID\",\"revision\":\"$REV\",\"payload\":\"eA==\"}"
+check "nor creates one in their name" "$STATUS" 400
+
+# The feed: yours and the players you follow, filtered by the server (SocialService.feedFilter).
+signup dave; DAVE=$(jq -r .token <<<"$BODY"); DAVE_ID=$(jq -r .record.id <<<"$BODY")
+for pair in "$ALICE $ALICE_ID alice-game" "$BOB $BOB_ID bob-game" "$DAVE $DAVE_ID dave-game"; do
+  read -r token id title <<<"$pair"
+  call POST /api/collections/activities/records "$token" "{\"user_id\":\"$id\",\"kind\":\"played\",\"game_title\":\"$title\"}"
+done
+FEED=$(jq -rn --arg me "$BOB_ID" '"user_id = \"\($me)\" || user_id.follows_via_followee_id.follower_id ?= \"\($me)\"" | @uri')
+call GET "/api/collections/activities/records?filter=$FEED" "$BOB"
+check "the feed is yours and the players you follow" "$(jq -r '.items | map(.game_title) | sort | join(",")' <<<"$BODY")" "alice-game,bob-game"
+
 # Without keys or a mail server, the app is told so.
 call POST /api/gameboxd/igdb "" '{"endpoint":"games","query":"fields name;"}'
 check "IGDB proxy without keys" "$STATUS" 503

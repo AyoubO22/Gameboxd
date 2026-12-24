@@ -105,6 +105,20 @@ final class Backend {
         "(" + values.map { "\(field) = \(quoted($0))" }.joined(separator: " || ") + ")"
     }
 
+    /// Records whose `field` is one of `values`, asked a few at a time: the server refuses
+    /// filters over 3,500 characters, about 67 ids.
+    func list<T: Decodable>(_ collection: String, where field: String, in values: [String]) async throws -> [T] {
+        var items: [T] = []
+        for batch in Self.batches(values) {
+            items += try await list(collection, filter: Self.any(field, in: batch))
+        }
+        return items
+    }
+
+    static func batches(_ values: [String], size: Int = 50) -> [[String]] {
+        stride(from: 0, to: values.count, by: size).map { Array(values[$0..<min($0 + size, values.count)]) }
+    }
+
     private func raw(_ method: String, _ path: String, query: [String: String], body: (any Encodable)?) async throws -> Data {
         guard let base = BackendConfig.url, var components = URLComponents(url: base.appending(path: path), resolvingAgainstBaseURL: false) else {
             throw AccountError.notConfigured

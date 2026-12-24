@@ -76,8 +76,8 @@ jobs:
           shot 02-collection-30s 30 "${demo[@]}" -initialTab 0
           shot 03-discover 30 "${demo[@]}" -initialTab 1
           shot 22-poster 25 "${demo[@]}" -debugScreen poster
-          shot 21-game-rated 15 "${demo[@]}" -debugOpenGame "Horizon Forbidden West"
-          # Waits up to 90 s for the cover, which needs the Gameboxd server.
+          # Both wait up to 90 s for the cover, which needs the Gameboxd server.
+          shot 21-game-rated 105 "${demo[@]}" -debugOpenGame "Horizon Forbidden West"
           shot 20-game 105 "${demo[@]}" -debugOpenGame "Hades"
 
       - name: Upload

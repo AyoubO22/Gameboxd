@@ -16,10 +16,17 @@ struct ShelfPosterLayout {
     static let footer: CGFloat = 44
     static let coverWidth: CGFloat = 130
 
+    struct Row {
+        var spines: [Game]
+        /// Cases turned to face the room, after the spines, where the shelf would be bare.
+        var faceOut: [Game]
+        var games: [Game] { spines + faceOut }
+    }
+
     /// Up to three cases standing face out.
     let faceOut: [Game]
-    /// Up to two rows of spines, each one narrow enough for the shelf.
-    let spines: [[Game]]
+    /// Up to two shelves of spines, each one narrow enough for the page.
+    let shelves: [Row]
     /// Games that don't fit.
     let hidden: Int
 
@@ -50,20 +57,38 @@ struct ShelfPosterLayout {
             used += spine
         }
         if !row.isEmpty { rows.append(row) }
-        // Everything fits: share the spines out, rather than a full shelf over a near-empty one.
+        // Everything fits: share the games out, rather than a full shelf over a near-empty one.
         let shelved = front.count + rows.reduce(0) { $0 + $1.count }
-        if rows.count == 2, shelved == games.count {
+        let everythingFits = shelved == games.count
+        if rows.count == 2, everythingFits {
             let all = rows[0] + rows[1]
             let half = (all.count + 1) / 2
             let shared = [Array(all[..<half]), Array(all[half...])]
             // Thin Switch cases on one side can leave the other too wide.
-            let fits = shared.allSatisfy { row in
-                row.reduce(CGFloat(0)) { $0 + PlatformBand(platform: $1.platform).spineWidth } <= width
-            }
-            if fits { rows = shared }
+            if shared.allSatisfy({ Self.spinesWidth($0) <= width }) { rows = shared }
         }
-        spines = rows
+        shelves = rows.map { everythingFits ? Self.fill($0, width: width) : Row(spines: $0, faceOut: []) }
         hidden = games.count - shelved
+    }
+
+    /// Turns the row's best games face out for as long as there's room.
+    private static func fill(_ games: [Game], width: CGFloat) -> Row {
+        var row = Row(spines: games, faceOut: [])
+        while let best = row.spines.first {
+            let cases = (row.faceOut + [best]).reduce(CGFloat(0)) { $0 + Shelf.faceOutGap + frontSize($1).width }
+            guard spinesWidth(Array(row.spines.dropFirst())) + cases <= width else { break }
+            row.faceOut.append(best)
+            row.spines.removeFirst()
+        }
+        return row
+    }
+
+    static func spinesWidth(_ games: [Game]) -> CGFloat {
+        games.reduce(0) { $0 + PlatformBand(platform: $1.platform).spineWidth }
+    }
+
+    static func frontSize(_ game: Game) -> CGSize {
+        CaseFront(kind: PlatformBand(platform: game.platform).kind, mm: coverWidth / 135).size
     }
 
     private static func rank(_ game: Game) -> Double {
@@ -89,13 +114,16 @@ struct ShelfPoster: View {
     let facts: String
 
     var body: some View {
-        let faceOutHeight = layout.faceOut.map { faceHeight($0) }.max() ?? 0
-        let spineHeights = layout.spines.map { row in row.map { PlatformBand(platform: $0.platform).caseHeight }.max() ?? 0 }
+        let faceOutHeight = layout.faceOut.map { ShelfPosterLayout.frontSize($0).height }.max() ?? 0
+        let rowHeights = layout.shelves.map { row in
+            (row.spines.map { PlatformBand(platform: $0.platform).caseHeight }
+                + row.faceOut.map { ShelfPosterLayout.frontSize($0).height }).max() ?? 0
+        }
         let needed = ShelfPosterLayout.rowHeight(tallest: faceOutHeight, seat: Shelf.faceOutSeat)
-            + spineHeights.reduce(0) { $0 + ShelfPosterLayout.rowHeight(tallest: $1, seat: Shelf.spineSeat) }
+            + rowHeights.reduce(0) { $0 + ShelfPosterLayout.rowHeight(tallest: $1, seat: Shelf.spineSeat) }
         let free = ShelfPosterLayout.size.height - ShelfPosterLayout.header - ShelfPosterLayout.footer - needed
         // What's left of the page is bare wall, shared between the shelves.
-        let air = max(0, free / CGFloat(1 + layout.spines.count))
+        let air = max(0, free / CGFloat(1 + layout.shelves.count))
 
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 4) {
@@ -116,13 +144,17 @@ struct ShelfPoster: View {
                     ForEach(layout.faceOut) { FaceOutCase(game: $0, coverWidth: ShelfPosterLayout.coverWidth, onShelf: true) }
                 }
             }
-            ForEach(Array(layout.spines.enumerated()), id: \.offset) { index, games in
-                bay(row: index + 1, tallest: spineHeights[index], seat: Shelf.spineSeat, air: air) {
+            ForEach(Array(layout.shelves.enumerated()), id: \.offset) { index, row in
+                bay(row: index + 1, tallest: rowHeights[index], seat: Shelf.spineSeat, air: air) {
                     HStack(alignment: .bottom, spacing: 0) {
-                        ForEach(games) { game in
-                            let leans = games.count > 1 && game.id == games.last?.id
+                        ForEach(row.spines) { game in
+                            let leans = row.spines.count > 1 && game.id == row.spines.last?.id
                             GameSpine(game: game, lean: leans ? Shelf.lastCaseLean : 0)
-                                .padding(.leading, leans ? Shelf.leanGap(games) : 0)
+                                .padding(.leading, leans ? Shelf.leanGap(row.spines) : 0)
+                        }
+                        ForEach(row.faceOut) { game in
+                            FaceOutCase(game: game, coverWidth: ShelfPosterLayout.coverWidth, onShelf: true)
+                                .padding(.leading, game.id == row.games.first?.id ? 0 : Shelf.faceOutGap)
                         }
                     }
                 }
@@ -156,10 +188,6 @@ struct ShelfPoster: View {
             .standingOnPlank()
             .overlay { ShelfLight(row: row) }
             .background { ShelfWall() }
-    }
-
-    private func faceHeight(_ game: Game) -> CGFloat {
-        CaseFront(kind: PlatformBand(platform: game.platform).kind, mm: ShelfPosterLayout.coverWidth / 135).size.height
     }
 }
 
@@ -237,7 +265,7 @@ struct ShelfPosterView: View {
 
     private func makePoster() async {
         let layout = ShelfPosterLayout(games: store.myGames, favorites: store.favoriteGames())
-        await loadCovers(of: layout.faceOut + layout.spines.flatMap(\.self))
+        await loadCovers(of: layout.faceOut + layout.shelves.flatMap(\.games))
         guard !Task.isCancelled else { return }
         let renderer = ImageRenderer(content: ShelfPoster(layout: layout, title: title, facts: facts))
         renderer.scale = 1080 / ShelfPosterLayout.size.width

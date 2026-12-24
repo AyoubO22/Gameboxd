@@ -65,6 +65,22 @@
         }
       }
     },
+    "%@ est gratuit et fourni tel quel. Il peut être interrompu ou évoluer. Pense à exporter tes données de temps en temps, dans les paramètres. Ces conditions ne retirent aucun des droits que la loi te donne." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is free and provided as is. It may be interrupted or change. Export your data from time to time, in Settings. These terms don't take away any of the rights the law gives you."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ est gratuit et fourni tel quel. Il peut être interrompu ou évoluer. Pense à exporter tes données de temps en temps, dans les paramètres. Ces conditions ne retirent aucun des droits que la loi te donne."
+          }
+        }
+      }
+    },
     "%@ jouées" : {
       "localizations" : {
         "en" : {
@@ -1916,6 +1932,22 @@
         }
       }
     },
+    "Aucune tolérance pour le harcèlement, les menaces, la haine, les contenus sexuels ou violents choquants, le spam, les arnaques et la publication d'informations privées sur quelqu'un." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no tolerance for harassment, threats, hate, sexual or shockingly violent content, spam, scams, or posting someone's private information."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune tolérance pour le harcèlement, les menaces, la haine, les contenus sexuels ou violents choquants, le spam, les arnaques et la publication d'informations privées sur quelqu'un."
+          }
+        }
+      }
+    },
     "Aujourd'hui" : {
       "localizations" : {
         "en" : {
@@ -2024,6 +2056,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avatar"
+          }
+        }
+      }
+    },
+    "Avec un compte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With an account"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec un compte"
           }
         }
       }
@@ -2349,6 +2397,70 @@
         }
       }
     },
+    "Ce que nous ne faisons pas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What we don't do"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que nous ne faisons pas"
+          }
+        }
+      }
+    },
+    "Ce que tu publies" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you post"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que tu publies"
+          }
+        }
+      }
+    },
+    "Ce que voient les autres" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What others see"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que voient les autres"
+          }
+        }
+      }
+    },
+    "Ce qui est interdit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What isn't allowed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui est interdit"
+          }
+        }
+      }
+    },
     "Ce qui se joue en ce moment" : {
       "localizations" : {
         "en" : {
@@ -2361,6 +2473,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce qui se joue en ce moment"
+          }
+        }
+      }
+    },
+    "Ce texte contient des propos interdits sur %@. Reformule-le." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This text contains words that aren't allowed on %@. Please rephrase it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce texte contient des propos interdits sur %@. Reformule-le."
           }
         }
       }
@@ -3053,6 +3181,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compétitif"
+          }
+        }
+      }
+    },
+    "Conditions d'utilisation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms of use"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions d'utilisation"
           }
         }
       }
@@ -5277,6 +5421,38 @@
         }
       }
     },
+    "J'accepte les conditions" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I accept the terms"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J'accepte les conditions"
+          }
+        }
+      }
+    },
+    "J'ai l'âge requis et j'accepte les [conditions d'utilisation](kwestd:terms) et la [politique de confidentialité](kwestd:privacy)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I'm old enough and I accept the [terms of use](kwestd:terms) and the [privacy policy](kwestd:privacy)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J'ai l'âge requis et j'accepte les [conditions d'utilisation](kwestd:terms) et la [politique de confidentialité](kwestd:privacy)."
+          }
+        }
+      }
+    },
     "J'y joue en ce moment" : {
       "localizations" : {
         "en" : {
@@ -5966,6 +6142,22 @@
         }
       }
     },
+    "La sauvegarde en ligne" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online backup"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sauvegarde en ligne"
+          }
+        }
+      }
+    },
     "La synchronisation iCloud permet de garder tes jeux, sessions et statistiques synchronisés sur tous tes appareils Apple connectés au même compte iCloud." : {
       "localizations" : {
         "en" : {
@@ -6094,6 +6286,22 @@
         }
       }
     },
+    "Le service" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le service"
+          }
+        }
+      }
+    },
     "Le service de jeux est injoignable pour l'instant. Vérifie ta connexion ou réessaie dans un moment." : {
       "localizations" : {
         "en" : {
@@ -6122,6 +6330,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le service de jeux ne répond pas. Ta collection reste disponible ; réessaie dans un moment."
+          }
+        }
+      }
+    },
+    "Les autres services" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other services"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les autres services"
           }
         }
       }
@@ -6190,6 +6414,22 @@
         }
       }
     },
+    "Les jeux et leurs images" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Games and their images"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les jeux et leurs images"
+          }
+        }
+      }
+    },
     "Les jeux importés depuis %@ resteront dans ta bibliothèque." : {
       "localizations" : {
         "en" : {
@@ -6250,6 +6490,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les mieux notés"
+          }
+        }
+      }
+    },
+    "Les noms, jaquettes et images des jeux appartiennent à leurs éditeurs. %@ n'est lié ni à eux, ni à Sony, ni à Valve, ni à Nintendo, ni à Microsoft." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game names, covers and images belong to their publishers. %@ isn't affiliated with them, nor with Sony, Valve, Nintendo or Microsoft."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les noms, jaquettes et images des jeux appartiennent à leurs éditeurs. %@ n'est lié ni à eux, ni à Sony, ni à Valve, ni à Nintendo, ni à Microsoft."
           }
         }
       }
@@ -6893,6 +7149,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minutes"
+          }
+        }
+      }
+    },
+    "Mis à jour le %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updated %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mis à jour le %@"
           }
         }
       }
@@ -7598,6 +7870,38 @@
         }
       }
     },
+    "Notre serveur garde ton adresse e-mail, ton pseudo, ton mot de passe sous une forme illisible, tes abonnements, tes likes, tes commentaires, les joueurs que tu bloques et tes signalements. Si tu relies Steam pour tes amis, il garde aussi ton identifiant Steam." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Our server keeps your email address, your username, your password in an unreadable form, who you follow, your likes, your comments, the players you block and your reports. If you link Steam for your friends, it also keeps your Steam ID."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notre serveur garde ton adresse e-mail, ton pseudo, ton mot de passe sous une forme illisible, tes abonnements, tes likes, tes commentaires, les joueurs que tu bloques et tes signalements. Si tu relies Steam pour tes amis, il garde aussi ton identifiant Steam."
+          }
+        }
+      }
+    },
+    "Nous contacter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact us"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous contacter"
+          }
+        }
+      }
+    },
     "Nouveau tag" : {
       "localizations" : {
         "en" : {
@@ -8243,6 +8547,22 @@
         }
       }
     },
+    "Pas de publicité, pas de pistage, pas de vente de données." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No ads, no tracking, no selling of data."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de publicité, pas de pistage, pas de vente de données."
+          }
+        }
+      }
+    },
     "Pas encore de données pour cette période" : {
       "localizations" : {
         "en" : {
@@ -8549,6 +8869,22 @@
         }
       }
     },
+    "Politique de confidentialité" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy policy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        }
+      }
+    },
     "Pour lier ton compte Steam :\n1. Va dans les paramètres Steam → Profil\n2. Assure-toi que ton profil est public\n3. Copie ton Steam ID ou URL de profil personnalisée" : {
       "localizations" : {
         "en" : {
@@ -8593,6 +8929,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pour toi"
+          }
+        }
+      }
+    },
+    "Pour trouver les jeux et leurs images, l'app contacte RAWG, IGDB et Steam. Si tu relies PlayStation ou Steam, elle leur demande tes jeux et tes trophées. Ta connexion PlayStation reste sur ton téléphone. Notre serveur garde aussi un journal technique (adresse IP, pages demandées) pendant quelques jours. Ces services reçoivent les données techniques nécessaires, comme ton adresse IP, et ont leurs propres règles." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To find games and their images, the app contacts RAWG, IGDB and Steam. If you link PlayStation or Steam, it asks them for your games and trophies. Your PlayStation sign-in stays on your phone. Our server also keeps a technical log (IP address, requests) for a few days. These services receive the technical data they need, such as your IP address, and have their own policies."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour trouver les jeux et leurs images, l'app contacte RAWG, IGDB et Steam. Si tu relies PlayStation ou Steam, elle leur demande tes jeux et tes trophées. Ta connexion PlayStation reste sur ton téléphone. Notre serveur garde aussi un journal technique (adresse IP, pages demandées) pendant quelques jours. Ces services reçoivent les données techniques nécessaires, comme ton adresse IP, et ont leurs propres règles."
           }
         }
       }
@@ -8818,6 +9170,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Qu'en as-tu pensé ?"
+          }
+        }
+      }
+    },
+    "Quand elle est activée, elle contient aussi ton journal, tes listes et tes notes privées. Les autres joueurs ne peuvent pas la lire. La désactiver l'efface." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When it's on, it also contains your diary, lists and private notes. Other players can't read it. Turning it off erases it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand elle est activée, elle contient aussi ton journal, tes listes et tes notes privées. Les autres joueurs ne peuvent pas la lire. La désactiver l'efface."
           }
         }
       }
@@ -9520,6 +9888,22 @@
         }
       }
     },
+    "Sans compte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without an account"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans compte"
+          }
+        }
+      }
+    },
     "Sauvegarde en ligne" : {
       "localizations" : {
         "en" : {
@@ -9696,6 +10080,22 @@
         }
       }
     },
+    "Si ton profil est public, les autres joueurs connectés voient ta collection, tes notes, tes critiques et ton activité. Tu peux rendre ton profil privé dans les paramètres : ils ne voient plus que ton pseudo, et les likes et commentaires que tu laisses sous leurs activités. Ton adresse e-mail n'est jamais montrée." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If your profile is public, other signed-in players see your collection, ratings, reviews and activity. You can make your profile private in Settings: they then only see your username, and the likes and comments you leave under their activity. Your email address is never shown."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si ton profil est public, les autres joueurs connectés voient ta collection, tes notes, tes critiques et ton activité. Tu peux rendre ton profil privé dans les paramètres : ils ne voient plus que ton pseudo, et les likes et commentaires que tu laisses sous leurs activités. Ton adresse e-mail n'est jamais montrée."
+          }
+        }
+      }
+    },
     "Si tu as aimé %@" : {
       "localizations" : {
         "en" : {
@@ -9740,6 +10140,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Signaler"
+          }
+        }
+      }
+    },
+    "Signaler et bloquer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reporting and blocking"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaler et bloquer"
           }
         }
       }
@@ -10355,6 +10771,22 @@
         }
       }
     },
+    "Supprimer tes données" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleting your data"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer tes données"
+          }
+        }
+      }
+    },
     "Supprimer ton compte ?" : {
       "localizations" : {
         "en" : {
@@ -10607,6 +11039,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ta collection, tes notes, tes critiques et ton activité sont visibles par les autres joueurs."
+          }
+        }
+      }
+    },
+    "Ta collection, ton journal et tes notes restent sur ton téléphone, et dans ton iCloud si tu actives la synchronisation. Nous ne les recevons pas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your collection, diary and notes stay on your phone, and in your iCloud if you turn on sync. We don't receive them."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta collection, ton journal et tes notes restent sur ton téléphone, et dans ton iCloud si tu actives la synchronisation. Nous ne les recevons pas."
           }
         }
       }
@@ -11013,6 +11461,22 @@
         }
       }
     },
+    "Tes notes, critiques et commentaires restent à toi. En les publiant, tu nous permets de les afficher aux autres joueurs dans l'app. Tu en es responsable, et tu peux les supprimer quand tu veux." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your ratings, reviews and comments stay yours. By posting them, you let us show them to other players in the app. You're responsible for them, and you can delete them at any time."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes notes, critiques et commentaires restent à toi. En les publiant, tu nous permets de les afficher aux autres joueurs dans l'app. Tu en es responsable, et tu peux les supprimer quand tu veux."
+          }
+        }
+      }
+    },
     "Tes plateformes" : {
       "localizations" : {
         "en" : {
@@ -11138,6 +11602,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ton avatar"
+          }
+        }
+      }
+    },
+    "Ton compte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your account"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton compte"
           }
         }
       }
@@ -11716,6 +12196,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu as joué %1$@ à %2$@"
+          }
+        }
+      }
+    },
+    "Tu dois avoir au moins 13 ans, ou l'âge requis dans ton pays pour créer un compte seul (15 ans en France, par exemple). Garde ton mot de passe pour toi. Un compte sert à une seule personne, et ton pseudo ne doit pas te faire passer pour quelqu'un d'autre." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You must be at least 13, or the age your country requires to create an account on your own (15 in France, for example). Keep your password to yourself. An account is for one person, and your username must not pass you off as someone else."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu dois avoir au moins 13 ans, ou l'âge requis dans ton pays pour créer un compte seul (15 ans en France, par exemple). Garde ton mot de passe pour toi. Un compte sert à une seule personne, et ton pseudo ne doit pas te faire passer pour quelqu'un d'autre."
+          }
+        }
+      }
+    },
+    "Tu peux signaler une activité, un commentaire ou un joueur, et bloquer quelqu'un, avec le menu « … ». Nous examinons les signalements sous 24 heures. Nous retirons ce qui enfreint ces règles et supprimons le compte des personnes responsables." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can report an activity, a comment or a player, and block someone, from the “…” menu. We review reports within 24 hours. We remove what breaks these rules and delete the accounts of the people responsible."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu peux signaler une activité, un commentaire ou un joueur, et bloquer quelqu'un, avec le menu « … ». Nous examinons les signalements sous 24 heures. Nous retirons ce qui enfreint ces règles et supprimons le compte des personnes responsables."
           }
         }
       }
@@ -12479,6 +12991,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "terminé"
+          }
+        }
+      }
+    },
+    "« Supprimer mon compte », dans les paramètres, efface tout de suite ton compte et ce qui y est lié. Le serveur garde ses sept dernières copies de secours, une par jour : tes données en disparaissent donc en général au bout d'une semaine. Si un de tes textes a été signalé, nous pouvons le garder. Tu peux aussi consulter, corriger et exporter tes données dans l'app. Si tu vis dans l'Union européenne, tu peux saisir l'autorité de protection des données de ton pays." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Delete my account”, in Settings, immediately erases your account and everything linked to it. The server keeps its last seven safety copies, one a day, so your data is usually gone from them after a week. If something you wrote was reported, we may keep that text. You can also view, correct and export your data in the app. If you live in the European Union, you can complain to your country's data protection authority."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Supprimer mon compte », dans les paramètres, efface tout de suite ton compte et ce qui y est lié. Le serveur garde ses sept dernières copies de secours, une par jour : tes données en disparaissent donc en général au bout d'une semaine. Si un de tes textes a été signalé, nous pouvons le garder. Tu peux aussi consulter, corriger et exporter tes données dans l'app. Si tu vis dans l'Union européenne, tu peux saisir l'autorité de protection des données de ton pays."
           }
         }
       }

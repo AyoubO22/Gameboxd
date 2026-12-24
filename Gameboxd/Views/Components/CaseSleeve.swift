@@ -293,7 +293,7 @@ private struct PlaySticker: View {
                 if game.rating > 0 {
                     HStack(spacing: 0.3 * mm) {
                         ForEach(0..<5, id: \.self) { star in
-                            Image(systemName: star < game.rating ? "star.fill" : "star")
+                            Image(systemName: Stars.symbol(star + 1, rating: game.rating))
                         }
                     }
                     .font(.system(size: 2.4 * mm, weight: .bold))

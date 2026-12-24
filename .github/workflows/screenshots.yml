@@ -50,8 +50,14 @@ jobs:
             name=$1; wait=$2; shift 2
             xcrun simctl launch --terminate-running-process "$SIM_ID" personal.Gameboxd "$@"
             sleep "$wait"
-            xcrun simctl io "$SIM_ID" screenshot "shots/$name.png"
-            sips -Z 1400 -s format jpeg "shots/$name.png" --out "shots/$name.jpg" >/dev/null && rm "shots/$name.png"
+            for attempt in 1 2 3 4 5; do
+              xcrun simctl io "$SIM_ID" screenshot "shots/$name.png"
+              sips -Z 1400 -s format jpeg "shots/$name.png" --out "shots/$name.jpg" >/dev/null && rm "shots/$name.png"
+              # Under 30 KB the screen is still blank: give the simulator more time.
+              if [ "$(stat -f %z "shots/$name.jpg")" -ge 30000 ]; then break; fi
+              echo "$name is blank (attempt $attempt)"
+              sleep 8
+            done
           }
           demo=(-debugDemoShelf 1 -hasCompletedOnboarding YES)
           shot 00-warm-up 30 "${demo[@]}" # the first launch is slow
@@ -69,6 +75,7 @@ jobs:
           shot 02-collection-5s 5 "${demo[@]}" -initialTab 0
           shot 02-collection-30s 30 "${demo[@]}" -initialTab 0
           shot 03-discover 30 "${demo[@]}" -initialTab 1
+          shot 21-game-rated 15 "${demo[@]}" -debugOpenGame "Marvel's Spider-Man 2"
           # Waits up to 90 s for the cover, which needs the Gameboxd server.
           shot 20-game 105 "${demo[@]}" -debugOpenGame "Hades"
 

@@ -65,7 +65,14 @@ call POST /api/gameboxd/library "$ALICE" "{\"upsert\":[{\"game_id\":\"$GAME\",\"
 check "library upsert" "$STATUS" 204
 call POST /api/gameboxd/library "$ALICE" "{\"upsert\":[{\"game_id\":\"$GAME\",\"title\":\"Celeste\",\"status\":\"platinum\",\"rating\":5,\"genres\":[]}]}"
 check "library upsert again (same game)" "$STATUS" 204
+call POST /api/gameboxd/library "$ALICE" "{\"upsert\":[{\"game_id\":\"$GAME\",\"title\":\"Celeste\",\"status\":\"platinum\",\"rating\":4.5,\"genres\":[]}]}"
+check "library takes half stars" "$STATUS" 204
+call POST /api/collections/activities/records "$ALICE" "{\"user_id\":\"$ALICE_ID\",\"kind\":\"rated\",\"game_title\":\"Celeste\",\"rating\":0.5}"
+check "so does the feed" "$(jq -r .rating <<<"$BODY")" 0.5
+HALF=$(jq -r .id <<<"$BODY")
+call DELETE "/api/collections/activities/records/$HALF" "$ALICE"
 call GET "/api/collections/library_games/records" "$BOB"
+check "a half star comes back whole" "$(jq -r '.items[0].rating' <<<"$BODY")" 4.5
 check "a public collection is visible, one row per game" "$(jq -r '.items | map(.status) | join(",")' <<<"$BODY")" platinum
 call GET "/api/collections/users/records/$ALICE_ID" "$BOB"
 check "a public profile shows its Steam id" "$(jq -r .steam_id <<<"$BODY")" "$STEAM"

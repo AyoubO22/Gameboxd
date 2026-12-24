@@ -33,7 +33,7 @@ struct DetailSectionTitle: View {
 
 // MARK: - Your game
 
-/// Status, rating and progress: what you change most, first on the page.
+/// Status and progress; the rating sits above, under the title.
 /// For a game you don't own yet, the status row adds it with that status in one tap.
 struct YourGameSection: View {
     @Binding var game: Game
@@ -63,20 +63,6 @@ struct YourGameSection: View {
 
             if isInLibrary {
                 VStack(spacing: DS.Spacing.md) {
-                    // Rating
-                    HStack {
-                        StarRating(rating: $game.rating, editable: true, size: 30)
-                            .sensoryFeedback(.selection, trigger: game.rating)
-                        Spacer()
-                        Text(ratingLabel)
-                            .font(DS.Typography.bodyMedium)
-                            .foregroundStyle(game.rating > 0 ? Color.accent : Color.textTertiary)
-                            .contentTransition(.opacity)
-                            .animation(.easeOut(duration: 0.15), value: game.rating)
-                    }
-
-                    Divider().overlay(Color.gbBorder)
-
                     // Progress
                     VStack(alignment: .leading, spacing: 8) {
                         HStack(alignment: .firstTextBaseline) {
@@ -134,17 +120,6 @@ struct YourGameSection: View {
             }
         }
         .padding(.horizontal)
-    }
-
-    private var ratingLabel: String {
-        switch game.rating {
-        case 1: return "Mauvais"
-        case 2: return "Moyen"
-        case 3: return "Bon"
-        case 4: return "Excellent"
-        case 5: return "Chef-d'œuvre"
-        default: return "Pas encore noté"
-        }
     }
 }
 

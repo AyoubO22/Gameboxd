@@ -3,7 +3,7 @@ import XCTest
 
 @MainActor
 final class StickerRulesTests: XCTestCase {
-    private func game(minutes: Int = 0, rating: Int = 0, review: String = "", status: GameStatus = .playing) -> Game {
+    private func game(minutes: Int = 0, rating: Double = 0, review: String = "", status: GameStatus = .playing) -> Game {
         Game(title: "Test", developer: "", platform: "PC", releaseYear: "2020", coverColor: .gray,
              rating: rating, status: status, review: review, playTimeMinutes: minutes)
     }

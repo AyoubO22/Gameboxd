@@ -38,7 +38,7 @@ struct GameDetailView: View {
         ScrollView {
             // One page in the order you need it: no tabs hiding the controls you use most.
             VStack(alignment: .leading, spacing: 32) {
-                GameDetailHeader(game: $game)
+                GameDetailHeader(game: $game, isInLibrary: isInLibrary)
 
                 YourGameSection(game: $game, isInLibrary: isInLibrary, onAdd: addToLibrary) {
                     showingAddSession = true
@@ -234,7 +234,7 @@ struct GameDetailView: View {
     }
     
     private func shareGame() {
-        let text = "\(game.title) - \(game.rating > 0 ? String(repeating: "★", count: game.rating) : "Non noté") sur Gameboxd"
+        let text = "\(game.title) - \(game.rating > 0 ? Stars.plain(game.rating) : "Non noté") sur Gameboxd"
         let activityVC = UIActivityViewController(activityItems: [text], applicationActivities: nil)
         
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
@@ -247,6 +247,7 @@ struct GameDetailView: View {
 // MARK: - Header
 struct GameDetailHeader: View {
     @Binding var game: Game
+    let isInLibrary: Bool
     /// The cover's own colour, glowing behind the box.
     @State private var glow: Color?
 
@@ -284,6 +285,18 @@ struct GameDetailHeader: View {
                 PlatformPicker(platform: $game.platform)
             }
             .padding(.horizontal)
+
+            // Rating a game is the thing you come here to do: no scrolling to reach it.
+            if isInLibrary {
+                VStack(spacing: DS.Spacing.sm) {
+                    StarRating(rating: $game.rating, size: 34)
+                    Text(ratingLabel)
+                        .font(DS.Typography.bodyMedium)
+                        .foregroundStyle(game.rating > 0 ? Color.accent : Color.textSecondary)
+                        .contentTransition(.opacity)
+                        .animation(.easeOut(duration: 0.15), value: game.rating)
+                }
+            }
         }
         .padding(.top, 8)
         .padding(.bottom, 12)
@@ -305,6 +318,17 @@ struct GameDetailHeader: View {
             glow = Color(color)
         }
     }
+
+    private var ratingLabel: String {
+        switch game.rating {
+        case 0: return "Touche une étoile pour noter"
+        case ..<1.5: return "Mauvais"
+        case ..<2.5: return "Moyen"
+        case ..<3.5: return "Bon"
+        case ..<4.5: return "Excellent"
+        default: return "Chef-d'œuvre"
+        }
+    }
 }
 
 struct SubRatingRow: View {
@@ -323,7 +347,7 @@ struct SubRatingRow: View {
 
             Spacer()
 
-            StarRating(rating: $rating, editable: true, size: 18)
+            StarRating(wholeStars: $rating, size: 18)
         }
     }
 }

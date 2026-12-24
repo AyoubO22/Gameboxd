@@ -166,7 +166,7 @@ struct Game: Identifiable, Hashable, Codable {
     /// Official portrait box art (IGDB). nil = not looked up yet, "" = looked up, none found.
     var boxArtURL: String?
     let coverColorHex: String
-    var rating: Int // 0 à 5
+    var rating: Double // 0 (not rated) to 5, by half stars
     var subRatings: SubRatings
     var status: GameStatus
     var review: String
@@ -227,7 +227,7 @@ struct Game: Identifiable, Hashable, Codable {
         coverImageURL: String? = nil,
         boxArtURL: String? = nil,
         coverColor: Color,
-        rating: Int = 0,
+        rating: Double = 0,
         subRatings: SubRatings = SubRatings(),
         status: GameStatus = .none,
         review: String = "",
@@ -298,7 +298,7 @@ struct Game: Identifiable, Hashable, Codable {
         coverImageURL = try c.decodeIfPresent(String.self, forKey: .coverImageURL)
         boxArtURL = try c.decodeIfPresent(String.self, forKey: .boxArtURL)
         coverColorHex = try c.decodeIfPresent(String.self, forKey: .coverColorHex) ?? "808080"
-        rating = try c.decodeIfPresent(Int.self, forKey: .rating) ?? 0
+        rating = try c.decodeIfPresent(Double.self, forKey: .rating) ?? 0
         subRatings = (try? c.decodeIfPresent(SubRatings.self, forKey: .subRatings)) ?? SubRatings()
         status = (try? c.decodeIfPresent(GameStatus.self, forKey: .status)) ?? .wantToPlay
         review = try c.decodeIfPresent(String.self, forKey: .review) ?? ""
@@ -344,7 +344,7 @@ struct PlaySession: Identifiable, Codable, Hashable {
     let gameCoverColorHex: String
     let date: Date
     var duration: Int // minutes
-    var rating: Int? // optional rating for this session
+    var rating: Double? // optional rating for this session
     var notes: String
     var isSpoiler: Bool
     var mood: MoodTag?
@@ -357,7 +357,7 @@ struct PlaySession: Identifiable, Codable, Hashable {
         gameCoverColor: Color = .gray,
         date: Date = Date(),
         duration: Int = 0,
-        rating: Int? = nil,
+        rating: Double? = nil,
         notes: String = "",
         isSpoiler: Bool = false,
         mood: MoodTag? = nil

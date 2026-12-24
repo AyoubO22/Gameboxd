@@ -59,7 +59,7 @@ struct AchievementsView: View {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 10) {
                             CategoryFilterButton(
-                                title: "Tous",
+                                title: String(localized: "Tous"),
                                 isSelected: selectedCategory == nil
                             ) {
                                 selectedCategory = nil
@@ -67,7 +67,7 @@ struct AchievementsView: View {
                             
                             ForEach(AchievementCategory.allCases, id: \.self) { category in
                                 CategoryFilterButton(
-                                    title: category.rawValue,
+                                    title: category.label,
                                     icon: category.icon,
                                     isSelected: selectedCategory == category
                                 ) {
@@ -399,7 +399,7 @@ struct AchievementDetailSheet: View {
                     .foregroundColor(.textPrimary)
                 
                 // Category
-                Text(achievement.category.rawValue)
+                Text(achievement.category.label)
                     .font(DS.Typography.body)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)

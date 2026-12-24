@@ -35,9 +35,9 @@ struct SearchView: View {
                         Spacer()
                     }
                 } else if store.searchResults.isEmpty && store.searchFailed {
-                    EmptyState(icon: "wifi.exclamationmark", title: "La recherche ne répond pas",
-                               message: "Le service de jeux est injoignable pour l'instant. Vérifie ta connexion ou réessaie dans un moment.",
-                               actionTitle: "Réessayer", actionIcon: "arrow.clockwise") {
+                    EmptyState(icon: "wifi.exclamationmark", title: String(localized: "La recherche ne répond pas"),
+                               message: String(localized: "Le service de jeux est injoignable pour l'instant. Vérifie ta connexion ou réessaie dans un moment."),
+                               actionTitle: String(localized: "Réessayer"), actionIcon: "arrow.clockwise") {
                         let retry = query
                         searchTask?.cancel()
                         searchTask = Task { await store.searchGamesOnline(query: retry) }
@@ -305,7 +305,7 @@ struct SearchResultRow: View {
         .background(Color.gbCard)
         .cornerRadius(12)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(game.title) par \(game.developer), \(game.platform), \(game.releaseYear)\(isInLibrary ? ", dans ta collection" : "")")
+        .accessibilityLabel("\(game.title) par \(game.developer), \(game.platform), \(game.releaseYear)\(isInLibrary ? String(localized: ", dans ta collection") : "")")
     }
 }
 

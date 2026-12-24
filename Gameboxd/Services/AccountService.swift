@@ -39,11 +39,11 @@ enum AccountError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notConfigured: "Les comptes en ligne ne sont pas encore configurés dans cette version."
-        case .usernameTaken: "Ce pseudo est déjà pris."
-        case .invalidUsername: "Le pseudo doit faire 3 à 20 caractères : lettres minuscules, chiffres ou _."
-        case .confirmEmail: "Compte créé ! Confirme ton adresse avec le lien reçu par e-mail, puis connecte-toi."
-        case .noMailServer: "Le serveur \(AppInfo.name) n'envoie pas encore d'e-mails : la réinitialisation n'est pas disponible. Demande à la personne qui gère le serveur de changer ton mot de passe."
+        case .notConfigured: String(localized: "Les comptes en ligne ne sont pas encore configurés dans cette version.")
+        case .usernameTaken: String(localized: "Ce pseudo est déjà pris.")
+        case .invalidUsername: String(localized: "Le pseudo doit faire 3 à 20 caractères : lettres minuscules, chiffres ou _.")
+        case .confirmEmail: String(localized: "Compte créé ! Confirme ton adresse avec le lien reçu par e-mail, puis connecte-toi.")
+        case .noMailServer: String(localized: "Le serveur \(AppInfo.name) n'envoie pas encore d'e-mails : la réinitialisation n'est pas disponible. Demande à la personne qui gère le serveur de changer ton mot de passe.")
         case .message(let text): text
         }
     }
@@ -185,19 +185,19 @@ final class AccountService {
         if let error = error as? BackendError {
             let fields = error.fields
             let message = error.message.lowercased()
-            if fields["email"] == "validation_not_unique" { return .message("Un compte existe déjà avec cet e-mail.") }
+            if fields["email"] == "validation_not_unique" { return .message(String(localized: "Un compte existe déjà avec cet e-mail.")) }
             if fields["username"] == "validation_not_unique" { return .usernameTaken }
             if fields["username"] != nil || message.contains("reserved name") { return .invalidUsername }
-            if fields["email"] != nil { return .message("Cette adresse e-mail n'est pas valide.") }
-            if fields["password"] != nil { return .message("Mot de passe trop faible : 8 caractères minimum.") }
-            if message.contains("failed to authenticate") { return .message("E-mail ou mot de passe incorrect.") }
-            if error.status == 429 { return .message("Trop de tentatives. Réessaie dans quelques minutes.") }
-            return .message("Une erreur est survenue. Réessaie.")
+            if fields["email"] != nil { return .message(String(localized: "Cette adresse e-mail n'est pas valide.")) }
+            if fields["password"] != nil { return .message(String(localized: "Mot de passe trop faible : 8 caractères minimum.")) }
+            if message.contains("failed to authenticate") { return .message(String(localized: "E-mail ou mot de passe incorrect.")) }
+            if error.status == 429 { return .message(String(localized: "Trop de tentatives. Réessaie dans quelques minutes.")) }
+            return .message(String(localized: "Une erreur est survenue. Réessaie."))
         }
         if error is URLError {
             // The server runs on the Mac: off, asleep, or not on this Wi-Fi.
-            return .message("Serveur \(AppInfo.name) injoignable. Vérifie que le Mac est allumé et sur le même Wi‑Fi.")
+            return .message(String(localized: "Serveur \(AppInfo.name) injoignable. Vérifie que le Mac est allumé et sur le même Wi‑Fi."))
         }
-        return .message("Une erreur est survenue. Réessaie.")
+        return .message(String(localized: "Une erreur est survenue. Réessaie."))
     }
 }

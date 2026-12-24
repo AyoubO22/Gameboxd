@@ -28,7 +28,7 @@ struct SettingsView: View {
             // Appearance Section
             Section {
                 NavigationLink(destination: AppIconPickerView()) {
-                    SettingsRow(icon: "app.fill", title: "Icône de l'app", color: .blue)
+                    SettingsRow(icon: "app.fill", title: String(localized: "Icône de l'app"), color: .blue)
                 }
             } header: {
                 Text("Apparence")
@@ -38,7 +38,7 @@ struct SettingsView: View {
             // Notifications Section
             Section {
                 NavigationLink(destination: NotificationsSettingsView()) {
-                    SettingsRow(icon: "bell.fill", title: "Notifications", color: .red)
+                    SettingsRow(icon: "bell.fill", title: String(localized: "Notifications"), color: .red)
                 }
             } header: {
                 Text("Notifications")
@@ -54,15 +54,15 @@ struct SettingsView: View {
                 // }
 
                 Button(action: exportData) {
-                    SettingsRow(icon: "square.and.arrow.up.fill", title: "Exporter mes données", color: .green)
+                    SettingsRow(icon: "square.and.arrow.up.fill", title: String(localized: "Exporter mes données"), color: .green)
                 }
                 
                 Button(action: { showingImportPicker = true }) {
-                    SettingsRow(icon: "square.and.arrow.down.fill", title: "Importer des données", color: .orange)
+                    SettingsRow(icon: "square.and.arrow.down.fill", title: String(localized: "Importer des données"), color: .orange)
                 }
                 
                 NavigationLink(destination: CustomTagsView()) {
-                    SettingsRow(icon: "tag.fill", title: "Mes tags personnalisés", color: .cyan)
+                    SettingsRow(icon: "tag.fill", title: String(localized: "Mes tags personnalisés"), color: .cyan)
                 }
             } header: {
                 Text("Données")
@@ -72,19 +72,19 @@ struct SettingsView: View {
             // Account Section
             Section {
                 NavigationLink(destination: EditProfileView()) {
-                    SettingsRow(icon: "person.fill", title: "Profil", color: .blue)
+                    SettingsRow(icon: "person.fill", title: String(localized: "Profil"), color: .blue)
                 }
                 
                 NavigationLink(destination: LinkedAccountsView()) {
-                    SettingsRow(icon: "link", title: "Comptes liés (PSN, Steam)", color: .cyan)
+                    SettingsRow(icon: "link", title: String(localized: "Comptes liés (PSN, Steam)"), color: .cyan)
                 }
                 
                 Button(action: { showingDeleteConfirmation = true }) {
-                    SettingsRow(icon: "trash.fill", title: "Supprimer toutes les données", color: .red)
+                    SettingsRow(icon: "trash.fill", title: String(localized: "Supprimer toutes les données"), color: .red)
                 }
                 
                 Button(action: { store.logout() }) {
-                    SettingsRow(icon: "rectangle.portrait.and.arrow.right", title: "Déconnexion", color: .gray)
+                    SettingsRow(icon: "rectangle.portrait.and.arrow.right", title: String(localized: "Déconnexion"), color: .gray)
                 }
 
                 if account.isSignedIn {
@@ -109,7 +109,7 @@ struct SettingsView: View {
                     .tint(.accent)
 
                     Button(action: { showingDeleteAccount = true }) {
-                        SettingsRow(icon: "person.crop.circle.badge.xmark", title: "Supprimer mon compte", color: .red)
+                        SettingsRow(icon: "person.crop.circle.badge.xmark", title: String(localized: "Supprimer mon compte"), color: .red)
                     }
                 }
             } header: {
@@ -120,16 +120,16 @@ struct SettingsView: View {
             // About Section
             Section {
                 NavigationLink(destination: AboutView()) {
-                    SettingsRow(icon: "info.circle.fill", title: "À propos", color: .gray)
+                    SettingsRow(icon: "info.circle.fill", title: String(localized: "À propos"), color: .gray)
                 }
 
                 Button { hasCompletedOnboarding = false } label: {
-                    SettingsRow(icon: "sparkles", title: "Revoir la présentation", color: .gbCoral)
+                    SettingsRow(icon: "sparkles", title: String(localized: "Revoir la présentation"), color: .gbCoral)
                 }
                 
                 if let url = URL(string: "https://rawg.io") {
                     Link(destination: url) {
-                        SettingsRow(icon: "globe", title: "Données fournies par RAWG", color: .gbCoral)
+                        SettingsRow(icon: "globe", title: String(localized: "Données fournies par RAWG"), color: .gbCoral)
                     }
                 }
             } header: {
@@ -230,12 +230,12 @@ struct SettingsView: View {
             if let url = urls.first {
                 let success = store.importData(from: url)
                 if !success {
-                    importErrorMessage = "Le fichier sélectionné n'a pas pu être lu. Vérifie qu'il s'agit d'un export \(AppInfo.name) valide."
+                    importErrorMessage = String(localized: "Le fichier sélectionné n'a pas pu être lu. Vérifie qu'il s'agit d'un export \(AppInfo.name) valide.")
                     showingImportError = true
                 }
             }
         case .failure(let error):
-            importErrorMessage = "Impossible d'accéder au fichier : \(error.localizedDescription)"
+            importErrorMessage = String(localized: "Impossible d'accéder au fichier : \(error.localizedDescription)")
             showingImportError = true
         }
     }
@@ -390,12 +390,12 @@ struct NotificationsSettingsView: View {
     
     var notificationStatusText: String {
         switch notificationStatus {
-        case .authorized: return "Autorisées ✓"
-        case .denied: return "Refusées"
-        case .notDetermined: return "Non configuré"
-        case .provisional: return "Provisoire"
-        case .ephemeral: return "Éphémère"
-        @unknown default: return "Inconnu"
+        case .authorized: return String(localized: "Autorisées ✓")
+        case .denied: return String(localized: "Refusées")
+        case .notDetermined: return String(localized: "Non configuré")
+        case .provisional: return String(localized: "Provisoire")
+        case .ephemeral: return String(localized: "Éphémère")
+        @unknown default: return String(localized: "Inconnu")
         }
     }
     
@@ -421,11 +421,11 @@ struct NotificationsSettingsView: View {
             DispatchQueue.main.async {
                 checkNotificationStatus()
                 if granted {
-                    permissionAlertMessage = "Notifications activées avec succès !"
+                    permissionAlertMessage = String(localized: "Notifications activées avec succès !")
                 } else if let error = error {
-                    permissionAlertMessage = "Erreur : \(error.localizedDescription)"
+                    permissionAlertMessage = String(localized: "Erreur : \(error.localizedDescription)")
                 } else {
-                    permissionAlertMessage = "Les notifications ont été refusées. Tu peux les activer dans Réglages > \(AppInfo.name)."
+                    permissionAlertMessage = String(localized: "Les notifications ont été refusées. Tu peux les activer dans Réglages > \(AppInfo.name).")
                 }
                 showingPermissionAlert = true
             }
@@ -436,7 +436,7 @@ struct NotificationsSettingsView: View {
         UNUserNotificationCenter.current().getNotificationSettings { settings in
             guard settings.authorizationStatus == .authorized else {
                 DispatchQueue.main.async {
-                    permissionAlertMessage = "Les notifications ne sont pas autorisées. Active-les d'abord."
+                    permissionAlertMessage = String(localized: "Les notifications ne sont pas autorisées. Active-les d'abord.")
                     showingPermissionAlert = true
                 }
                 return
@@ -444,7 +444,7 @@ struct NotificationsSettingsView: View {
             
             let content = UNMutableNotificationContent()
             content.title = AppInfo.name
-            content.body = "Les notifications fonctionnent ! Tu seras rappelé de jouer."
+            content.body = String(localized: "Les notifications fonctionnent ! Tu seras rappelé de jouer.")
             content.sound = .default
             
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
@@ -453,9 +453,9 @@ struct NotificationsSettingsView: View {
             UNUserNotificationCenter.current().add(request) { error in
                 DispatchQueue.main.async {
                     if let error = error {
-                        permissionAlertMessage = "Erreur : \(error.localizedDescription)"
+                        permissionAlertMessage = String(localized: "Erreur : \(error.localizedDescription)")
                     } else {
-                        permissionAlertMessage = "Notification envoyée ! Elle apparaîtra dans 1 seconde."
+                        permissionAlertMessage = String(localized: "Notification envoyée ! Elle apparaîtra dans 1 seconde.")
                     }
                     showingPermissionAlert = true
                 }
@@ -469,8 +469,8 @@ struct NotificationsSettingsView: View {
         guard backlogReminders, let randomGame = store.randomBacklogPick() else { return }
         
         let content = UNMutableNotificationContent()
-        content.title = "Un jeu t'attend!"
-        content.body = "Que dirais-tu de lancer \(randomGame.title) ?"
+        content.title = String(localized: "Un jeu t'attend !")
+        content.body = String(localized: "Que dirais-tu de lancer \(randomGame.title) ?")
         content.sound = .default
         
         // Every N days, matching "Rappeler après N jours".
@@ -780,7 +780,7 @@ struct iCloudSyncView: View {
                     HStack {
                         Image(systemName: "info.circle.fill")
                             .foregroundColor(.blue)
-                        Text("Comment ça marche?")
+                        Text("Comment ça marche ?")
                             .fontWeight(.medium)
                     }
                     
@@ -796,10 +796,10 @@ struct iCloudSyncView: View {
             
             // Data Info
             Section {
-                DataInfoRow(title: "Jeux", count: store.myGames.count)
-                DataInfoRow(title: "Sessions", count: store.playSessions.count)
-                DataInfoRow(title: "Listes", count: store.gameLists.count)
-                DataInfoRow(title: "Objectifs", count: store.monthlyGoals.count)
+                DataInfoRow(title: String(localized: "Jeux"), count: store.myGames.count)
+                DataInfoRow(title: String(localized: "Sessions"), count: store.playSessions.count)
+                DataInfoRow(title: String(localized: "Listes"), count: store.gameLists.count)
+                DataInfoRow(title: String(localized: "Objectifs"), count: store.monthlyGoals.count)
             } header: {
                 Text("Données à synchroniser")
             }
@@ -848,15 +848,15 @@ struct iCloudSyncView: View {
     
     func uploadToiCloud() {
         store.uploadToICloud()
-        alertMessage = "Données envoyées vers iCloud avec succès!"
+        alertMessage = String(localized: "Données envoyées vers iCloud avec succès !")
         showingSyncAlert = true
     }
     
     func downloadFromiCloud() {
         let importedCount = store.mergeFromICloud()
         alertMessage = importedCount > 0 ?
-            "\(importedCount) nouveaux éléments importés depuis iCloud!" :
-            "Tes données sont déjà à jour!"
+            String(localized: "\(importedCount) nouveaux éléments importés depuis iCloud !") :
+            String(localized: "Tes données sont déjà à jour !")
         showingSyncAlert = true
     }
 }

@@ -17,7 +17,7 @@ extension GameStore {
             coverURL: game.artURL?.absoluteString,
             platform: game.platform,
             playTimeMinutes: game.playTimeMinutes,
-            status: game.status.rawValue
+            status: game.status.label
         )
     }
 

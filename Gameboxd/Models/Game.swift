@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// French duration: "45 min", "5 h", "1 h 30".
+/// Same in both languages: "45 min", "5 h", "1 h 30".
 func formatDuration(minutes: Int) -> String {
     let hours = minutes / 60, mins = minutes % 60
     if hours == 0 { return "\(mins) min" }
@@ -15,7 +15,7 @@ func formatDuration(minutes: Int) -> String {
 }
 
 // MARK: - Game Status
-enum GameStatus: String, CaseIterable, Codable {
+enum GameStatus: String, CaseIterable, Codable, LocalizedLabel {
     case none = "Non suivi"
     case wantToPlay = "À jouer"
     case playing = "En cours"
@@ -49,11 +49,16 @@ enum GameStatus: String, CaseIterable, Codable {
 // MARK: - Backlog Priority
 typealias GamePriority = BacklogPriority
 
-enum BacklogPriority: String, CaseIterable, Codable {
+enum BacklogPriority: String, CaseIterable, Codable, LocalizedLabel {
     case low = "Faible"
     case medium = "Moyenne"
     case high = "Haute"
     case urgent = "Urgent"
+
+    /// "Moyenne" is also the average rating's label, which English words differently.
+    var label: String {
+        self == .medium ? String(localized: "priority.medium", defaultValue: "Moyenne") : String(localized: String.LocalizationValue(rawValue))
+    }
     
     var color: Color {
         switch self {
@@ -84,7 +89,7 @@ enum BacklogPriority: String, CaseIterable, Codable {
 }
 
 // MARK: - Difficulty
-enum GameDifficulty: String, CaseIterable, Codable {
+enum GameDifficulty: String, CaseIterable, Codable, LocalizedLabel {
     case easy = "Facile"
     case normal = "Normal"
     case hard = "Difficile"
@@ -93,7 +98,7 @@ enum GameDifficulty: String, CaseIterable, Codable {
 }
 
 // MARK: - Mood Tags
-enum MoodTag: String, CaseIterable, Codable {
+enum MoodTag: String, CaseIterable, Codable, LocalizedLabel {
     case relaxing = "Relaxant"
     case challenging = "Challengeant"
     case emotional = "Émouvant"
@@ -455,9 +460,9 @@ struct UserProfile: Codable {
         var id: Self { self }
         var title: String {
             switch self {
-            case .year: "Mon année"
-            case .stickers: "Album d'autocollants"
-            case .lists: "Mes listes"
+            case .year: String(localized: "Mon année")
+            case .stickers: String(localized: "Album d'autocollants")
+            case .lists: String(localized: "Mes listes")
             }
         }
         var icon: String {
@@ -476,8 +481,8 @@ struct UserProfile: Codable {
     static let themePalette = ["F2553C", "FF9F0A", "FFD60A", "30D158", "64D2FF", "0A84FF", "BF5AF2", "FF375F"]
 
     static func themeName(_ hex: String) -> String {
-        let names = ["Corail", "Orange", "Or", "Vert", "Ciel", "Bleu", "Violet", "Rose"]
-        return themePalette.firstIndex(of: hex).map { names[$0] } ?? "Couleur"
+        let names = [String(localized: "Corail"), String(localized: "Orange"), String(localized: "Or"), String(localized: "Vert"), String(localized: "Ciel"), String(localized: "Bleu"), String(localized: "Violet"), String(localized: "Rose")]
+        return themePalette.firstIndex(of: hex).map { names[$0] } ?? String(localized: "Couleur")
     }
 
     var themeColor: Color { themeHex.map(Color.init(hex:)) ?? .gbCoral }

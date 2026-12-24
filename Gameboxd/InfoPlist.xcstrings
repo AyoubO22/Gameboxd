@@ -1,0 +1,23 @@
+{
+  "sourceLanguage": "fr",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kwestd connects to its server on your Mac, over Wi‑Fi, for your account and your friends."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kwestd se connecte à son serveur sur ton Mac, via le Wi‑Fi, pour ton compte et tes amis."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -34,7 +34,7 @@ struct EditProfileView: View {
             VStack(spacing: 24) {
                 preview
 
-                card("Ton avatar") {
+                card(String(localized: "Ton avatar")) {
                     Picker("Avatar", selection: $draft.avatarKind) {
                         Text("Emoji").tag(UserProfile.AvatarKind.emoji)
                         if !games.isEmpty { Text("Un de mes jeux").tag(UserProfile.AvatarKind.game) }
@@ -70,7 +70,7 @@ struct EditProfileView: View {
                     }
                 }
 
-                card("Ta couleur") {
+                card(String(localized: "Ta couleur")) {
                     HStack(spacing: 0) {
                         ForEach(UserProfile.themePalette, id: \.self) { hex in
                             let isSelected = (draft.themeHex ?? UserProfile.themePalette[0]) == hex
@@ -95,12 +95,12 @@ struct EditProfileView: View {
                 }
 
                 if !games.isEmpty {
-                    card("Ta bannière", subtitle: "Un jeu qui s'affiche en grand en haut de ton profil.") {
+                    card(String(localized: "Ta bannière"), subtitle: String(localized: "Un jeu qui s'affiche en grand en haut de ton profil.")) {
                         GameArtPicker(games: games, selection: $draft.bannerGameId, tint: draft.themeColor, allowsNone: true)
                     }
                 }
 
-                card("Informations") {
+                card(String(localized: "Informations")) {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Pseudo")
                             .font(DS.Typography.caption)
@@ -141,7 +141,7 @@ struct EditProfileView: View {
                     }
                 }
 
-                card("Sur mon profil", subtitle: "Choisis ce que tu montres. Ton nom et ta vitrine restent toujours.") {
+                card(String(localized: "Sur mon profil"), subtitle: String(localized: "Choisis ce que tu montres. Ton nom et ta vitrine restent toujours.")) {
                     ForEach(UserProfile.ProfileSection.allCases) { section in
                         Toggle(isOn: Binding(
                             get: { !draft.hiddenSections.contains(section) },
@@ -156,7 +156,7 @@ struct EditProfileView: View {
                     }
                 }
 
-                card("Plateformes préférées") {
+                card(String(localized: "Plateformes préférées")) {
                     FlowLayout(spacing: 8) {
                         ForEach(platformOptions, id: \.self) { platform in
                             PlatformChip(name: platform, isSelected: draft.preferredPlatforms.contains(platform)) {
@@ -275,7 +275,7 @@ private struct GameArtPicker: View {
         ScrollView(.horizontal) {
             LazyHStack(spacing: 10) {
                 if allowsNone {
-                    tile(isSelected: selection == nil, label: "Aucune") {
+                    tile(isSelected: selection == nil, label: String(localized: "Aucune")) {
                         Image(systemName: "nosign")
                             .font(.system(size: 24))
                             .foregroundStyle(Color.textSecondary)

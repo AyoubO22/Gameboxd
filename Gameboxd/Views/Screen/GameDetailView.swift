@@ -234,7 +234,8 @@ struct GameDetailView: View {
     }
     
     private func shareGame() {
-        let text = "\(game.title) - \(game.rating > 0 ? Stars.plain(game.rating) : "Non noté") sur \(AppInfo.name)"
+        let rating = game.rating > 0 ? Stars.plain(game.rating) : String(localized: "Non noté")
+        let text = String(localized: "\(game.title) - \(rating) sur \(AppInfo.name)")
         let activityVC = UIActivityViewController(activityItems: [text], applicationActivities: nil)
         
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
@@ -321,12 +322,12 @@ struct GameDetailHeader: View {
 
     private var ratingLabel: String {
         switch game.rating {
-        case 0: return "Touche une étoile pour noter"
-        case ..<1.5: return "Mauvais"
-        case ..<2.5: return "Moyen"
-        case ..<3.5: return "Bon"
-        case ..<4.5: return "Excellent"
-        default: return "Chef-d'œuvre"
+        case 0: return String(localized: "Touche une étoile pour noter")
+        case ..<1.5: return String(localized: "Mauvais")
+        case ..<2.5: return String(localized: "Moyen")
+        case ..<3.5: return String(localized: "Bon")
+        case ..<4.5: return String(localized: "Excellent")
+        default: return String(localized: "Chef-d'œuvre")
         }
     }
 }

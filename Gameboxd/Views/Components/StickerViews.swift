@@ -24,7 +24,7 @@ struct StickerView: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement()
-        .accessibilityLabel("Autocollant \(game.title), \(sticker.reason.label)\(sticker.isHolo ? ", holographique" : "")")
+        .accessibilityLabel("Autocollant \(game.title), \(sticker.reason.label)\(sticker.isHolo ? String(localized: ", holographique") : "")")
         .accessibilityHint("Copie l'autocollant dans le presse-papiers")
     }
 

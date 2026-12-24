@@ -78,6 +78,7 @@ struct GameboxdApp: App {
             .animation(.easeOut(duration: 0.3), value: hasCompletedOnboarding)
             .environment(store)
             .environment(timerManager)
+            .environment(\.locale, .app) // date pickers and dates in Text
             .preferredColorScheme(.dark)
         }
         .onChange(of: scenePhase) { _, phase in

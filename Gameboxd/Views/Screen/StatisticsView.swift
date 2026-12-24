@@ -126,7 +126,7 @@ struct SummaryCardsView: View {
                     let rated = games.filter { $0.rating > 0 }
                     guard !rated.isEmpty else { return "—" }
                     let avg = Double(rated.reduce(0) { $0 + $1.rating }) / Double(rated.count)
-                    return String(format: "%.1f", avg)
+                    return Stars.average(avg)
                 }(),
                 icon: "star.fill",
                 color: .yellow
@@ -245,6 +245,7 @@ struct GamesPerMonthChart: View {
 
     private static let monthFormatter: DateFormatter = {
         let formatter = DateFormatter()
+        formatter.locale = .app
         formatter.dateFormat = "MMM"
         return formatter
     }()
@@ -393,8 +394,9 @@ struct PlatformChart: View {
 struct RatingChart: View {
     let games: [Game]
     
-    var ratingData: [(rating: Int, count: Int)] {
-        var data: [Int: Int] = [1: 0, 2: 0, 3: 0, 4: 0, 5: 0]
+    var ratingData: [(rating: Double, count: Int)] {
+        // Every half star gets its bar, so an empty one shows as a gap.
+        var data = Dictionary(uniqueKeysWithValues: stride(from: 0.5, through: 5, by: 0.5).map { ($0, 0) })
         
         for game in games where game.rating > 0 {
             data[game.rating, default: 0] += 1
@@ -407,7 +409,7 @@ struct RatingChart: View {
     var body: some View {
         Chart(ratingData, id: \.rating) { item in
             BarMark(
-                x: .value("Note", "\(item.rating)"),
+                x: .value("Note", Stars.text(item.rating)),
                 y: .value("Jeux", item.count)
             )
             .foregroundStyle(ratingColor(item.rating).gradient)
@@ -430,14 +432,13 @@ struct RatingChart: View {
         }
     }
     
-    func ratingColor(_ rating: Int) -> Color {
+    func ratingColor(_ rating: Double) -> Color {
         switch rating {
-        case 1: return .red
-        case 2: return .orange
-        case 3: return .yellow
-        case 4: return .green
-        case 5: return .gbCoral
-        default: return .gray
+        case ..<1.5: return .red
+        case ..<2.5: return .orange
+        case ..<3.5: return .yellow
+        case ..<4.5: return .green
+        default: return .gbCoral
         }
     }
 }

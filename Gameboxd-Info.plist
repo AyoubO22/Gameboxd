@@ -22,7 +22,7 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Gameboxd se connecte à son serveur sur ton Mac, via le Wi‑Fi, pour ton compte et tes amis.</string>
+	<string>Kwestd se connecte à son serveur sur ton Mac, via le Wi‑Fi, pour ton compte et tes amis.</string>
 	<!-- Play-session timer on the Lock Screen and in the Dynamic Island -->
 	<key>NSSupportsLiveActivities</key>
 	<true/>

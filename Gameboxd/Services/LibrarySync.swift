@@ -21,7 +21,7 @@ nonisolated struct RemoteLibraryGame: Codable, Identifiable, Equatable {
     var coverURL: String?
     var genres: [String]
     var status: String
-    var rating: Int
+    var rating: Double
     var review: String?
     var isSpoiler: Bool
     var playMinutes: Int

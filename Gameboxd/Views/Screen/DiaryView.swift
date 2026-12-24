@@ -113,7 +113,7 @@ struct DiaryMonthHeader: View {
     let month: Date
 
     var body: some View {
-        Text(month.formatted(.dateTime.month(.wide).year()).uppercased())
+        Text(month.monthTitle.uppercased(with: .app))
             .font(DS.Typography.overline)
             .tracking(1.2)
             .foregroundStyle(Color.textTertiary)
@@ -134,7 +134,7 @@ struct PlaySessionCard: View {
     private var dateLabel: String {
         Calendar.current.isDateInToday(session.date)
             ? "Aujourd'hui"
-            : session.date.formatted(.dateTime.day().month(.abbreviated))
+            : session.date.formatted(.dateTime.day().month(.abbreviated).locale(.app))
     }
 
     var body: some View {
@@ -178,14 +178,7 @@ struct PlaySessionCard: View {
                             Text(session.formattedDuration)
                         }
                         if let rating = session.rating, rating > 0 {
-                            HStack(spacing: 2) {
-                                ForEach(1...5, id: \.self) { star in
-                                    Image(systemName: "star.fill")
-                                        .foregroundStyle(star <= rating ? DS.Colors.warning : Color.surfaceSecondary)
-                                }
-                            }
-                            .font(.system(size: 9))
-                            .accessibilityLabel("\(rating) étoiles sur 5")
+                            StarRow(rating: rating)
                         }
                     }
                     .font(DS.Typography.caption)
@@ -268,7 +261,7 @@ struct PlaySessionDetailView: View {
                         SessionDetailRow(
                             icon: "calendar",
                             title: "Date",
-                            value: session.date.formatted(date: .long, time: .shortened)
+                            value: session.date.formatted(Date.FormatStyle(date: .long, time: .shortened, locale: .app))
                         )
 
                         Divider().overlay(Color.gbBorder)
@@ -312,19 +305,7 @@ struct PlaySessionDetailView: View {
 
                                 Spacer()
 
-                                HStack(spacing: 2) {
-                                    ForEach(1...rating, id: \.self) { _ in
-                                        Image(systemName: "star.fill")
-                                            .font(DS.Typography.caption)
-                                    }
-                                    if rating < 5 {
-                                    ForEach(rating..<5, id: \.self) { _ in
-                                        Image(systemName: "star")
-                                            .font(DS.Typography.caption)
-                                    }
-                                    }
-                                }
-                                .foregroundStyle(Color.accent)
+                                StarRow(rating: rating, size: 12, tint: .accent)
                             }
                         }
                     }
@@ -497,7 +478,7 @@ struct CustomCalendarView: View {
     private let daysOfWeek = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"]
     
     var monthTitle: String {
-        currentMonth.formatted(.dateTime.month(.wide).year())
+        currentMonth.monthTitle
     }
     
     var daysInMonth: [Date?] {
@@ -670,7 +651,8 @@ struct EmptyDiaryView: View {
                 title: "Ton journal est vide",
                 message: "Enregistre tes sessions de jeu pour garder une trace de tes aventures"
             )
-            .frame(height: 180)
+            // Its natural height: a fixed one cut the message.
+            .fixedSize(horizontal: false, vertical: true)
 
             PrimaryButton(title: "Ajouter une session", icon: "plus.circle.fill", action: action)
                 .padding(.horizontal, 60)
@@ -693,7 +675,7 @@ struct AddPlaySessionView: View {
     @State private var minutes = 30
     @State private var notes = ""
     @State private var isSpoiler = false
-    @State private var rating: Int = 0
+    @State private var rating: Double = 0
     @State private var mood: MoodTag?
     @State private var status: GameStatus?
     @State private var showingGamePicker = false
@@ -732,7 +714,7 @@ struct AddPlaySessionView: View {
                     }
 
                     field("Note") {
-                        StarRating(rating: $rating, editable: true, size: 28)
+                        StarRating(rating: $rating, size: 28)
                     }
 
                     field("Durée") {

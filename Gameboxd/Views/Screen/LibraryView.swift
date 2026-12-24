@@ -20,6 +20,7 @@ struct LibraryView: View {
     @State private var gameToDelete: Game? = nil
     @State private var showingDeleteConfirm = false
     @State private var showingComparison = false
+    @State private var showingPoster = false
     @State private var searchText = ""
     
     // Advanced Filters
@@ -114,7 +115,7 @@ struct LibraryView: View {
         }
         
         if minimumRating > 0 {
-            filtered = filtered.filter { $0.rating >= minimumRating }
+            filtered = filtered.filter { $0.rating >= Double(minimumRating) }
         }
         
         if let year = selectedYear {
@@ -283,7 +284,8 @@ struct LibraryView: View {
                 }
             }
             .navigationTitle("Ma collection")
-            .searchable(text: $searchText, prompt: "Chercher dans ta collection")
+            // Always open: the shelf isn't the first view here, so a collapsing field got stuck half shut.
+            .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Chercher dans ta collection")
             .navigationBarTitleDisplayMode(.large)
             .background(
                 LinearGradient(colors: [Shelf.wallTop, Color.gbDark], startPoint: .top, endPoint: .center)
@@ -294,6 +296,14 @@ struct LibraryView: View {
             // hand-made buttons above the covers.
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
+                    if !store.myGames.isEmpty {
+                        Button { showingPoster = true } label: {
+                            Image(systemName: "square.and.arrow.up")
+                                .foregroundStyle(Color.textPrimary)
+                        }
+                        .accessibilityLabel("Partager mon étagère")
+                    }
+
                     Button(action: { showingAdvancedFilters = true }) {
                         Image(systemName: activeFiltersCount > 0
                               ? "line.3.horizontal.decrease.circle.fill"
@@ -338,6 +348,9 @@ struct LibraryView: View {
                     }
                     .accessibilityLabel("Affichage et tri")
                 }
+            }
+            .sheet(isPresented: $showingPoster) {
+                ShelfPosterView()
             }
             .sheet(isPresented: $showingComparison) {
                 GameComparisonView()
@@ -599,14 +612,7 @@ struct GameListRow: View {
                 HStack(spacing: 8) {
                     // Rating
                     if game.rating > 0 {
-                        HStack(spacing: 2) {
-                            ForEach(1...5, id: \.self) { star in
-                                Image(systemName: "star.fill")
-                                    .foregroundStyle(star <= game.rating ? DS.Colors.warning : Color.surfaceSecondary)
-                            }
-                        }
-                        .font(.system(size: 9))
-                        .accessibilityLabel("\(game.rating) étoiles sur 5")
+                        StarRow(rating: game.rating)
                     }
 
                     // Play time
@@ -724,7 +730,7 @@ struct StatsHeaderView: View {
         HStack(spacing: DS.Spacing.xs) {
             MetricCard(value: "\(store.totalGames)", label: "Jeux", icon: "gamecontroller.fill", tint: GameStatus.completed.color, compact: true)
             MetricCard(value: store.totalPlayTimeFormatted, label: "Joué", icon: "clock.fill", tint: DS.Colors.warning, compact: true)
-            MetricCard(value: String(format: "%.1f", store.averageRating), label: "Moyenne", icon: "star.fill", tint: .accent, compact: true)
+            MetricCard(value: Stars.average(store.averageRating), label: "Moyenne", icon: "star.fill", tint: .accent, compact: true)
             MetricCard(value: "\(store.gamesCount(for: .completed) + store.gamesCount(for: .platinum))", label: "Finis", icon: "checkmark.circle.fill", tint: DS.Colors.warning, compact: true)
         }
         .padding(DS.Spacing.md)

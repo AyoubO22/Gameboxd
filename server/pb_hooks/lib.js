@@ -25,6 +25,41 @@ function limitPerHour(collection, field, userId, max) {
   if (recent >= max) throw new TooManyRequestsError(`rate limit: too many ${collection}`);
 }
 
+// ── Words nobody should read on the app ──────────────────────────────────────
+// A short list of slurs, threats and calls to suicide, in French and English. Ordinary
+// swearing passes: this is a net for the worst, and reports catch the rest. Each entry is
+// matched as whole words, written without accents.
+const OFFENSIVE = [
+  "nigg(er|a)s?", "fagg?ots?", "kikes?", "wetbacks?", "trann(y|ies)",
+  "kill (yourself|urself)", "kys", "heil hitler", "gas the jews", "(i ll|i will|gonna) (rape|kill) (you|u)",
+  "negres?", "negros", "bougnoules?", "bicots?", "youpine?s?", "bamboulas?", "tarlouzes?", "tafioles?",
+  "sales? (arabes?|juifs?|juives?|noire?s?|pd|pedes?|gouines?|chinois|musulmane?s?)",
+  "suicide toi", "va te (suicider|pendre)", "va (crever|mourir)", "je vais te (tuer|violer)",
+  "fils de pute", "nique ta mere",
+].join("|");
+// Long enough to be looked for inside a pseudo too ("xx_word_xx", "wordboy").
+const OFFENSIVE_ANYWHERE = /nigger|faggot|bougnoule|youpin|tarlouze|tafiole|heilhitler|filsdepute|niquetamere/;
+
+function plainLetters(text) {
+  const digits = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", "@": "a", $: "s" };
+  return String(text || "").normalize("NFD").replace(/[\u0300-\u036f\u200b-\u200d\u2060\ufeff]/g, "").toLowerCase()
+    .replace(/[013457@$]/g, (c) => digits[c]).replace(/[^a-z]+/g, " ").trim();
+}
+
+function isOffensive(text) {
+  return new RegExp(`(^| )(${OFFENSIVE})( |$)`).test(plainLetters(text));
+}
+
+function isOffensiveName(name) {
+  return isOffensive(name) || OFFENSIVE_ANYWHERE.test(plainLetters(name).replace(/ /g, ""));
+}
+
+function checkProfileWords(user) {
+  if (isOffensiveName(user.get("username")) || isOffensiveName(user.get("display_name")) || isOffensive(user.get("bio"))) {
+    throw new BadRequestError("offensive words");
+  }
+}
+
 function query(params) {
   return Object.keys(params).map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(params[k])).join("&");
 }
@@ -195,6 +230,6 @@ const LIBRARY_FIELDS = ["rawg_id", "title", "platform", "release_year", "cover_u
 const LIBRARY_QUOTA = 10000;
 
 module.exports = {
-  STEAM_ID, env, isReservedName, limitPerHour, parseQuery, igdb, steamURL, makeState, readState, steamLoginURL,
+  STEAM_ID, env, isReservedName, isOffensive, isOffensiveName, checkProfileWords, limitPerHour, parseQuery, igdb, steamURL, makeState, readState, steamLoginURL,
   verifiedSteamId, backToApp, LIBRARY_FIELDS, LIBRARY_QUOTA,
 };

@@ -11,13 +11,19 @@ import SwiftUI
 struct AuthView: View {
     @Environment(GameStore.self) private var store
     private let account = AccountService.shared
-    @State private var isLogin = true
+    @State private var isLogin: Bool
+    @State private var acceptsTerms = false
+    @State private var legalPage: LegalPage?
     @State private var email = ""
     @State private var password = ""
     @State private var username = ""
     @State private var usernameStatus: UsernameStatus = .unknown
     @State private var isWorking = false
     @State private var alert: AlertContent?
+
+    init(signingUp: Bool = false) {
+        _isLogin = State(initialValue: !signingUp)
+    }
 
     private enum UsernameStatus { case unknown, checking, available, taken }
 
@@ -83,6 +89,7 @@ struct AuthView: View {
                                 .font(DS.Typography.caption)
                                 .foregroundColor(.textTertiary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
+                            termsToggle
                         }
                     }
                     .padding(.horizontal, 24)
@@ -129,9 +136,38 @@ struct AuthView: View {
             }
         }
         .onChange(of: normalizedUsername) { _, name in checkUsername(name) }
+        .sheet(item: $legalPage) { page in
+            NavigationStack {
+                LegalView(page: page)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Fermer") { legalPage = nil }
+                        }
+                    }
+            }
+        }
         .alert(item: $alert) { content in
             Alert(title: Text(content.title), message: Text(content.message), dismissButton: .default(Text("OK")))
         }
+    }
+
+    /// The links stay out of the toggle's label, where a tap would flip the switch instead.
+    private var termsToggle: some View {
+        HStack(spacing: DS.Spacing.md) {
+            Text("J'ai l'âge requis et j'accepte les [conditions d'utilisation](kwestd:terms) et la [politique de confidentialité](kwestd:privacy).")
+                .font(DS.Typography.caption)
+                .foregroundStyle(Color.textSecondary)
+                .tint(.accent)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .environment(\.openURL, OpenURLAction { url in
+                    legalPage = url.absoluteString.hasSuffix("privacy") ? .privacy : .terms
+                    return .handled
+                })
+            Toggle("J'accepte les conditions", isOn: $acceptsTerms)
+                .labelsHidden()
+                .tint(.accent)
+        }
+        .padding(.top, DS.Spacing.xs)
     }
 
     @ViewBuilder private var usernameHint: some View {
@@ -159,7 +195,7 @@ struct AuthView: View {
     private var isFormValid: Bool {
         guard SecurityManager.shared.isValidEmail(trimmedEmail), !password.isEmpty else { return false }
         if isLogin { return true }
-        return password.count >= 8 && AccountService.isValidUsername(normalizedUsername) && usernameStatus != .taken
+        return acceptsTerms && password.count >= 8 && AccountService.isValidUsername(normalizedUsername) && usernameStatus != .taken
     }
 
     /// Asks the server once typing pauses (0.4 s), not on every key.

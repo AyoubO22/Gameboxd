@@ -185,6 +185,9 @@ final class AccountService {
         if let error = error as? BackendError {
             let fields = error.fields
             let message = error.message.lowercased()
+            if message.contains("offensive words") {
+                return .message(String(localized: "Ce texte contient des propos interdits sur \(AppInfo.name). Reformule-le."))
+            }
             if fields["email"] == "validation_not_unique" { return .message(String(localized: "Un compte existe déjà avec cet e-mail.")) }
             if fields["username"] == "validation_not_unique" { return .usernameTaken }
             if fields["username"] != nil || message.contains("reserved name") { return .invalidUsername }

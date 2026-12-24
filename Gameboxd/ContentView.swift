@@ -123,6 +123,9 @@ struct ContentView: View {
                 case "auth": AuthView()
                 case "poster": ShelfPosterView()
                 case "feed": DemoFeedView()
+                case "signup": AuthView(signingUp: true)
+                case "terms": LegalView(page: .terms)
+                case "privacy": LegalView(page: .privacy)
                 case "comments": CommentsView(activity: DemoShelf.feed[0], demo: DemoShelf.comments)
                 default: SettingsView()
                 }

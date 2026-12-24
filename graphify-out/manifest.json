@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798134698.2813768,
-    "seen": 1798134700.4185362,
-    "ast_hash": "46404833b566ad6dc3e9194ed5423dc0",
+    "mtime": 1798138438.7061787,
+    "seen": 1798138440.2564516,
+    "ast_hash": "475581f5823032c9516ff6f6684c07f0",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-120x120 1.png": {
@@ -837,6 +837,12 @@
     "mtime": 1798138289.9052474,
     "seen": 1798138303.1354897,
     "ast_hash": "8e0861c51b79744b890e8c29ed23c4bb",
+    "semantic_hash": ""
+  },
+  "scripts/testflight.sh": {
+    "mtime": 1798138426.485697,
+    "seen": 1798138440.2564287,
+    "ast_hash": "16f726961f66a4d937c5b520bf8e6656",
     "semantic_hash": ""
   }
 }

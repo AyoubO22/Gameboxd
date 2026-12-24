@@ -77,6 +77,10 @@ Texts are written in French in the code; their English translations are in `Game
 
 The app also builds without any key: RAWG calls then return empty results.
 
+### Sending a build to TestFlight
+
+`./scripts/testflight.sh` archives the App Store version on the Mac and checks it for what Apple refuses; nothing leaves the Mac. Add `--send` to upload it. It signs with the Apple account set up in Xcode, and numbers builds by commit count. The app has to exist in App Store Connect first.
+
 ## Project structure
 
 ```text

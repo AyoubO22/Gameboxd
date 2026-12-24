@@ -23,6 +23,7 @@ final class StarsTests: XCTestCase {
     func testTextUsesTheInterfaceLanguage() {
         XCTAssertEqual(Stars.text(4), "4")
         XCTAssertEqual(Stars.text(4.5), "4,5")
+        XCTAssertEqual(Stars.average(4), "4,0")
         XCTAssertEqual(Stars.plain(3.5), "★★★½")
         XCTAssertEqual(Stars.symbol(4, rating: 3.5), "star.leadinghalf.filled")
         XCTAssertEqual(Stars.symbol(5, rating: 3.5), "star")

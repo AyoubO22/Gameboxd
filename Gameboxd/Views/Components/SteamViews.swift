@@ -88,7 +88,7 @@ struct SteamAchievementsSection: View {
                                         .font(DS.Typography.bodyMedium)
                                         .foregroundStyle(Color.textPrimary)
                                     if let percent = achievement.globalPercent {
-                                        Text("\(percent.formatted(.number.precision(.fractionLength(0...1)))) % des joueurs l'ont")
+                                        Text("\(percent.formatted(.number.precision(.fractionLength(0...1)).locale(.app))) % des joueurs l'ont")
                                             .font(DS.Typography.caption)
                                             .foregroundStyle(percent < 10 ? DS.Colors.warning : Color.textTertiary)
                                     }

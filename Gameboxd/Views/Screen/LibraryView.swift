@@ -730,7 +730,7 @@ struct StatsHeaderView: View {
         HStack(spacing: DS.Spacing.xs) {
             MetricCard(value: "\(store.totalGames)", label: "Jeux", icon: "gamecontroller.fill", tint: GameStatus.completed.color, compact: true)
             MetricCard(value: store.totalPlayTimeFormatted, label: "Joué", icon: "clock.fill", tint: DS.Colors.warning, compact: true)
-            MetricCard(value: String(format: "%.1f", store.averageRating), label: "Moyenne", icon: "star.fill", tint: .accent, compact: true)
+            MetricCard(value: Stars.average(store.averageRating), label: "Moyenne", icon: "star.fill", tint: .accent, compact: true)
             MetricCard(value: "\(store.gamesCount(for: .completed) + store.gamesCount(for: .platinum))", label: "Finis", icon: "checkmark.circle.fill", tint: DS.Colors.warning, compact: true)
         }
         .padding(DS.Spacing.md)

@@ -35,6 +35,11 @@ nonisolated enum Stars {
         rating.formatted(.number.precision(.fractionLength(0...1)).locale(.app))
     }
 
+    /// "4,3": an average always shows its decimal.
+    static func average(_ rating: Double) -> String {
+        rating.formatted(.number.precision(.fractionLength(1)).locale(.app))
+    }
+
     static func spoken(_ rating: Double) -> String {
         "\(text(rating)) étoile\(rating >= 2 ? "s" : "") sur \(count)"
     }

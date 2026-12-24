@@ -126,7 +126,7 @@ struct SummaryCardsView: View {
                     let rated = games.filter { $0.rating > 0 }
                     guard !rated.isEmpty else { return "—" }
                     let avg = Double(rated.reduce(0) { $0 + $1.rating }) / Double(rated.count)
-                    return String(format: "%.1f", avg)
+                    return Stars.average(avg)
                 }(),
                 icon: "star.fill",
                 color: .yellow

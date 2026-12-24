@@ -66,9 +66,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Models/Game.swift": {
-    "mtime": 1798114090.879661,
-    "seen": 1798114136.9330366,
-    "ast_hash": "6f0fb7f1dddc023a4f9ad971bfc120cd",
+    "mtime": 1798115345.3562586,
+    "seen": 1798115347.616145,
+    "ast_hash": "a945cc847e26518e7697149b59811b25",
     "semantic_hash": ""
   },
   "Gameboxd/Models/Goal.swift": {
@@ -234,9 +234,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/ViewModels/DemoShelf.swift": {
-    "mtime": 1798114133.3064778,
-    "seen": 1798114136.933073,
-    "ast_hash": "c75830d67b5c824af6c232073efbfeb2",
+    "mtime": 1798115331.1709614,
+    "seen": 1798115347.616197,
+    "ast_hash": "abe0a6ee549881afebdef6038deb0681",
     "semantic_hash": ""
   },
   "Gameboxd/ViewModels/GameStore+Achievements.swift": {
@@ -348,15 +348,15 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/StarRating.swift": {
-    "mtime": 1798114118.9347992,
-    "seen": 1798114136.933095,
-    "ast_hash": "5f7ddfdb471c33f8699e4d1125a58ac3",
+    "mtime": 1798115345.3593895,
+    "seen": 1798115347.6162245,
+    "ast_hash": "85933e1ae94e347a2e6603d40fa3d80e",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/SteamViews.swift": {
-    "mtime": 1798075526.2360864,
-    "seen": 1798075529.6570623,
-    "ast_hash": "9b59da572fe40de4218d5903f69ffc34",
+    "mtime": 1798115345.3597484,
+    "seen": 1798115347.6162255,
+    "ast_hash": "1fdaaed278d750d5e91bd3a318a0d926",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/StickerViews.swift": {
@@ -420,9 +420,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/LibraryView.swift": {
-    "mtime": 1798114254.6533759,
-    "seen": 1798114270.0112526,
-    "ast_hash": "067e87374054e00ee58ffc7db03c55a0",
+    "mtime": 1798115345.3580837,
+    "seen": 1798115347.6162384,
+    "ast_hash": "b3a79df4422edfbe8b10757214bc96a7",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/LinkedAccountsView.swift": {
@@ -450,9 +450,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/ProfileView.swift": {
-    "mtime": 1798114090.885196,
-    "seen": 1798114136.9331138,
-    "ast_hash": "59c255703dc0191d411fb3eb6557d19f",
+    "mtime": 1798115345.35754,
+    "seen": 1798115347.6162431,
+    "ast_hash": "c8e5b1f69f6e0025c56065c5ee27ff67",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/RecommendationsView.swift": {
@@ -486,9 +486,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/StatisticsView.swift": {
-    "mtime": 1798114090.8913865,
-    "seen": 1798114136.933121,
-    "ast_hash": "eafe4abcc91d27bcb4096e7c7c5174f5",
+    "mtime": 1798115345.3588674,
+    "seen": 1798115347.6162589,
+    "ast_hash": "e0b06eb62568ac2eb1d52ce499039b12",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/StickerAlbumView.swift": {
@@ -498,9 +498,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/UsernameSetupView.swift": {
-    "mtime": 1798073718.597951,
-    "seen": 1798073834.7717755,
-    "ast_hash": "f2b40026df20d23e2d465d8a59618e83",
+    "mtime": 1798115345.3563874,
+    "seen": 1798115347.6162615,
+    "ast_hash": "9559d5f596b8305863438c0611552c57",
     "semantic_hash": ""
   },
   "GameboxdTests/AccountSpacesTests.swift": {
@@ -726,9 +726,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/screenshots.yml": {
-    "mtime": 1798114254.6543295,
-    "seen": 1798114270.0111377,
-    "ast_hash": "911ab23366f8e467e8a333f0b02a97ce",
+    "mtime": 1798115331.1712973,
+    "seen": 1798115347.6160917,
+    "ast_hash": "89aa00ea7c7c2af70cc8a75a837826f8",
     "semantic_hash": ""
   },
   "Gameboxd/Services/OnlineBackup.swift": {
@@ -762,9 +762,9 @@
     "semantic_hash": ""
   },
   "GameboxdTests/StarsTests.swift": {
-    "mtime": 1798114118.941883,
-    "seen": 1798114136.9331405,
-    "ast_hash": "168dbc028ea81c00309108820fabafc6",
+    "mtime": 1798115345.3598902,
+    "seen": 1798115347.616284,
+    "ast_hash": "667125056da23d898b0e697c19788c50",
     "semantic_hash": ""
   },
   "server/pb_migrations/4_half_stars.js": {
@@ -774,15 +774,15 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/ShelfPosterView.swift": {
-    "mtime": 1798114734.0219166,
-    "seen": 1798114749.8062565,
-    "ast_hash": "ef18a9adce1d0db1e5bd4617539e2975",
+    "mtime": 1798115345.3552935,
+    "seen": 1798115347.6162567,
+    "ast_hash": "d385f913ed651c3a7825c21d625bb858",
     "semantic_hash": ""
   },
   "GameboxdTests/ShelfPosterTests.swift": {
-    "mtime": 1798114254.6300807,
-    "seen": 1798114270.0112965,
-    "ast_hash": "798df328acc594f67a2b15ddda7fab9c",
+    "mtime": 1798115331.1718884,
+    "seen": 1798115347.616283,
+    "ast_hash": "dcc26bbc1385e179297749a52153792f",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/AppInfo.swift": {

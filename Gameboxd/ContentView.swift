@@ -121,6 +121,7 @@ struct ContentView: View {
                 case "social": SocialView()
                 case "recommendations": RecommendationsView()
                 case "auth": AuthView()
+                case "poster": ShelfPosterView()
                 default: SettingsView()
                 }
             }

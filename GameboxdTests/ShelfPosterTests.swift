@@ -14,28 +14,33 @@ final class ShelfPosterTests: XCTestCase {
         let best = game("Meilleur", rating: 5)
         let layout = ShelfPosterLayout(games: [game("Autre", rating: 2), best, playing, favourite], favorites: [favourite])
         XCTAssertEqual(layout.faceOut.map(\.title), ["Favori", "En cours", "Meilleur"])
-        XCTAssertEqual(layout.spines.map { $0.map(\.title) }, [["Autre"]])
+        XCTAssertEqual(layout.shelves.map { $0.faceOut.map(\.title) }, [["Autre"]])
         XCTAssertEqual(layout.hidden, 0)
     }
 
     func testABigCollectionFillsTwoRowsAndCountsTheRest() {
         let games = (0..<200).map { game("Jeu \($0)", rating: 3) }
         let layout = ShelfPosterLayout(games: games, favorites: [])
-        XCTAssertEqual(layout.spines.count, 2)
-        for row in layout.spines {
-            let width = row.reduce(0) { $0 + PlatformBand(platform: $1.platform).spineWidth }
-            XCTAssertLessThanOrEqual(width, ShelfPosterLayout.size.width - ShelfPosterLayout.margin * 2)
+        XCTAssertEqual(layout.shelves.count, 2)
+        for row in layout.shelves {
+            XCTAssertTrue(row.faceOut.isEmpty)
+            XCTAssertLessThanOrEqual(ShelfPosterLayout.spinesWidth(row.spines), ShelfPosterLayout.size.width - ShelfPosterLayout.margin * 2)
         }
-        XCTAssertEqual(layout.faceOut.count + layout.spines.joined().count + layout.hidden, 200)
+        XCTAssertEqual(layout.faceOut.count + layout.shelves.flatMap(\.games).count + layout.hidden, 200)
         XCTAssertGreaterThan(layout.hidden, 0)
     }
 
-    func testSpinesAreSharedBetweenTheTwoShelves() {
+    func testAnAverageCollectionFillsBothShelves() {
         let games = (0..<29).map { game("Jeu \($0)", rating: 3) }
         let layout = ShelfPosterLayout(games: games, favorites: [])
-        XCTAssertEqual(layout.spines.map(\.count), [13, 13])
+        XCTAssertEqual(layout.shelves.map(\.games.count), [13, 13])
+        for row in layout.shelves {
+            XCTAssertFalse(row.faceOut.isEmpty)
+            let cases = row.faceOut.reduce(0) { $0 + Shelf.faceOutGap + ShelfPosterLayout.frontSize($1).width }
+            XCTAssertLessThanOrEqual(ShelfPosterLayout.spinesWidth(row.spines) + cases, ShelfPosterLayout.size.width - ShelfPosterLayout.margin * 2)
+        }
         XCTAssertEqual(layout.hidden, 0)
-        XCTAssertEqual(Set(layout.faceOut.map(\.id) + layout.spines.joined().map(\.id)).count, 29)
+        XCTAssertEqual(Set(layout.faceOut.map(\.id) + layout.shelves.flatMap(\.games).map(\.id)).count, 29)
     }
 
     /// The tallest cases (PC) on every shelf must still leave room for the title and the footer.
@@ -47,7 +52,7 @@ final class ShelfPosterTests: XCTestCase {
         let used = ShelfPosterLayout.header + ShelfPosterLayout.footer
             + ShelfPosterLayout.rowHeight(tallest: front, seat: Shelf.faceOutSeat)
             + 2 * ShelfPosterLayout.rowHeight(tallest: pc.caseHeight, seat: Shelf.spineSeat)
-        XCTAssertEqual(layout.spines.count, 2)
+        XCTAssertEqual(layout.shelves.count, 2)
         XCTAssertLessThanOrEqual(used, ShelfPosterLayout.size.height)
     }
 

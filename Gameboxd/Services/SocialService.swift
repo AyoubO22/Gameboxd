@@ -41,7 +41,7 @@ nonisolated struct RemoteActivity: Codable, Identifiable, Equatable {
     let kind: Kind
     let gameTitle: String
     let gameCoverURL: String?
-    let rating: Int?
+    let rating: Double?
     let review: String?
     let minutes: Int?
     let createdAt: Date
@@ -69,7 +69,7 @@ nonisolated private struct NewActivity: Encodable {
     let kind: String
     let game_title: String
     let game_cover_url: String?
-    let rating: Int?
+    let rating: Double?
     let review: String?
     let minutes: Int?
 }
@@ -264,7 +264,7 @@ final class SocialService {
 
     /// Shares something you did. Silent no-op when signed out, sharing is off, or offline:
     /// your own collection never depends on it.
-    func publish(_ kind: RemoteActivity.Kind, game: Game, rating: Int? = nil, review: String? = nil, minutes: Int? = nil) {
+    func publish(_ kind: RemoteActivity.Kind, game: Game, rating: Double? = nil, review: String? = nil, minutes: Int? = nil) {
         guard isSharing, let myId else { return }
         let activity = NewActivity(user_id: myId.serverId, kind: kind.rawValue, game_title: game.title,
                                    game_cover_url: RemoteImage.shareable(game.artURL?.absoluteString), rating: rating,

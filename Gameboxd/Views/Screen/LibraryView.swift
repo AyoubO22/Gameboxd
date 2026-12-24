@@ -114,7 +114,7 @@ struct LibraryView: View {
         }
         
         if minimumRating > 0 {
-            filtered = filtered.filter { $0.rating >= minimumRating }
+            filtered = filtered.filter { $0.rating >= Double(minimumRating) }
         }
         
         if let year = selectedYear {
@@ -283,7 +283,8 @@ struct LibraryView: View {
                 }
             }
             .navigationTitle("Ma collection")
-            .searchable(text: $searchText, prompt: "Chercher dans ta collection")
+            // Always open: the shelf isn't the first view here, so a collapsing field got stuck half shut.
+            .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Chercher dans ta collection")
             .navigationBarTitleDisplayMode(.large)
             .background(
                 LinearGradient(colors: [Shelf.wallTop, Color.gbDark], startPoint: .top, endPoint: .center)
@@ -599,14 +600,7 @@ struct GameListRow: View {
                 HStack(spacing: 8) {
                     // Rating
                     if game.rating > 0 {
-                        HStack(spacing: 2) {
-                            ForEach(1...5, id: \.self) { star in
-                                Image(systemName: "star.fill")
-                                    .foregroundStyle(star <= game.rating ? DS.Colors.warning : Color.surfaceSecondary)
-                            }
-                        }
-                        .font(.system(size: 9))
-                        .accessibilityLabel("\(game.rating) étoiles sur 5")
+                        StarRow(rating: game.rating)
                     }
 
                     // Play time

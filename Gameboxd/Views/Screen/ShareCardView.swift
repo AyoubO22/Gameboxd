@@ -160,7 +160,7 @@ struct GameShareCard: View {
                 if game.rating > 0 {
                     HStack(spacing: 4) {
                         ForEach(1...5, id: \.self) { star in
-                            Image(systemName: star <= game.rating ? "star.fill" : "star")
+                            Image(systemName: Stars.symbol(star, rating: game.rating))
                                 .font(DS.Typography.title3)
                                 .foregroundColor(.yellow)
                         }

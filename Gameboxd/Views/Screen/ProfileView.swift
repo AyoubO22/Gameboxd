@@ -330,13 +330,7 @@ struct YearInReviewView: View {
                                     .foregroundStyle(Color.textPrimary)
                                 
                                 if favorite.rating > 0 {
-                                HStack {
-                                    ForEach(1...favorite.rating, id: \.self) { _ in
-                                        Image(systemName: "star.fill")
-                                            .font(DS.Typography.caption)
-                                            .foregroundStyle(Color.accent)
-                                    }
-                                }
+                                StarRow(rating: favorite.rating, size: 12, tint: .accent)
                                 }
                             }
                             
@@ -599,7 +593,7 @@ struct ShowcasePicker: View {
                             .foregroundStyle(Color.textPrimary)
                         Spacer()
                         if game.rating > 0 {
-                            Text("\(game.rating)/5")
+                            Text("\(Stars.text(game.rating))/5")
                                 .font(DS.Typography.caption)
                                 .foregroundStyle(Color.textSecondary)
                         }

@@ -24,6 +24,11 @@ final class LibrarySyncTests: XCTestCase {
         XCTAssertTrue(remote.isSpoiler)
     }
 
+    func testHalfStarsAreMirrored() {
+        let game = Game(title: "T", developer: "", platform: "PC", releaseYear: "2020", coverColor: .gray, rating: 4.5)
+        XCTAssertEqual(RemoteLibraryGame(owner: UUID(), game: game).rating, 4.5)
+    }
+
     func testEmptyingTheCollectionEmptiesTheOnlineCopyOnceReconciled() {
         let online: Set<UUID> = [UUID(), UUID()]
         // A phone that knows the online copy: what it no longer has is deleted, all of it too.

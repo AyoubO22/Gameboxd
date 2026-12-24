@@ -178,14 +178,7 @@ struct PlaySessionCard: View {
                             Text(session.formattedDuration)
                         }
                         if let rating = session.rating, rating > 0 {
-                            HStack(spacing: 2) {
-                                ForEach(1...5, id: \.self) { star in
-                                    Image(systemName: "star.fill")
-                                        .foregroundStyle(star <= rating ? DS.Colors.warning : Color.surfaceSecondary)
-                                }
-                            }
-                            .font(.system(size: 9))
-                            .accessibilityLabel("\(rating) étoiles sur 5")
+                            StarRow(rating: rating)
                         }
                     }
                     .font(DS.Typography.caption)
@@ -312,19 +305,7 @@ struct PlaySessionDetailView: View {
 
                                 Spacer()
 
-                                HStack(spacing: 2) {
-                                    ForEach(1...rating, id: \.self) { _ in
-                                        Image(systemName: "star.fill")
-                                            .font(DS.Typography.caption)
-                                    }
-                                    if rating < 5 {
-                                    ForEach(rating..<5, id: \.self) { _ in
-                                        Image(systemName: "star")
-                                            .font(DS.Typography.caption)
-                                    }
-                                    }
-                                }
-                                .foregroundStyle(Color.accent)
+                                StarRow(rating: rating, size: 12, tint: .accent)
                             }
                         }
                     }
@@ -694,7 +675,7 @@ struct AddPlaySessionView: View {
     @State private var minutes = 30
     @State private var notes = ""
     @State private var isSpoiler = false
-    @State private var rating: Int = 0
+    @State private var rating: Double = 0
     @State private var mood: MoodTag?
     @State private var status: GameStatus?
     @State private var showingGamePicker = false
@@ -733,7 +714,7 @@ struct AddPlaySessionView: View {
                     }
 
                     field("Note") {
-                        StarRating(rating: $rating, editable: true, size: 28)
+                        StarRating(rating: $rating, size: 28)
                     }
 
                     field("Durée") {

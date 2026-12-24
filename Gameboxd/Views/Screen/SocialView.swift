@@ -633,7 +633,7 @@ struct ActivityRow: View {
                         StarRow(rating: rating)
                     }
                     if let minutes = activity.minutes, minutes > 0 {
-                        Text(minutes >= 60 ? "\(minutes / 60) h \(minutes % 60 > 0 ? "\(minutes % 60)" : "")" : "\(minutes) min")
+                        Text(formatDuration(minutes: minutes))
                     }
                     Text(activity.createdAt, format: .relative(presentation: .named))
                 }

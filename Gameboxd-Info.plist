@@ -23,6 +23,9 @@
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Kwestd se connecte à son serveur sur ton Mac, via le Wi‑Fi, pour ton compte et tes amis.</string>
+	<!-- Only the encryption built into iOS (HTTPS, CryptoKit): no export paperwork -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<!-- Play-session timer on the Lock Screen and in the Dynamic Island -->
 	<key>NSSupportsLiveActivities</key>
 	<true/>

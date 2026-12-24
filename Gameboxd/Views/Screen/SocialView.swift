@@ -35,6 +35,8 @@ struct SocialView: View {
                 signedOut
             }
         }
+        // Fill the screen: the background is only as wide as the content otherwise.
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.gbDark.ignoresSafeArea())
         .navigationTitle("Amis")
         .alert("Oups", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {

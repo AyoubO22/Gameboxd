@@ -108,7 +108,7 @@ struct GoalsView: View {
 // MARK: - Month Header
 struct MonthHeaderView: View {
     var monthName: String {
-        Date().formatted(.dateTime.month(.wide).year())
+        Date().monthTitle
     }
     
     var body: some View {
@@ -312,7 +312,7 @@ struct CompletedGoalBadge: View {
                 .lineLimit(1)
             
             if let date = goal.completedDate {
-                Text(date.formatted(.dateTime.month(.abbreviated)))
+                Text(date.formatted(.dateTime.month(.abbreviated).locale(.app)))
                     .font(DS.Typography.micro)
                     .foregroundColor(.textSecondary)
             }

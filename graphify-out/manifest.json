@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/GameboxdApp.swift": {
-    "mtime": 1798073718.577951,
-    "seen": 1798073834.7717156,
-    "ast_hash": "9c2e8d8e5274db0d4800407b32da3194",
+    "mtime": 1798075526.2367306,
+    "seen": 1798075529.6570027,
+    "ast_hash": "192d11f0e3a52f83f745c64b07518fdb",
     "semantic_hash": ""
   },
   "Gameboxd/Models/Achievement.swift": {
@@ -354,9 +354,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/SteamViews.swift": {
-    "mtime": 1798073718.5935137,
-    "seen": 1798073834.7717574,
-    "ast_hash": "3999c87059d0fab6e8e9167da44b4170",
+    "mtime": 1798075526.2360864,
+    "seen": 1798075529.6570623,
+    "ast_hash": "9b59da572fe40de4218d5903f69ffc34",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/StickerViews.swift": {
@@ -378,9 +378,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/DiaryView.swift": {
-    "mtime": 1798073718.595742,
-    "seen": 1798073834.7717605,
-    "ast_hash": "b63d521a538cd2d40560ad7135e773c2",
+    "mtime": 1798075526.2347019,
+    "seen": 1798075529.6570666,
+    "ast_hash": "15f1990dbdda5f9a8dc9e920b41e4563",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/DiscoverView.swift": {
@@ -414,9 +414,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/GoalsView.swift": {
-    "mtime": 1798073718.595742,
-    "seen": 1798073834.771765,
-    "ast_hash": "cc3c5e1dcdbd9156ffbd49a653291d20",
+    "mtime": 1798075526.2351058,
+    "seen": 1798075529.6570733,
+    "ast_hash": "11b42adab70c7c1f49901d22a53f5f25",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/LibraryView.swift": {
@@ -426,9 +426,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/LinkedAccountsView.swift": {
-    "mtime": 1798073718.595742,
-    "seen": 1798073834.7717664,
-    "ast_hash": "ac12c3d6d70cb3db2cb0be5283d645af",
+    "mtime": 1798075526.2357512,
+    "seen": 1798075529.6570754,
+    "ast_hash": "17b16662b52ab092d984b422eb8d280b",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/ListsView.swift": {
@@ -468,9 +468,9 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/SettingsView.swift": {
-    "mtime": 1798074265.0929966,
-    "seen": 1798074290.7832303,
-    "ast_hash": "d132eeadec89f7b2b22411c0ca2cfded",
+    "mtime": 1798075526.2364476,
+    "seen": 1798075529.657083,
+    "ast_hash": "3b251986c8d46aed09b22e811c673c2c",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/ShareCardView.swift": {
@@ -480,15 +480,15 @@
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/SocialView.swift": {
-    "mtime": 1798074265.0923991,
-    "seen": 1798074290.7832332,
-    "ast_hash": "891cc14848219dbfa4195d5e1bb3b138",
+    "mtime": 1798075526.2370067,
+    "seen": 1798075529.6570852,
+    "ast_hash": "b6ce9cf42a6d66a8dc90f8510086bbea",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/StatisticsView.swift": {
-    "mtime": 1798073718.595742,
-    "seen": 1798073834.7717738,
-    "ast_hash": "56e374d820620a55a620659c2b1df7ac",
+    "mtime": 1798075526.2354188,
+    "seen": 1798075529.6570861,
+    "ast_hash": "a62736d022ab5b60e51c296186602c07",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/StickerAlbumView.swift": {
@@ -726,9 +726,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/screenshots.yml": {
-    "mtime": 1798074288.5826535,
-    "seen": 1798074290.783101,
-    "ast_hash": "e30d1caf63ce72c4b17061642eaaff1e",
+    "mtime": 1798075349.9092102,
+    "seen": 1798075529.6569898,
+    "ast_hash": "3aaaa9e0031399455c145cc67265a5b0",
     "semantic_hash": ""
   },
   "Gameboxd/Services/OnlineBackup.swift": {
@@ -747,6 +747,18 @@
     "mtime": 1798074210.7075837,
     "seen": 1798074290.7832758,
     "ast_hash": "03d0d2d7d0097f505d936209e6a872fa",
+    "semantic_hash": ""
+  },
+  "Gameboxd/Utils/AppLocale.swift": {
+    "mtime": 1798075541.575389,
+    "seen": 1798075542.497182,
+    "ast_hash": "534c65fb532f9306bb629b1e9f78cc16",
+    "semantic_hash": ""
+  },
+  "GameboxdTests/AppLocaleTests.swift": {
+    "mtime": 1798075526.2404866,
+    "seen": 1798075529.657092,
+    "ast_hash": "8b9a6f57cdde9da3a5a8bba86fc0b93f",
     "semantic_hash": ""
   }
 }

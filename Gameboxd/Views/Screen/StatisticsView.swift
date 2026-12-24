@@ -245,6 +245,7 @@ struct GamesPerMonthChart: View {
 
     private static let monthFormatter: DateFormatter = {
         let formatter = DateFormatter()
+        formatter.locale = .app
         formatter.dateFormat = "MMM"
         return formatter
     }()

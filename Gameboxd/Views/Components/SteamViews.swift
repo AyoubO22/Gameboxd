@@ -25,7 +25,7 @@ struct SteamSuggestionsBanner: View {
                                 .font(DS.Typography.bodyMedium)
                                 .foregroundStyle(Color.textPrimary)
                                 .lineLimit(2)
-                            Text("Vu sur Steam · \(suggestion.date.formatted(.relative(presentation: .named)))")
+                            Text("Vu sur Steam · \(suggestion.date.formatted(.relative(presentation: .named).locale(.app)))")
                                 .font(DS.Typography.caption)
                                 .foregroundStyle(Color.textTertiary)
                         }

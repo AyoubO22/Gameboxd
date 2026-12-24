@@ -113,7 +113,7 @@ struct DiaryMonthHeader: View {
     let month: Date
 
     var body: some View {
-        Text(month.formatted(.dateTime.month(.wide).year()).uppercased())
+        Text(month.monthTitle.uppercased(with: .app))
             .font(DS.Typography.overline)
             .tracking(1.2)
             .foregroundStyle(Color.textTertiary)
@@ -134,7 +134,7 @@ struct PlaySessionCard: View {
     private var dateLabel: String {
         Calendar.current.isDateInToday(session.date)
             ? "Aujourd'hui"
-            : session.date.formatted(.dateTime.day().month(.abbreviated))
+            : session.date.formatted(.dateTime.day().month(.abbreviated).locale(.app))
     }
 
     var body: some View {
@@ -268,7 +268,7 @@ struct PlaySessionDetailView: View {
                         SessionDetailRow(
                             icon: "calendar",
                             title: "Date",
-                            value: session.date.formatted(date: .long, time: .shortened)
+                            value: session.date.formatted(Date.FormatStyle(date: .long, time: .shortened, locale: .app))
                         )
 
                         Divider().overlay(Color.gbBorder)
@@ -497,7 +497,7 @@ struct CustomCalendarView: View {
     private let daysOfWeek = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"]
     
     var monthTitle: String {
-        currentMonth.formatted(.dateTime.month(.wide).year())
+        currentMonth.monthTitle
     }
     
     var daysInMonth: [Date?] {
@@ -670,7 +670,8 @@ struct EmptyDiaryView: View {
                 title: "Ton journal est vide",
                 message: "Enregistre tes sessions de jeu pour garder une trace de tes aventures"
             )
-            .frame(height: 180)
+            // Its natural height: a fixed one cut the message.
+            .fixedSize(horizontal: false, vertical: true)
 
             PrimaryButton(title: "Ajouter une session", icon: "plus.circle.fill", action: action)
                 .padding(.horizontal, 60)

@@ -108,6 +108,10 @@ struct SettingsView: View {
                     }
                     .tint(.accent)
 
+                    NavigationLink(destination: BlockedPlayersView()) {
+                        SettingsRow(icon: "hand.raised.fill", title: String(localized: "Joueurs bloqués"), color: .orange)
+                    }
+
                     Button(action: { showingDeleteAccount = true }) {
                         SettingsRow(icon: "person.crop.circle.badge.xmark", title: String(localized: "Supprimer mon compte"), color: .red)
                     }

@@ -4666,22 +4666,6 @@
         }
       }
     },
-    "Fais glisser pour tourner la boîte et voir le dos." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drag to turn the box and see the back."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fais glisser pour tourner la boîte et voir le dos."
-          }
-        }
-      }
-    },
     "Fais tourner le boîtier" : {
       "localizations" : {
         "en" : {
@@ -4710,6 +4694,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermer"
+          }
+        }
+      }
+    },
+    "Fermée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Closed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermée"
           }
         }
       }
@@ -4940,18 +4940,18 @@
         }
       }
     },
-    "Glisse ton doigt dessus pour voir la tranche et le dos." : {
+    "Glisse ton doigt dessus pour voir la tranche et le dos. Touche-le pour l'ouvrir." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Swipe across it to see the spine and the back."
+            "value" : "Drag it to see the spine and the back. Tap it to open it."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glisse ton doigt dessus pour voir la tranche et le dos."
+            "value" : "Glisse ton doigt dessus pour voir la tranche et le dos. Touche-le pour l'ouvrir."
           }
         }
       }
@@ -8218,6 +8218,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Oups"
+          }
+        }
+      }
+    },
+    "Ouverte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouverte"
           }
         }
       }
@@ -11906,6 +11922,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Total jeux"
+          }
+        }
+      }
+    },
+    "Touche la boîte pour l'ouvrir ou la fermer, fais glisser pour la tourner." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the box to open or close it, drag to turn it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touche la boîte pour l'ouvrir ou la fermer, fais glisser pour la tourner."
           }
         }
       }

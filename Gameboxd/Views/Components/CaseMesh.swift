@@ -4,7 +4,8 @@
 //
 //  The game page's case as a solid: a moulded plastic shell with rounded edges, and the printed
 //  insert wrapped round it from the back, over the spine, to the front, as on a real retail case.
-//  Built round its centre, in metres: the front faces +z, the spine -x.
+//  Built round its centre, in metres: the front faces +z, the spine -x. It comes in three parts, the
+//  tray (back), the spine and the lid (front), which close along the seam and open on two hinges.
 //
 
 import RealityKit
@@ -42,6 +43,10 @@ struct CaseSolid {
     var insertHeight: CGFloat { height - cap * 2 }
     /// The insert and its film stand this far off the plastic, clear of it at any angle.
     static let lift: CGFloat = 0.3
+    /// The hinges' axes, in metres: where the faces roll over onto the spine, `hingeDepth` either
+    /// side of the middle. The panels are `edge` thick, so open flat they line up with the spine.
+    var hingeX: Float { Float(-width / 2 + edge) / 1000 }
+    var hingeDepth: Float { Float(depth / 2 - edge) / 1000 }
     /// The spine's print, measured round the case: both rolled edges and the flat between.
     var spineRun: CGFloat { depth - edge * 2 + .pi * (edge + Self.lift) }
 }
@@ -49,15 +54,24 @@ struct CaseSolid {
 /// The meshes, made from a CaseSolid. Normals are given, so the rounded edges shade smoothly.
 @MainActor
 enum CaseMesh {
+    enum Part: CaseIterable { case tray, spine, lid }
+
     private static let metre: Float = 0.001
     private static let lift = Float(CaseSolid.lift) * metre
 
     /// The walls all round, with the edges rolling into the faces. Texture coordinates: v runs
     /// across the wall, back (0) to front (1); u picks the seam (0.25) or, on the hinge, which is
     /// one piece, plain plastic (0.75).
-    static func walls(_ solid: CaseSolid) throws -> MeshResource {
+    /// The tray and the lid each take their side of the seam; the spine is the hinge's straight run.
+    static func walls(_ solid: CaseSolid, _ part: Part) throws -> MeshResource {
         let ring = outline(solid)
-        let across = profile(solid)
+        let seam = ProfileStep(inset: 0, z: 0, out: 1, forward: 0)
+        let whole = profile(solid)
+        let across: [ProfileStep] = switch part {
+        case .lid: whole.filter { $0.z > 0 } + [seam]
+        case .tray: [seam] + whole.filter { $0.z < 0 }
+        case .spine: whole
+        }
         let depth = Float(solid.depth) * metre
         var positions: [SIMD3<Float>] = []
         var normals: [SIMD3<Float>] = []
@@ -75,6 +89,7 @@ enum CaseMesh {
         let rows = across.count
         for index in ring.indices {
             let next = (index + 1) % ring.count
+            guard isHinge(ring[index].normal, ring[next].normal) == (part == .spine) else { continue }
             for row in 0..<(rows - 1) {
                 let a = UInt32(index * rows + row), b = a + 1
                 let d = UInt32(next * rows + row), c = d + 1
@@ -86,31 +101,66 @@ enum CaseMesh {
 
     /// The flat front and back, inside the rolled edges: the plastic under the film, seen in the
     /// caps and along the rim.
-    static func faces(_ solid: CaseSolid) throws -> MeshResource {
-        let edge = Float(solid.edge) * metre
-        let half = Float(solid.depth) * metre / 2
-        let ring = outline(solid).map { $0.point - $0.normal * edge }
+    static func face(_ solid: CaseSolid, _ part: Part) throws -> MeshResource {
+        let side: Float = part == .lid ? 1 : -1
+        var sheet = Sheet()
+        sheet.fill(innerRing(solid), z: Float(solid.depth) * metre / 2 * side, facing: side)
+        return try sheet.mesh("face")
+    }
+
+    /// What shows once the case is open: the panel's inner side, its wall and the rim that meets
+    /// the other half; for the spine, its inner side.
+    static func inside(_ solid: CaseSolid, _ part: Part) throws -> MeshResource {
+        var sheet = Sheet()
+        let depth = solid.hingeDepth
+        if part == .spine {
+            let top = Float(solid.height / 2 - solid.corner) * metre
+            sheet.quad([solid.hingeX, -top, depth], [solid.hingeX, -top, -depth],
+                       [solid.hingeX, top, -depth], [solid.hingeX, top, depth], normals: [1, 0, 0], [1, 0, 0])
+            return try sheet.mesh("inside")
+        }
+        let side: Float = part == .lid ? 1 : -1
+        let outer = outline(solid)
+        let inner = innerRing(solid)
+        sheet.fill(inner, z: depth * side, facing: -side)
+        for index in outer.indices {
+            let next = (index + 1) % outer.count
+            let n = outer[index].normal, m = outer[next].normal
+            guard !isHinge(n, m) else { continue } // open on the spine's side
+            let a = inner[index], b = inner[next], c = outer[index].point, d = outer[next].point
+            sheet.quad([a.x, a.y, 0], [b.x, b.y, 0], [b.x, b.y, depth * side], [a.x, a.y, depth * side],
+                       normals: [-n.x, -n.y, 0], [-m.x, -m.y, 0])
+            sheet.quad([a.x, a.y, 0], [b.x, b.y, 0], [d.x, d.y, 0], [c.x, c.y, 0],
+                       normals: [0, 0, -side], [0, 0, -side])
+        }
+        return try sheet.mesh("inside")
+    }
+
+    /// The disc's printed side: a ring facing +z, the print laid flat over it.
+    static func disc(radius: Float, hole: Float) throws -> MeshResource {
         var positions: [SIMD3<Float>] = []
-        var normals: [SIMD3<Float>] = []
+        var coordinates: [SIMD2<Float>] = []
         var indices: [UInt32] = []
-        for side: Float in [1, -1] {
-            let centre = UInt32(positions.count)
-            positions.append([0, 0, half * side])
-            positions += ring.map { SIMD3<Float>($0.x, $0.y, half * side) }
-            normals += Array(repeating: SIMD3<Float>(0, 0, side), count: ring.count + 1)
-            for index in ring.indices {
-                let a = centre + 1 + UInt32(index)
-                let b = centre + 1 + UInt32((index + 1) % ring.count)
-                indices += side > 0 ? [centre, a, b] : [centre, b, a]
+        let steps = 96
+        for step in 0...steps {
+            let angle = Float(step) / Float(steps) * 2 * .pi
+            let way = SIMD2<Float>(cos(angle), sin(angle))
+            for reach in [hole, radius] {
+                positions.append([way.x * reach, way.y * reach, 0])
+                coordinates.append(way * (reach / radius) / 2 + 0.5)
+            }
+            if step < steps {
+                let a = UInt32(step * 2)
+                indices += [a, a + 1, a + 3, a, a + 3, a + 2]
             }
         }
-        let coordinates = Array(repeating: SIMD2<Float>(0.75, 0.5), count: positions.count)
-        return try mesh("faces", positions, normals, coordinates, indices)
+        return try mesh("disc", positions, Array(repeating: [0, 0, 1], count: positions.count), coordinates, indices)
     }
 
     /// The insert: one printed sheet, laid flat as [back | spine | front] (u from 0 to 1, read with
     /// the printed side facing you), wrapped from the back's rim round the hinge to the front's.
-    static func insert(_ solid: CaseSolid) throws -> MeshResource {
+    /// Each part carries its own stretch of it; the rolled edges go with the spine.
+    static func insert(_ solid: CaseSolid, _ part: Part) throws -> MeshResource {
         let halfWidth = Float(solid.width) * metre / 2
         let edge = Float(solid.edge) * metre
         let flat = Float(solid.depth) * metre / 2 - edge
@@ -141,6 +191,12 @@ enum CaseMesh {
         }
         path.append(Stop(point: SIMD2(free, flat + edge + lift), normal: SIMD2(0, 1), print: panel * 2 + spine))
 
+        switch part {
+        case .tray: path = Array(path.prefix(2))
+        case .spine: path = Array(path.dropFirst().dropLast())
+        case .lid: path = Array(path.suffix(2))
+        }
+
         let total = panel * 2 + spine
         let top = Float(solid.insertHeight) * metre / 2
         var positions: [SIMD3<Float>] = []
@@ -163,6 +219,49 @@ enum CaseMesh {
     }
 
     // MARK: - Shape
+
+    /// The straight left-hand edge, between its two corners.
+    private static func isHinge(_ a: SIMD2<Float>, _ b: SIMD2<Float>) -> Bool { a.x < -0.999 && b.x < -0.999 }
+
+    /// The outline where the faces start to roll over; the panels' thickness in, too.
+    private static func innerRing(_ solid: CaseSolid) -> [SIMD2<Float>] {
+        outline(solid).map { $0.point - $0.normal * Float(solid.edge) * metre }
+    }
+
+    /// Plain plastic surfaces, put together piece by piece.
+    private struct Sheet {
+        var positions: [SIMD3<Float>] = []
+        var normals: [SIMD3<Float>] = []
+        var indices: [UInt32] = []
+
+        /// A flat panel inside `ring`, facing +z or -z.
+        mutating func fill(_ ring: [SIMD2<Float>], z: Float, facing side: Float) {
+            let centre = UInt32(positions.count)
+            positions.append([0, 0, z])
+            positions += ring.map { SIMD3<Float>($0.x, $0.y, z) }
+            normals += Array(repeating: SIMD3<Float>(0, 0, side), count: ring.count + 1)
+            for index in ring.indices {
+                let a = centre + 1 + UInt32(index)
+                let b = centre + 1 + UInt32((index + 1) % ring.count)
+                indices += side > 0 ? [centre, a, b] : [centre, b, a]
+            }
+        }
+
+        /// Four corners in order round the quad; `n` is the normal at a and d, `m` at b and c.
+        mutating func quad(_ a: SIMD3<Float>, _ b: SIMD3<Float>, _ c: SIMD3<Float>, _ d: SIMD3<Float>,
+                           normals n: SIMD3<Float>, _ m: SIMD3<Float>) {
+            let first = UInt32(positions.count)
+            positions += [a, b, c, d]
+            normals += [n, m, m, n]
+            let faces = simd_dot(simd_cross(b - a, c - a), n) > 0
+            indices += faces ? [first, first + 1, first + 2, first, first + 2, first + 3]
+                             : [first, first + 2, first + 1, first, first + 3, first + 2]
+        }
+
+        @MainActor func mesh(_ name: String) throws -> MeshResource {
+            try CaseMesh.mesh(name, positions, normals, Array(repeating: SIMD2<Float>(0.75, 0.5), count: positions.count), indices)
+        }
+    }
 
     /// A point across a wall: how far in from the outline, its depth, and its normal's outward
     /// and forward parts.

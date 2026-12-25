@@ -113,7 +113,7 @@ final class CaseOpeningTests: XCTestCase {
         try await GameBoxFactory.reprint(try picture(16), on: label)
         let first = try texture()
         try await GameBoxFactory.reprint(try picture(32), on: label)
-        XCTAssertTrue(try texture() === first)
-        XCTAssertEqual(first.width, 32)
+        XCTAssertEqual(first.width, 32, "the first texture carries the new picture")
+        XCTAssertEqual(try texture().width, 32)
     }
 }

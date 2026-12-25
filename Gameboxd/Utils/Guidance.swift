@@ -19,7 +19,7 @@ struct ShelfTip: Tip {
 /// The first time a game page opens: the case turns.
 struct SpinCaseTip: Tip {
     var title: Text { Text("Fais tourner le boîtier") }
-    var message: Text? { Text("Glisse ton doigt dessus pour voir la tranche et le dos.") }
+    var message: Text? { Text("Glisse ton doigt dessus pour voir la tranche et le dos. Touche-le pour l'ouvrir.") }
     var image: Image? { Image(systemName: "hand.draw.fill") }
 }
 

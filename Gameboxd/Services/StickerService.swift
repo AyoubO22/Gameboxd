@@ -112,7 +112,7 @@ final class StickerService {
     }
 
     /// Known for Steam imports; otherwise asked to RAWG (nil when the game isn't on Steam).
-    private func steamAppId(for game: Game) async -> Int? {
+    func steamAppId(for game: Game) async -> Int? {
         if let id = game.steamAppId { return id }
         guard let rawgId = game.rawgId else { return nil }
         return try? await RAWGService.shared.steamAppID(gameId: rawgId)

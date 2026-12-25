@@ -1,17 +1,17 @@
 # Graph Report - gameboxd  (2026-12-25)
 
 ## Corpus Check
-- 134 files · ~111,904 words
+- 134 files · ~111,905 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 23 file(s) not represented in the graph (top: .ttf 5, .plist 3, .xcstrings 3)
 
 ## Summary
-- 2788 nodes · 6564 edges · 149 communities (115 shown, 34 thin omitted)
-- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 741 edges (avg confidence: 0.85)
+- 2789 nodes · 6562 edges · 134 communities (104 shown, 30 thin omitted)
+- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 739 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `16d2c78a`
+- Built from commit: `72bc196c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,11 +28,11 @@
 - SpineFace
 - jobs
 - Game
-- GameDetailSections.swift
+- .body
 - CodingKeys
 - LibraryView
 - IGDBService
-- UUID
+- SocialService
 - AddPlaySessionView
 - View
 - OnboardingView
@@ -44,9 +44,9 @@
 - env
 - .body
 - EditProfileView
-- GameShareCard
-- Typography
+- PlaySessionLiveActivity.swift
 - .body
+- AchievementsView.swift
 - DemoShelf
 - GamingPlatform
 - StickerMaker
@@ -54,22 +54,22 @@
 - AccountService
 - CodingKeys
 - AuthView
-- RAWGService
+- AchievementCategory
 - Codable
 - RemoteProfile
 - SocialService.swift
-- .saveUserProfile
+- Game
 - .earned
 - CodingKeys
-- .body
-- .body
+- YearlyGoalWidgetView
+- GameDetailView
 - .saveGames
 - LinkedAccountsView
 - FileStore
 - StatisticsView.swift
 - CaseSolid
-- RecommendationService
-- EmptyState
+- ShelfTip
+- Typography
 - .body
 - SteamSessionSuggestion
 - .distinct
@@ -80,71 +80,61 @@
 - SecurityManager
 - lib.js
 - Sticker
-- PlayTimerOverlay
+- SharedDataProvider
 - screenshots
 - GameboxdWidget.swift
 - Gameboxd
-- RecommendationTests
+- Foundation
 - Equatable
-- ZoomableImage
+- String
 - CGFloat
-- Decodable
+- Plan
 - SwiftUI
 - PlayStationService
 - makeIsolatedStore
 - MoodTag
-- AboutSection
+- GameStatus
 - OnlineBackup
-- RemoteComment
+- String
 - StickerService
-- GameDetailHeader
+- TiltMotion
 - AccountError
-- LegalPage
+- CurrentGameWidgetView
 - RatingBar
 - LinkPlatformSheet
-- ImportedGame
+- SteamAchievementInfo
 - .body
 - FileStoreTests
 - .saveGameLists
 - CodingKeys
-- Shelf
+- ContentState
 - SteamAchievementsSection
-- BackendConfig
-- Kind
+- CategoryFilterButton
+- PlatformBand
 - String
-- Kind
-- NotificationsSettingsView
+- .init
+- BacklogPickWidgetView
 - StarRow
 - StudioBackdrop
 - BacklogPriority
 - GameStatus
 - GameboxdApp
-- PressableCardStyle
 - PSNTokenStore
 - RemoteLibraryGame
-- String
 - CodingKeys
 - ci.yml
 - CodingKey
 - XCTestCase
-- iCloudSyncView
-- Reactions
-- ShareSheet
 - BackupContent
 - CodingKeys
 - Kwestd
-- .refreshRecommendations
-- ProfileSection
-- FrontPrint
 - steps
-- Foundation
 - 4_half_stars.js
 - screenshots-from-log.sh
 - PlayStationServiceError
 - Barcode
 - .swiftlint.yml
 - .applySteamSync
-- .body
 - SteamServiceError
 - check-archive.py
 - smoke-test.sh script
@@ -153,16 +143,11 @@
 - start.sh
 - 5_reactions.js
 - check-translations.py
-- PlankTop
-- ExportData
-- .score
 - with
-- Font.TextStyle
-- Step
 - testflight.sh
 
 ## God Nodes (most connected - your core abstractions)
-1. `GameStore` - 210 edges
+1. `GameStore` - 206 edges
 2. `Game` - 72 edges
 3. `SocialService` - 46 edges
 4. `GameStatus` - 43 edges
@@ -188,143 +173,143 @@
 ## Import Cycles
 - None detected.
 
-## Communities (149 total, 34 thin omitted)
+## Communities (134 total, 30 thin omitted)
 
 ### Community 0 - "CachedAsyncImage"
-Cohesion: 0.07
-Nodes (18): CoreImage, CoreImage.CIFilterBuiltins, CachedAsyncImage, .body, ImageCache, UIColor, Color, metacriticColor() (+10 more)
+Cohesion: 0.06
+Nodes (21): CoreImage, CoreImage.CIFilterBuiltins, CachedAsyncImage, .body, ImageCache, UIColor, Color, metacriticColor() (+13 more)
 
 ### Community 1 - ".makeCase"
 Cohesion: 0.14
-Nodes (11): ContactShadow, .body, GameBox3DView, GameBoxFactory, SeamStrip, .body, UIColor, .isLight (+3 more)
+Nodes (12): ContactShadow, .body, GameBox3DView, .body, GameBoxFactory, SeamStrip, .body, UIColor (+4 more)
 
 ### Community 2 - "GameStore"
-Cohesion: 0.09
-Nodes (16): .lockedAchievements, .unlockedAchievements, GameStore, .achievementAlerts, StorageKeys, .averageRating, .backlog, .completedThisYear (+8 more)
+Cohesion: 0.08
+Nodes (17): .lockedAchievements, .unlockedAchievements, GameStore, .achievementAlerts, StorageKeys, .averageRating, .backlog, .completedThisYear (+9 more)
 
 ### Community 3 - "GoalType"
 Cohesion: 0.06
 Nodes (33): GoalSuggestion, GoalSuggestions, GoalType, backlogCleared, .description, gamesCompleted, hoursPlayed, .icon (+25 more)
 
 ### Community 4 - "TimerManager"
-Cohesion: 0.05
-Nodes (23): ActivityKit, AppIntents, PlaySessionAttributes, ContentState, .isPaused, PlaySessionControl, TogglePlaySessionIntent, TimerManager (+15 more)
+Cohesion: 0.09
+Nodes (14): TimerManager, .activityState, .elapsedMinutes, .formattedTime, SavedSession, PlayTimerOverlay, .body, .overlayBackground (+6 more)
 
 ### Community 5 - "UsernameSetupView"
-Cohesion: 0.07
-Nodes (16): FlowLayout, FlowResult, SearchEmptyStateView, .body, SearchResultRow, .body, SearchView, .body (+8 more)
+Cohesion: 0.06
+Nodes (18): MainTabView, .body, SessionAccessoryModifier, FlowLayout, FlowResult, SearchEmptyStateView, .body, SearchResultRow (+10 more)
 
 ### Community 6 - "Backend"
-Cohesion: 0.11
-Nodes (10): Backend, ErrorAnswer, Field, Page, .token, BackendError, .errorDescription, TokenStore (+2 more)
+Cohesion: 0.08
+Nodes (14): Backend, ErrorAnswer, Field, Page, .token, BackendConfig, .isConfigured, .recommendationsURL (+6 more)
 
 ### Community 7 - "ShelfPosterLayout"
 Cohesion: 0.12
 Nodes (10): ShelfPoster, .body, ShelfPosterLayout, Row, .games, ShelfPosterView, .body, .facts (+2 more)
 
 ### Community 8 - "ProfileView.swift"
-Cohesion: 0.07
-Nodes (34): .preview, GoalNotches, .body, ListDetailViewFromProfile, .body, .gamesInList, ListPreviewCard, .body (+26 more)
+Cohesion: 0.08
+Nodes (28): .preview, GoalNotches, .body, MyListsSection, ProfileAvatar, .body, .emoji, .gameArt (+20 more)
 
 ### Community 9 - "SpineFace"
-Cohesion: 0.16
-Nodes (8): .body, .body, SpineFace, Ground, black, nintendoRed, solid, wrap
+Cohesion: 0.12
+Nodes (14): BlankFront, CaseContactShadow, .body, .body, Shelf, SpineFace, Ground, black (+6 more)
 
 ### Community 10 - "jobs"
 Cohesion: 0.15
 Nodes (13): name, runs-on, name, runs-on, jobs, archive, build-and-test, server (+5 more)
 
 ### Community 11 - "Game"
-Cohesion: 0.10
-Nodes (25): formatDuration(), Game, .artURL, .coverColor, .daysSinceStarted, .formattedPlayTime, .pegi, PlaySession (+17 more)
+Cohesion: 0.14
+Nodes (17): formatDuration(), Game, .artURL, .coverColor, .daysSinceStarted, .formattedPlayTime, .pegi, PlaySession (+9 more)
 
-### Community 12 - "GameDetailSections.swift"
-Cohesion: 0.18
-Nodes (13): DetailSectionTitle, .body, GameJournalSection, .body, ReviewSection, .body, .body, StatusStrip (+5 more)
+### Community 12 - ".body"
+Cohesion: 0.05
+Nodes (37): DiscoverCache, AboutSection, .body, .dash, .developer, .release, DetailSectionTitle, .body (+29 more)
 
 ### Community 13 - "CodingKeys"
 Cohesion: 0.12
 Nodes (17): CodingKeys, completedAt, completion, coverURL, gameId, genres, isFavorite, isSpoiler (+9 more)
 
 ### Community 14 - "LibraryView"
-Cohesion: 0.05
-Nodes (41): EnvironmentValues, ShelfTip, .image, .message, .title, SpinCaseTip, .image, .message (+33 more)
+Cohesion: 0.07
+Nodes (35): AdvancedFiltersSheet, .body, EmptyStateView, .body, .emptyMessage, FilterButton, FilterChip, .body (+27 more)
 
 ### Community 15 - "IGDBService"
 Cohesion: 0.14
 Nodes (8): IGDBService, Character, Game, .isConfigured, SearchResult, Cover, StickerArt, IGDBServiceTests
 
-### Community 16 - "UUID"
-Cohesion: 0.17
-Nodes (7): UUID, .serverId, SocialService, .hasLegacyPrivateChoice, .isSharing, .myId, .body
+### Community 16 - "SocialService"
+Cohesion: 0.11
+Nodes (9): Reactions, SocialService, .hasLegacyPrivateChoice, .isSharing, .myId, .body, .body, .body (+1 more)
 
 ### Community 17 - "AddPlaySessionView"
 Cohesion: 0.07
-Nodes (32): AddPlaySessionView, .body, .canSave, .gameHeader, CalendarDayCell, .body, .dayNumber, CustomCalendarView (+24 more)
+Nodes (31): AddPlaySessionView, .body, .canSave, .gameHeader, CalendarDayCell, .body, .dayNumber, CustomCalendarView (+23 more)
 
 ### Community 18 - "View"
-Cohesion: 0.13
-Nodes (22): ComparisonCard, .body, ComparisonCover, ComparisonSubRatingRow, .leftIsWinner, .rightIsWinner, ComparisonValueCell, .body (+14 more)
+Cohesion: 0.15
+Nodes (18): ComparisonCard, .body, ComparisonCover, ComparisonValueCell, .body, GameComparisonView, .body, .bothSelected (+10 more)
 
 ### Community 19 - "OnboardingView"
-Cohesion: 0.14
-Nodes (19): BigButton, .body, CaseFan, .body, Hint, .body, OnboardingView, .choices (+11 more)
+Cohesion: 0.11
+Nodes (24): BigButton, .body, CaseFan, .body, Hint, .body, OnboardingView, .choices (+16 more)
 
 ### Community 20 - "RemoteActivity"
 Cohesion: 0.11
-Nodes (21): NewActivity, RemoteActivity, ActivityRow, .hasReactionBar, .sentenceVerb, .verb, .who, FollowButton (+13 more)
+Nodes (20): ActivityRow, .hasReactionBar, .sentenceVerb, .verb, .who, FollowButton, .body, PlayerAvatar (+12 more)
 
 ### Community 21 - "SleeveBack"
 Cohesion: 0.13
 Nodes (17): BackFeature, CaseSleeve, .body, PlaySticker, .body, .shows, SleeveBack, .backdrop (+9 more)
 
 ### Community 22 - "GameList"
-Cohesion: 0.14
-Nodes (16): GameList, .color, AddGameToListView, .availableGames, .body, CreateListView, .body, .isEditing (+8 more)
+Cohesion: 0.09
+Nodes (24): GameList, .color, AddToListSheet, .body, AddGameToListView, .availableGames, .body, CreateListView (+16 more)
 
 ### Community 23 - "ShelfViews.swift"
-Cohesion: 0.10
-Nodes (36): CaseCap, CaseCastShadow, .body, CaseContactShadow, .body, CaseFilm, .body, CaseInsert (+28 more)
+Cohesion: 0.11
+Nodes (27): CaseCastShadow, .body, CaseFilm, .body, CaseInsert, .body, FilmReflection, GameSpine (+19 more)
 
 ### Community 24 - "CaseIterable"
 Cohesion: 0.07
-Nodes (29): LocalizedLabel, DiaryViewMode, calendar, list, SortOption, playtime, priority, rating (+21 more)
+Nodes (30): ProfileSection, .icon, .id, lists, stickers, .title, year, LocalizedLabel (+22 more)
 
 ### Community 25 - "env"
 Cohesion: 0.07
 Nodes (26): description, required, env, ARCHIVE_PATH, EXPORT_PATH, KEYCHAIN, KEYCHAIN_PASSWORD, PROJECT (+18 more)
 
-### Community 26 - ".body"
-Cohesion: 0.12
-Nodes (6): CoreMotion, TiltMotion, .body, SpinState, .body, Observation
-
 ### Community 27 - "EditProfileView"
-Cohesion: 0.19
-Nodes (8): EditProfileView, .body, .trimmedName, GameArtPicker, .body, PlatformChip, .body, .platformIcon
+Cohesion: 0.13
+Nodes (14): UserProfile, AvatarKind, emoji, game, photo, .themeColor, EditProfileView, .body (+6 more)
 
-### Community 28 - "GameShareCard"
-Cohesion: 0.27
-Nodes (5): GameShareCard, .backgroundColor, .body, .textColor, ShareCardView
+### Community 28 - "PlaySessionLiveActivity.swift"
+Cohesion: 0.11
+Nodes (12): ActivityKit, AppIntents, PlaySessionAttributes, PlaySessionControl, TogglePlaySessionIntent, LockScreenView, .body, PauseButton (+4 more)
 
-### Community 29 - "Typography"
-Cohesion: 0.20
-Nodes (16): Typography, .body, .bodyLarge, .bodyMedium, .caption, .captionMedium, .glyph, .headline (+8 more)
+### Community 29 - ".body"
+Cohesion: 0.17
+Nodes (10): AchievementToast, .body, ContentView, .body, Achievement, .progressPercentage, AchievementsView, .filteredAchievements (+2 more)
 
-### Community 30 - ".body"
-Cohesion: 0.05
-Nodes (39): AchievementToast, .body, ContentView, .body, Achievement, .progressPercentage, AchievementCategory, collection (+31 more)
+### Community 30 - "AchievementsView.swift"
+Cohesion: 0.16
+Nodes (15): AchievementCard, .body, .color, achievementColor(), AchievementDetailSheet, .body, .color, AchievementProgressHeader (+7 more)
+
+### Community 31 - "DemoShelf"
+Cohesion: 0.21
+Nodes (3): DemoFeedView, .body, DemoShelf
 
 ### Community 32 - "GamingPlatform"
-Cohesion: 0.15
-Nodes (14): GamingPlatform, .accentColor, .color, .description, .icon, .id, playstation, .setupInstructions (+6 more)
+Cohesion: 0.09
+Nodes (22): GamingPlatform, .accentColor, .color, .description, .icon, .id, playstation, .setupInstructions (+14 more)
 
 ### Community 33 - "StickerMaker"
 Cohesion: 0.19
 Nodes (3): StickerMaker, Cutout, Print
 
 ### Community 34 - "PlatformBand"
-Cohesion: 0.09
-Nodes (19): CaseFront, .insert, .panel, CaseOptics, CasePlastic, CaseSpec, .capHeight, .caseHeight (+11 more)
+Cohesion: 0.11
+Nodes (15): CaseFront, .insert, .panel, CaseOptics, CasePlastic, CaseSpec, PlatformBand.Kind, .isDVD (+7 more)
 
 ### Community 35 - "AccountService"
 Cohesion: 0.23
@@ -335,40 +320,44 @@ Cohesion: 0.11
 Nodes (19): CodingKeys, backgroundImage, backgroundImageAdditional, descriptionRaw, developers, esrbRating, genres, id (+11 more)
 
 ### Community 37 - "AuthView"
-Cohesion: 0.16
+Cohesion: 0.18
 Nodes (10): AuthSecureField, .body, AuthTextField, .body, AuthView, AlertContent, .body, .normalizedUsername (+2 more)
 
+### Community 38 - "AchievementCategory"
+Cohesion: 0.16
+Nodes (12): AchievementCategory, collection, dedication, exploration, .icon, social, time, AchievementDefinition (+4 more)
+
 ### Community 39 - "Codable"
-Cohesion: 0.28
-Nodes (16): Combine, RAWGConfig, .apiKey, RAWGDeveloper, RAWGEsrbRating, RAWGGame, RAWGGameDetail, RAWGGameResponse (+8 more)
+Cohesion: 0.07
+Nodes (37): Combine, Empty, IGDBCatalog, Entry, Company, Cover, Named, Shelf (+29 more)
 
 ### Community 40 - "RemoteProfile"
-Cohesion: 0.15
-Nodes (14): RemoteProfile, BlockedPlayerNotice, .body, BlockedPlayersView, .body, CommentRow, .body, ModerationMenu (+6 more)
+Cohesion: 0.14
+Nodes (15): RemoteProfile, BlockedPlayerNotice, .body, BlockedPlayersView, .body, ReactionBar, .body, UnblockButton (+7 more)
 
 ### Community 41 - "SocialService.swift"
-Cohesion: 0.11
-Nodes (16): Block, Follow, NewFollow, RecordId, ReportKind, activity, comment, player (+8 more)
+Cohesion: 0.10
+Nodes (17): Block, Follow, RecordId, ReportKind, activity, comment, player, ReportReason (+9 more)
 
-### Community 42 - ".saveUserProfile"
-Cohesion: 0.11
-Nodes (7): .games, .body, ShowcasePicker, .body, .candidates, .isInLibrary, .signedOut
+### Community 42 - "Game"
+Cohesion: 0.22
+Nodes (4): .games, ShowcasePicker, .body, .candidates
 
 ### Community 44 - "CodingKeys"
 Cohesion: 0.10
 Nodes (20): CodingKeys, backgroundImage, description, descriptionRaw, developers, esrbRating, genres, id (+12 more)
 
-### Community 45 - ".body"
-Cohesion: 0.16
-Nodes (12): APIKeyWarningView, .body, BacklogSuggestion, .body, DiscoverView, .body, EndcapFeature, .body (+4 more)
+### Community 45 - "YearlyGoalWidgetView"
+Cohesion: 0.17
+Nodes (12): BacklogPickWidget, .body, CurrentGameWidget, .body, GameboxdWidgets, .body, YearlyGoalWidget, .body (+4 more)
 
-### Community 46 - ".body"
-Cohesion: 0.26
-Nodes (5): GameDetailView, .body, .hasUnsavedChanges, .isInLibrary, ShotIndex
+### Community 46 - "GameDetailView"
+Cohesion: 0.17
+Nodes (9): FaceOutCase, .body, .body, .shelf, .body, GameDetailView, .hasUnsavedChanges, .body (+1 more)
 
 ### Community 48 - "LinkedAccountsView"
 Cohesion: 0.16
-Nodes (13): AuthenticationServices, AddAllImportedButton, .body, ConnectedAccountCard, .body, LinkedAccountsFilterChip, .body, LinkedAccountsView (+5 more)
+Nodes (15): AuthenticationServices, ImportedGame, .completionPercentage, AddAllImportedButton, .body, AllImportedGamesView, .body, .filteredGames (+7 more)
 
 ### Community 50 - "StatisticsView.swift"
 Cohesion: 0.07
@@ -378,29 +367,29 @@ Nodes (39): Charts, AdditionalStatsView, .body, .completionRate, ChartContainer,
 Cohesion: 0.20
 Nodes (7): CaseMesh, ProfileStep, Stop, CaseSolid, .insertHeight, .panel, .spineRun
 
-### Community 52 - "RecommendationService"
-Cohesion: 0.25
-Nodes (5): RecommendationService, Access, CodingKeys, accessToken, LibraryChange
-
-### Community 53 - "EmptyState"
+### Community 52 - "ShelfTip"
 Cohesion: 0.16
-Nodes (17): CoreText, CardStyle, EmptyState, .body, MetricCard, .body, PillSegmentedControl, .body (+9 more)
+Nodes (9): EnvironmentValues, ShelfTip, .image, .message, .title, SpinCaseTip, .image, .message (+1 more)
+
+### Community 53 - "Typography"
+Cohesion: 0.06
+Nodes (40): CoreText, CardStyle, DS, Colors, Radius, Spacing, Typography, .body (+32 more)
 
 ### Community 54 - ".body"
-Cohesion: 0.17
-Nodes (8): AboutView, .body, DataInfoRow, .body, SettingsRow, .body, SettingsView, .body
+Cohesion: 0.06
+Nodes (30): LegalPage, .id, privacy, Section, .sections, terms, .title, LegalView (+22 more)
 
 ### Community 55 - "SteamSessionSuggestion"
-Cohesion: 0.13
-Nodes (7): SteamSessionSuggestion, SteamSync, SteamSyncRules, Plan, .body, .unverifiedSteamId, SteamSyncTests
+Cohesion: 0.20
+Nodes (5): SteamSessionSuggestion, SteamSync, SteamSyncRules, .body, .unverifiedSteamId
 
 ### Community 56 - ".distinct"
-Cohesion: 0.09
-Nodes (12): DiscoverCache, .body, LoadingRecommendationsView, .body, RecommendationGameCard, .body, RecommendationSection, RecommendationSectionView (+4 more)
+Cohesion: 0.06
+Nodes (22): APIKeyWarningView, .body, BacklogSuggestion, DiscoverView, .body, EndcapFeature, StoreShelf, .body (+14 more)
 
 ### Community 57 - "SteamService.swift"
-Cohesion: 0.14
-Nodes (21): SteamAchievement, SteamAchievementInfo, SteamConfig, .isConfigured, SteamGame, .coverURL, .headerURL, .lastPlayedDate (+13 more)
+Cohesion: 0.18
+Nodes (16): SteamAchievement, SteamConfig, .isConfigured, SteamGame, .coverURL, .headerURL, .lastPlayedDate, SteamOwnedGames (+8 more)
 
 ### Community 58 - "StickerView"
 Cohesion: 0.15
@@ -422,37 +411,37 @@ Nodes (18): baseURL(), callbackURL(), checkProfileWords(), env(), igdb(), igdbTo
 Cohesion: 0.13
 Nodes (12): Sticker, .hasArt, .isHolo, .isOutOfArt, Reason, completed, .isPlaytime, .label (+4 more)
 
-### Community 64 - "PlayTimerOverlay"
-Cohesion: 0.20
-Nodes (7): PlayTimerOverlay, .body, .overlayBackground, .overlayBorder, .stopButton, SessionAccessory, .body
+### Community 64 - "SharedDataProvider"
+Cohesion: 0.23
+Nodes (5): SharedDataProvider, Keys, Snapshot, WidgetGame, WidgetKit
 
 ### Community 65 - "screenshots"
 Cohesion: 0.09
 Nodes (22): RAWG_API_KEY, jobs, screenshots, name, on, pull_request, workflow_dispatch, contents (+14 more)
 
 ### Community 66 - "GameboxdWidget.swift"
-Cohesion: 0.07
-Nodes (30): SharedDataProvider, Keys, Snapshot, WidgetGame, BacklogPickEntry, BacklogPickProvider, BacklogPickWidget, .body (+22 more)
+Cohesion: 0.20
+Nodes (7): BacklogPickEntry, BacklogPickProvider, CurrentGameEntry, CurrentGameProvider, YearlyGoalEntry, .progress, YearlyGoalProvider
+
+### Community 68 - "Foundation"
+Cohesion: 0.06
+Nodes (16): CryptoKit, Foundation, Recommendations, Pick, RecommendationService, Access, CodingKeys, accessToken (+8 more)
 
 ### Community 69 - "Equatable"
 Cohesion: 0.20
-Nodes (12): PSNGameListResponse, PSNPlayedTitle, Concept, PSNPlayedTitlesResponse, PSNTrophyCounts, .total, PSNTrophyListResponse, Trophy (+4 more)
+Nodes (13): TokenResponse, PSNGameListResponse, PSNGameTitle, PSNPlayedTitle, Concept, PSNPlayedTitlesResponse, PSNProfileResponse, PSNTrophyCounts (+5 more)
 
-### Community 70 - "ZoomableImage"
-Cohesion: 0.22
-Nodes (6): ScreenshotStrip, ScreenshotViewer, .body, SimilarGamesShelf, ZoomableImage, .body
+### Community 70 - "String"
+Cohesion: 0.46
+Nodes (3): SteamPlayerSummary, SteamRequest, SteamService
 
 ### Community 71 - "CGFloat"
-Cohesion: 0.08
-Nodes (32): CaseHeader, .body, PEGIBadge, .body, .color, PrintGrain, SpineFont, bigShoulders (+24 more)
+Cohesion: 0.07
+Nodes (38): CaseHeader, .body, FrontPrint, PEGIBadge, .body, .color, PrintGrain, SpineFont (+30 more)
 
-### Community 72 - "Decodable"
-Cohesion: 0.26
-Nodes (7): Empty, Entry, Company, Cover, Named, Recommendations, Pick
-
-### Community 74 - "PlayStationService"
-Cohesion: 0.22
-Nodes (3): PlayStationService, TokenResponse, PSNProfileResponse
+### Community 73 - "SwiftUI"
+Cohesion: 0.24
+Nodes (3): SwiftUI, TipKit, UserNotifications
 
 ### Community 75 - "makeIsolatedStore"
 Cohesion: 0.14
@@ -462,81 +451,69 @@ Nodes (3): AccountSpacesTests, makeIsolatedStore(), PSNLibraryTests
 Cohesion: 0.15
 Nodes (13): MoodTag, addictive, beautiful, challenging, .color, emotional, fun, .icon (+5 more)
 
-### Community 77 - "AboutSection"
-Cohesion: 0.24
-Nodes (8): AboutSection, .body, .dash, .developer, .release, ExpandableText, .body, .isTruncated
+### Community 77 - "GameStatus"
+Cohesion: 0.20
+Nodes (10): GameStatus, .color, completed, .icon, none, platinum, playing, shelved (+2 more)
 
 ### Community 78 - "OnlineBackup"
-Cohesion: 0.19
+Cohesion: 0.22
 Nodes (4): OnlineBackup, .isOn, Record, State
 
-### Community 79 - "RemoteComment"
-Cohesion: 0.29
-Nodes (7): RemoteComment, .author, CommentsView, .body, .composer, .isMyActivity, .shown
+### Community 79 - "String"
+Cohesion: 0.10
+Nodes (17): NewActivity, NewFollow, RemoteActivity, Author, CodingKeys, displayName, username, Expand (+9 more)
 
-### Community 81 - "GameDetailHeader"
-Cohesion: 0.13
-Nodes (12): PlayDetailsSection, .body, AddToListSheet, .body, GameDetailHeader, .ratingLabel, .subtitle, PlatformPicker (+4 more)
+### Community 81 - "TiltMotion"
+Cohesion: 0.28
+Nodes (5): CoreMotion, TiltMotion, .body, .body, Observation
 
 ### Community 82 - "AccountError"
 Cohesion: 0.22
 Nodes (8): AccountError, confirmEmail, .errorDescription, invalidUsername, message, noMailServer, notConfigured, usernameTaken
 
-### Community 83 - "LegalPage"
-Cohesion: 0.27
-Nodes (9): LegalPage, .id, privacy, Section, .sections, terms, .title, LegalView (+1 more)
+### Community 83 - "CurrentGameWidgetView"
+Cohesion: 0.33
+Nodes (4): CurrentGameWidgetView, .body, .emptyView, formatPlayTime()
 
 ### Community 84 - "RatingBar"
-Cohesion: 0.20
-Nodes (8): .body, PickerSide, .id, left, right, RatingBar, .body, .fraction
+Cohesion: 0.17
+Nodes (11): ComparisonSubRatingRow, .body, .leftIsWinner, .rightIsWinner, PickerSide, .id, left, right (+3 more)
 
 ### Community 85 - "LinkPlatformSheet"
-Cohesion: 0.16
-Nodes (4): .body, LinkPlatformSheet, .body, .playStationSignIn
-
-### Community 86 - "ImportedGame"
-Cohesion: 0.32
-Nodes (7): ImportedGame, .completionPercentage, AllImportedGamesView, .body, .filteredGames, ImportedGameRow, .importedGamesSection
+Cohesion: 0.24
+Nodes (3): LinkPlatformSheet, .body, .playStationSignIn
 
 ### Community 87 - ".body"
 Cohesion: 0.30
 Nodes (6): .body, albumEntries(), StickerAlbumSection, .body, StickerAlbumView, .body
 
+### Community 89 - ".saveGameLists"
+Cohesion: 0.08
+Nodes (3): ExportData, CustomTagsView, .body
+
 ### Community 90 - "CodingKeys"
 Cohesion: 0.14
 Nodes (14): CodingKeys, comments, createdAt, expand, gameCoverURL, gameTitle, id, kind (+6 more)
 
-### Community 91 - "Shelf"
-Cohesion: 0.28
-Nodes (6): IGDBCatalog, Shelf, newReleases, topRated, trending, upcoming
-
 ### Community 92 - "SteamAchievementsSection"
-Cohesion: 0.28
-Nodes (3): SteamAchievementsSection, .body, SteamSuggestionsBanner
+Cohesion: 0.24
+Nodes (4): SteamAchievementsSection, .body, SteamSuggestionsBanner, .body
 
-### Community 93 - "BackendConfig"
-Cohesion: 0.39
-Nodes (4): BackendConfig, .isConfigured, .recommendationsURL, .url
-
-### Community 94 - "Kind"
-Cohesion: 0.20
-Nodes (10): Kind, mac, mobile, pc, ps4, ps5, switch1, switch2 (+2 more)
+### Community 94 - "PlatformBand"
+Cohesion: 0.11
+Nodes (18): .capHeight, .caseHeight, .spineCorner, .spineWidth, PlatformBand, Kind, mac, mobile (+10 more)
 
 ### Community 95 - "String"
-Cohesion: 0.22
-Nodes (4): PSNGameTitle, PSNLibrary, PSNUserProfileResponse, Avatar
+Cohesion: 0.20
+Nodes (3): PSNLibrary, PSNUserProfileResponse, Avatar
 
-### Community 96 - "Kind"
-Cohesion: 0.25
-Nodes (8): Kind, added, completed, platinum, played, rated, reviewed, .verb
-
-### Community 97 - "NotificationsSettingsView"
-Cohesion: 0.33
-Nodes (4): NotificationsSettingsView, .body, .notificationStatusColor, .notificationStatusText
+### Community 97 - "BacklogPickWidgetView"
+Cohesion: 0.67
+Nodes (3): BacklogPickWidgetView, .body, .emptyView
 
 ### Community 98 - "StarRow"
-Cohesion: 0.08
-Nodes (19): CompactGameCard, .body, GameCard, .body, StarRating, .body, .shown, .step (+11 more)
+Cohesion: 0.06
+Nodes (21): CompactGameCard, .body, GameCard, .body, StarRating, .body, .shown, .step (+13 more)
 
 ### Community 99 - "StudioBackdrop"
 Cohesion: 0.25
@@ -547,16 +524,16 @@ Cohesion: 0.20
 Nodes (10): BacklogPriority, .color, high, .icon, .label, low, medium, .sortOrder (+2 more)
 
 ### Community 101 - "GameStatus"
-Cohesion: 0.10
-Nodes (17): GameDifficulty, custom, easy, hard, normal, veryHard, GameStatus, .color (+9 more)
+Cohesion: 0.17
+Nodes (8): GameDifficulty, custom, easy, hard, normal, veryHard, AppLocaleTests, .isFrench
+
+### Community 102 - "GameboxdApp"
+Cohesion: 0.12
+Nodes (3): GameboxdApp, .body, NotificationDelegate
 
 ### Community 105 - "RemoteLibraryGame"
-Cohesion: 0.10
-Nodes (7): LibrarySync, LibraryChange, RemoteLibraryGame, .asGame, .gameStatus, .id, LibrarySyncTests
-
-### Community 106 - "String"
-Cohesion: 0.20
-Nodes (4): SocialView, .body, .content, .playersList
+Cohesion: 0.09
+Nodes (9): UUID, .serverId, LibrarySync, LibraryChange, RemoteLibraryGame, .asGame, .gameStatus, .id (+1 more)
 
 ### Community 107 - "CodingKeys"
 Cohesion: 0.25
@@ -567,16 +544,8 @@ Cohesion: 0.20
 Nodes (9): concurrency, cancel-in-progress, group, name, on, pull_request, push, branches (+1 more)
 
 ### Community 109 - "CodingKey"
-Cohesion: 0.15
-Nodes (12): CodingKeys, displayName, username, CodingKeys, user, CodingKeys, activityId, createdAt (+4 more)
-
-### Community 111 - "iCloudSyncView"
-Cohesion: 0.19
-Nodes (9): iCloudSyncView, .body, SyncStatus, .color, error, .icon, idle, success (+1 more)
-
-### Community 112 - "Reactions"
-Cohesion: 0.23
-Nodes (4): Reactions, DemoFeedView, .body, ReactionsTests
+Cohesion: 0.20
+Nodes (9): CodingKeys, user, CodingKeys, activityId, createdAt, expand, id, text (+1 more)
 
 ### Community 115 - "CodingKeys"
 Cohesion: 0.50
@@ -586,21 +555,9 @@ Nodes (4): CodingKeys, accountId, earnedTrophies, trophyLevel
 Cohesion: 0.22
 Nodes (8): Credits, Getting started, Kwestd, Project status, Project structure, Recommendations (optional), Sending a build to TestFlight, What it does
 
-### Community 118 - "ProfileSection"
-Cohesion: 0.29
-Nodes (7): ProfileSection, .icon, .id, lists, stickers, .title, year
-
-### Community 120 - "FrontPrint"
-Cohesion: 0.43
-Nodes (4): FrontPrint, .body, BlankFront, .body
-
 ### Community 121 - "steps"
 Cohesion: 0.39
 Nodes (9): steps, steps, steps, if, name, run, uses, working-directory (+1 more)
-
-### Community 122 - "Foundation"
-Cohesion: 0.14
-Nodes (5): CryptoKit, Foundation, AppInfo, .version, Locale
 
 ### Community 125 - "PlayStationServiceError"
 Cohesion: 0.20
@@ -613,10 +570,6 @@ Nodes (3): Barcode, .body, .smallPrint
 ### Community 127 - ".swiftlint.yml"
 Cohesion: 0.40
 Nodes (4): disabled_rules, excluded, included, opt_in_rules
-
-### Community 129 - ".body"
-Cohesion: 0.47
-Nodes (3): MainTabView, .body, SessionAccessoryModifier
 
 ### Community 130 - "SteamServiceError"
 Cohesion: 0.22
@@ -634,41 +587,29 @@ Nodes (5): UsernameStatus, available, checking, taken, unknown
 Cohesion: 0.38
 Nodes (3): didNotBlockMe(), notBlocked(), visible()
 
-### Community 144 - "PlankTop"
-Cohesion: 0.40
-Nodes (4): PlankTop, .body, ShelfPlank, .body
-
-### Community 149 - ".score"
-Cohesion: 0.29
-Nodes (4): DS, Colors, Radius, Spacing
-
 ### Community 150 - "with"
 Cohesion: 0.50
 Nodes (4): with, name, path, retention-days
 
-### Community 152 - "Step"
-Cohesion: 0.40
-Nodes (5): Step, done, pick, status, welcome
-
 ## Knowledge Gaps
-- **493 isolated node(s):** `id`, `username`, `bio`, `displayName`, `avatarURL` (+488 more)
+- **493 isolated node(s):** `.subtitle`, `.cost`, `Vision`, `.body`, `.body` (+488 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 845 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **34 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **30 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `GameStore` connect `GameStore` to `GoalType`, `UsernameSetupView`, `ProfileView.swift`, `Game`, `LibraryView`, `UUID`, `AddPlaySessionView`, `GameList`, `.body`, `DemoShelf`, `GamingPlatform`, `.saveUserProfile`, `.body`, `.body`, `.saveGames`, `LinkedAccountsView`, `FileStore`, `StatisticsView.swift`, `SteamSessionSuggestion`, `.distinct`, `GameStoreTests`, `Sticker`, `GameboxdWidget.swift`, `SwiftUI`, `makeIsolatedStore`, `OnlineBackup`, `LinkPlatformSheet`, `ImportedGame`, `.body`, `FileStoreTests`, `.saveGameLists`, `GameboxdApp`, `RemoteLibraryGame`, `iCloudSyncView`, `BackupContent`, `.refreshRecommendations`, `Foundation`, `.applySteamSync`, `ExportData`?**
-  _High betweenness centrality (0.115) - this node is a cross-community bridge._
+- **Why does `GameStore` connect `GameStore` to `GoalType`, `ProfileView.swift`, `Game`, `.body`, `LibraryView`, `AddPlaySessionView`, `GameList`, `EditProfileView`, `.body`, `DemoShelf`, `GamingPlatform`, `AchievementCategory`, `Game`, `GameDetailView`, `.saveGames`, `LinkedAccountsView`, `FileStore`, `StatisticsView.swift`, `.body`, `SteamSessionSuggestion`, `.distinct`, `GameStoreTests`, `Sticker`, `SharedDataProvider`, `Foundation`, `SwiftUI`, `makeIsolatedStore`, `OnlineBackup`, `LinkPlatformSheet`, `.body`, `FileStoreTests`, `.saveGameLists`, `GameboxdApp`, `RemoteLibraryGame`, `BackupContent`, `.applySteamSync`?**
+  _High betweenness centrality (0.135) - this node is a cross-community bridge._
 - **Are the 38 inferred relationships involving `GameStore` (e.g. with `.body` and `.recentlyUnlocked`) actually correct?**
   _`GameStore` has 38 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `id`, `username`, `bio` to the rest of the system?**
+- **What connects `.subtitle`, `.cost`, `Vision` to the rest of the system?**
   _493 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `CachedAsyncImage` be split into smaller, more focused modules?**
-  _Cohesion score 0.06639839034205232 - nodes in this community are weakly interconnected._
-- **Why does `Game` connect `Game` to `.makeCase`, `GameStore`, `UsernameSetupView`, `ShelfPosterLayout`, `LibraryView`, `UUID`, `AddPlaySessionView`, `OnboardingView`, `SleeveBack`, `GameList`, `ShelfViews.swift`, `GameShareCard`, `Codable`, `.saveUserProfile`, `.earned`, `.body`, `.body`, `StatisticsView.swift`, `.distinct`, `MoodTag`, `AboutSection`, `StickerService`, `GameDetailHeader`, `StarRow`, `BacklogPriority`, `GameStatus`, `RemoteLibraryGame`, `.refreshRecommendations`, `.applySteamSync`?**
+  _Cohesion score 0.06219918548685672 - nodes in this community are weakly interconnected._
+- **Why does `UUID` connect `RemoteLibraryGame` to `GameStore`, `Backend`, `Game`, `SocialService`, `GameList`, `EditProfileView`, `GamingPlatform`, `AchievementCategory`, `RemoteProfile`, `SocialService.swift`, `.saveGames`, `LinkedAccountsView`, `SteamSessionSuggestion`, `Sticker`, `Plan`, `OnlineBackup`, `String`, `StickerService`, `PSNTokenStore`, `.applySteamSync`?**
   _High betweenness centrality (0.100) - this node is a cross-community bridge._
 - **Are the 48 inferred relationships involving `Game` (e.g. with `.earned()` and `.push()`) actually correct?**
   _`Game` has 48 INFERRED edges - model-reasoned connections that need verification._
 - **Should `.makeCase` be split into smaller, more focused modules?**
-  _Cohesion score 0.14245014245014245 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._

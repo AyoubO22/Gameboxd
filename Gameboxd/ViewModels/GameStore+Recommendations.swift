@@ -40,7 +40,7 @@ extension GameStore {
     func refreshRecommendations(force: Bool = false) async {
         guard BackendConfig.recommendationsURL != nil, !isRefreshingRecommendations,
               let me = AccountService.shared.profile?.id, me == currentAccountId else { return }
-        let library = SocialService.shared.isSharing ? myGames.map { game in
+        let library: [RemoteLibraryGame] = SocialService.shared.isSharing ? myGames.map { game in
             var remote = RemoteLibraryGame(owner: me, game: game)
             remote.review = nil // of no use there
             return remote

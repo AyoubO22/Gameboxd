@@ -13,11 +13,15 @@ enum BackendConfig {
     /// SERVER_HOST in Secrets.xcconfig: host and optional port, without "http://" because
     /// "//" starts a comment in .xcconfig files. A host with a port (the Mac on the Wi-Fi,
     /// e.g. "my-mac.local:8090") is reached over plain http; any other host over https.
-    static var url: URL? {
-        guard let host = value("SERVER_HOST"), !host.isEmpty else { return nil }
+    static var url: URL? { address("SERVER_HOST") }
+    static var isConfigured: Bool { url != nil }
+    /// KWESTD_HOST, same format: the optional recommendations server.
+    static var recommendationsURL: URL? { address("KWESTD_HOST") }
+
+    private static func address(_ key: String) -> URL? {
+        guard let host = value(key), !host.isEmpty else { return nil }
         return URL(string: "\(host.contains(":") ? "http" : "https")://\(host)")
     }
-    static var isConfigured: Bool { url != nil }
 
     private static func value(_ key: String) -> String? {
         if let v = Bundle.main.object(forInfoDictionaryKey: key) as? String, !v.isEmpty { return v }

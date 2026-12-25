@@ -19,7 +19,7 @@ enum LegalPage: String, Identifiable {
     var id: String { rawValue }
 
     /// When the texts last changed.
-    static let updated = DateComponents(calendar: Calendar(identifier: .gregorian), year: 2026, month: 12, day: 24).date ?? .now
+    static let updated = DateComponents(calendar: Calendar(identifier: .gregorian), year: 2026, month: 12, day: 25).date ?? .now
 
     var title: String {
         switch self {
@@ -53,6 +53,8 @@ enum LegalPage: String, Identifiable {
                     text: String(localized: "Si ton profil est public, les autres joueurs connectés voient ta collection, tes notes, tes critiques et ton activité. Tu peux rendre ton profil privé dans les paramètres : ils ne voient plus que ton pseudo, et les likes et commentaires que tu laisses sous leurs activités. Ton adresse e-mail n'est jamais montrée.")),
             Section(title: String(localized: "La sauvegarde en ligne"),
                     text: String(localized: "Quand elle est activée, elle contient aussi ton journal, tes listes et tes notes privées. Les autres joueurs ne peuvent pas la lire. La désactiver l'efface.")),
+            Section(title: String(localized: "Les suggestions de jeux"),
+                    text: String(localized: "Si ton profil est public, un deuxième serveur, lui aussi à nous, reçoit ton pseudo et ta collection, sans tes critiques, pour te proposer des jeux. S'il est privé, il ne reçoit que ton pseudo. Rendre ton profil privé ou supprimer ton compte y efface tes données tout de suite ; s'il ne répond pas à ce moment-là, il les efface au plus tard 30 jours après ta dernière utilisation des suggestions.")),
             Section(title: String(localized: "Les autres services"),
                     text: String(localized: "Pour trouver les jeux et leurs images, l'app contacte RAWG, IGDB et Steam. Si tu relies PlayStation ou Steam, elle leur demande tes jeux et tes trophées. Ta connexion PlayStation reste sur ton téléphone. Ces services reçoivent les données techniques nécessaires, comme ton adresse IP, et ont leurs propres règles. Notre serveur garde aussi un journal technique (adresse IP, pages demandées) pendant quelques jours.")),
             Section(title: String(localized: "Ce que nous ne faisons pas"),

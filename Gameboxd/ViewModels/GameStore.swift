@@ -81,6 +81,7 @@ final class GameStore {
         static let linkedAccounts = "gameboxd_linked_accounts"
         static let importedGames = "gameboxd_imported_games"
         static let discoverCache = "gameboxd_discover_cache_v2" // v2: lists without editions and DLC
+        static let recommendations = "gameboxd_recommendations"
         static let stickers = "gameboxd_stickers"
         static let steamSuggestions = "gameboxd_steam_suggestions"
     }
@@ -99,6 +100,8 @@ final class GameStore {
     // Kept here because extensions can't hold stored properties.
     var isFillingDiscoverArt = false
     var discoverCacheDate: Date?
+    var recommendationShelf: RecommendationShelf?
+    var isRefreshingRecommendations = false
     var latestSearchQuery = ""
     /// The query `searchResults` answers. Until it equals what's typed, a search is pending.
     var searchedQuery = ""
@@ -228,6 +231,7 @@ final class GameStore {
         importedGames = []
         stickers = []
         steamSuggestions = []
+        recommendationShelf = nil
         notifications = []
         recentlyUnlockedAchievements = []
     }
@@ -243,6 +247,7 @@ final class GameStore {
         loadLinkedAccounts()
         loadImportedGames()
         loadDiscoverCache()
+        loadRecommendations()
         stickers = load([Sticker].self, key: StorageKeys.stickers) ?? []
         steamSuggestions = load([SteamSessionSuggestion].self, key: StorageKeys.steamSuggestions) ?? []
         // Recut art made by an older StickerMaker, once (v2: main character first;

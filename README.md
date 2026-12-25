@@ -71,6 +71,10 @@ The server limits sign-in attempts and proxy calls per address and backs its dat
 
 `STEAM_LINK_SECRET` is any long random string (`openssl rand -hex 32`). The Steam sign-in route puts a player's Steam id on their profile only after they sign in through Steam, so nobody can claim someone else's account.
 
+### Recommendations (optional)
+
+Discover's "Jeux pour toi" shelf comes from a second server, [kwestd-backend](https://github.com/AyoubO22/kwestd-backend) (Java). Start it with `KWESTD_POCKETBASE_URL` pointing at the server above, then set `KWESTD_HOST = <your Mac's name>.local:8080` in `Secrets.xcconfig`. The app signs in to it with the account it already has: that server asks PocketBase whose token it is (`GET /api/gameboxd/me`). A private profile sends no games and gets popular ones instead. Without this server, or while it's down, the rest of the app works as usual.
+
 Then open `Gameboxd.xcodeproj`, pick an iPhone simulator and run.
 
 Texts are written in French in the code; their English translations are in `Gameboxd/Localizable.xcstrings` (and `GameboxdWidget/Localizable.xcstrings` for the widgets). After a build, `python3 scripts/check-translations.py ~/Library/Developer/Xcode/DerivedData` lists the ones that are missing; CI runs it.

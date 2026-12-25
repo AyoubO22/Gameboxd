@@ -55,6 +55,12 @@ struct DiscoverView: View {
                     .buttonStyle(.plain)
                     .padding(.horizontal)
 
+                    // From the recommendations server; no shelf without it.
+                    if let shelf = store.recommendationShelf {
+                        StoreShelf(title: String(localized: "Jeux pour toi"), subtitle: shelf.subtitle,
+                                   games: shelf.games, isLoading: false, namespace: aisle) { _, _ in EmptyView() }
+                    }
+
                     StoreShelf(title: String(localized: "Tendances"), subtitle: String(localized: "Ce qui se joue en ce moment"),
                                games: Array(store.trendingGames.dropFirst()), isLoading: store.isLoadingTrending,
                                namespace: aisle) { _, index in
@@ -104,8 +110,13 @@ struct DiscoverView: View {
             .task {
                 await store.refreshDiscoverIfStale()
             }
+            // Again once the account is known: at launch it comes after the first screen.
+            .task(id: AccountService.shared.profile?.id) {
+                await store.refreshRecommendations()
+            }
             .refreshable {
                 await store.loadDiscoverData()
+                await store.refreshRecommendations(force: true)
             }
         }
     }

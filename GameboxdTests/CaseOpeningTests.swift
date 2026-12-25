@@ -96,4 +96,24 @@ final class CaseOpeningTests: XCTestCase {
         XCTAssertEqual(CGFloat(crop.width) / CGFloat(crop.height), 0.8, accuracy: 0.01)
         XCTAssertEqual(crop.height, 900)
     }
+
+    /// Replacing the material of an entity on screen crashes RealityKit: a reprint keeps it, and
+    /// changes the picture in its texture.
+    func testReprintingKeepsTheTexture() async throws {
+        func picture(_ side: Int) throws -> CGImage {
+            let context = try XCTUnwrap(CGContext(data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: 0,
+                                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            return try XCTUnwrap(context.makeImage())
+        }
+        let label = ModelEntity(mesh: .generatePlane(width: 0.1, height: 0.1))
+        func texture() throws -> TextureResource {
+            let material = try XCTUnwrap(label.model?.materials.first as? PhysicallyBasedMaterial)
+            return try XCTUnwrap(material.baseColor.texture?.resource)
+        }
+        try await GameBoxFactory.reprint(try picture(16), on: label)
+        let first = try texture()
+        try await GameBoxFactory.reprint(try picture(32), on: label)
+        XCTAssertTrue(try texture() === first)
+        XCTAssertEqual(first.width, 32)
+    }
 }

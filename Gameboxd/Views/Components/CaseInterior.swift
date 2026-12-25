@@ -149,15 +149,25 @@ extension GameBoxFactory {
     private static func print(in model: OpeningCase, game: Game, band: PlatformBand, tint: UIColor,
                               art: UIImage?, discArt: UIImage?) async throws {
         if let page = render(ArtFill(art: art, ground: Color(tint), size: artSize(model.solid)), scale: 6) {
-            model.art?.model?.materials = [try await film(over: page)]
+            try await reprint(page, on: model.art)
         }
         if model.disc != nil {
             guard let print = render(DiscPrint(art: discArt, ground: Color(tint), title: game.title, band: band), scale: 8) else { return }
-            var material = try await film(over: print)
-            material.metallic = 0.25
-            model.label?.model?.materials = [material]
+            try await reprint(print, on: model.label, metallic: 0.25)
         } else if let print = render(GameCardPrint(art: discArt, ground: Color(tint), title: game.title, band: band), scale: 24) {
-            model.label?.model?.materials = [try await film(over: print)]
+            try await reprint(print, on: model.label)
+        }
+    }
+
+    /// Reprinting changes the picture in the texture, never the material: RealityKit crashes when
+    /// the materials of an entity already on screen are replaced (CoreRE, processDirtyComponents).
+    static func reprint(_ image: CGImage, on entity: ModelEntity?, metallic: Float = 0) async throws {
+        if let printed = entity?.model?.materials.first as? PhysicallyBasedMaterial, let texture = printed.baseColor.texture?.resource {
+            try await texture.replace(using: image, options: .init(semantic: .color))
+        } else {
+            var material = try await film(over: image)
+            material.metallic = .init(floatLiteral: metallic)
+            entity?.model?.materials = [material]
         }
     }
 

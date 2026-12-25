@@ -1,848 +1,866 @@
 {
   ".github/workflows/ci.yml": {
-    "mtime": 1798138289.8928921,
-    "seen": 1798138303.1353123,
+    "mtime": 1798188213.8420339,
+    "seen": 1798188557.0099003,
     "ast_hash": "b7bc74577d62bb3b026a96feb73b35bc",
     "semantic_hash": ""
   },
   ".github/workflows/release.yml": {
-    "mtime": 1798073718.5743122,
-    "seen": 1798073834.7717037,
+    "mtime": 1798188213.8421242,
+    "seen": 1798188557.0099099,
     "ast_hash": "c20fe214480830b1b33a57055457e415",
     "semantic_hash": ""
   },
   ".swiftlint.yml": {
-    "mtime": 1798073718.5743122,
-    "seen": 1798073834.7717068,
+    "mtime": 1798188213.8421242,
+    "seen": 1798188557.0099163,
     "ast_hash": "cfe18ecabe593e910af449cc5b4766e6",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AccentColor.colorset/Contents.json": {
-    "mtime": 1798073718.575183,
-    "seen": 1798073834.7717085,
+    "mtime": 1798188213.8426263,
+    "seen": 1798188557.009918,
     "ast_hash": "55019f7265dde0a78318b0807f98e847",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/Contents.json": {
-    "mtime": 1798073718.575183,
-    "seen": 1798073834.7717097,
+    "mtime": 1798188213.8426263,
+    "seen": 1798188557.0099192,
     "ast_hash": "749befb7887fe8056518e5771155e1b6",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/Contents.json": {
-    "mtime": 1798073718.577951,
-    "seen": 1798073834.7717106,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.009921,
     "ast_hash": "9deb2ada1cc834bbebf8bbad9c8978a1",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/Image.imageset/Contents.json": {
-    "mtime": 1798073718.577951,
-    "seen": 1798073834.7717123,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.009922,
     "ast_hash": "24a872b26b3f1f80719e1d7d53d10f8f",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/LaunchBackground.colorset/Contents.json": {
-    "mtime": 1798073718.577951,
-    "seen": 1798073834.7717133,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.0099232,
     "ast_hash": "71ffef872ace624a6f1afa86581b68c0",
     "semantic_hash": ""
   },
   "Gameboxd/ContentView.swift": {
-    "mtime": 1798134669.1351192,
-    "seen": 1798134700.418379,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.009925,
     "ast_hash": "5fcf929772d0027eaa00b522817af798",
     "semantic_hash": ""
   },
   "Gameboxd/GameboxdApp.swift": {
-    "mtime": 1798075526.2367306,
-    "seen": 1798075529.6570027,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.0099258,
     "ast_hash": "192d11f0e3a52f83f745c64b07518fdb",
     "semantic_hash": ""
   },
   "Gameboxd/Models/Achievement.swift": {
-    "mtime": 1798117251.8333592,
-    "seen": 1798117452.7830722,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.0099275,
     "ast_hash": "cad7ef7ee382c9d69fd814e57da9db7b",
     "semantic_hash": ""
   },
   "Gameboxd/Models/Game.swift": {
-    "mtime": 1798117251.8408966,
-    "seen": 1798117452.783075,
+    "mtime": 1798188213.8446286,
+    "seen": 1798188557.0099292,
     "ast_hash": "c80c954ac4b0d623775e5518bf597bc5",
     "semantic_hash": ""
   },
   "Gameboxd/Models/Goal.swift": {
-    "mtime": 1798117251.84249,
-    "seen": 1798117452.783077,
+    "mtime": 1798188213.8446286,
+    "seen": 1798188557.009931,
     "ast_hash": "3b25dc30a1b7db818eee38d4755c8806",
     "semantic_hash": ""
   },
   "Gameboxd/Models/LinkedAccount.swift": {
-    "mtime": 1798117251.8441982,
-    "seen": 1798117452.7830796,
+    "mtime": 1798188213.8446286,
+    "seen": 1798188557.009933,
     "ast_hash": "1be493a4d9230f47cbbf57a5d59e5c3d",
     "semantic_hash": ""
   },
   "Gameboxd/Models/Sticker.swift": {
-    "mtime": 1798117269.3549418,
-    "seen": 1798117452.783082,
+    "mtime": 1798188213.8446286,
+    "seen": 1798188557.009935,
     "ast_hash": "b7bbd856212aca404fa378ed9bdd6985",
     "semantic_hash": ""
   },
   "Gameboxd/Services/AccountService.swift": {
-    "mtime": 1798134669.1336627,
-    "seen": 1798134700.418389,
-    "ast_hash": "7b0fe895ea9be0800aadd2512f506403",
+    "mtime": 1798188494.079344,
+    "seen": 1798188557.0099368,
+    "ast_hash": "e00e1d5870286fee2b79e8b5bdea02ef",
     "semantic_hash": ""
   },
   "Gameboxd/Services/Backend.swift": {
-    "mtime": 1798074181.6906307,
-    "seen": 1798074290.7831304,
-    "ast_hash": "00b5ce9416dbaa635c08673339155907",
+    "mtime": 1798188494.0790007,
+    "seen": 1798188557.0099387,
+    "ast_hash": "375b3b82bc652ab17abd76700142ee1f",
     "semantic_hash": ""
   },
   "Gameboxd/Services/FileStore.swift": {
-    "mtime": 1798073718.5888171,
-    "seen": 1798073834.7717235,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.0099404,
     "ast_hash": "cfb83a200d53bdecd20cfbff592af173",
     "semantic_hash": ""
   },
   "Gameboxd/Services/IGDBCatalog.swift": {
-    "mtime": 1798073718.5888171,
-    "seen": 1798073834.771724,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.009942,
     "ast_hash": "545ca0aa68ded4281fb37ccaa5f6ce11",
     "semantic_hash": ""
   },
   "Gameboxd/Services/IGDBService.swift": {
-    "mtime": 1798073718.5888171,
-    "seen": 1798073834.771725,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.0099437,
     "ast_hash": "8a36ea5862c6863a81c09ddd78c196de",
     "semantic_hash": ""
   },
   "Gameboxd/Services/LibrarySync.swift": {
-    "mtime": 1798114090.8802598,
-    "seen": 1798114136.933047,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.0099454,
     "ast_hash": "7cbd25f92f021b8066911ed4721866dd",
     "semantic_hash": ""
   },
   "Gameboxd/Services/PlaySessionActivity.swift": {
-    "mtime": 1798073718.5888171,
-    "seen": 1798073834.7717264,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.0099492,
     "ast_hash": "5b8798656d743d46536dd8335c726b1b",
     "semantic_hash": ""
   },
   "Gameboxd/Services/PlayStationService.swift": {
-    "mtime": 1798117269.3507843,
-    "seen": 1798117452.783103,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.0099509,
     "ast_hash": "6cb58b49d8536148a47635047abd6d00",
     "semantic_hash": ""
   },
   "Gameboxd/Services/RAWGService.swift": {
-    "mtime": 1798073718.5888171,
-    "seen": 1798073834.771728,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.0099528,
     "ast_hash": "03e99888c1e5939ec1ea49b250508667",
     "semantic_hash": ""
   },
   "Gameboxd/Services/SecurityManager.swift": {
-    "mtime": 1798073718.5888171,
-    "seen": 1798073834.771729,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.009957,
     "ast_hash": "9312f72e162d1497bb63dac45a37a615",
     "semantic_hash": ""
   },
   "Gameboxd/Services/SharedDataProvider.swift": {
-    "mtime": 1798073718.5888171,
-    "seen": 1798073834.7717297,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.0099592,
     "ast_hash": "d388fd7ce86be2874ae118fe31a52643",
     "semantic_hash": ""
   },
   "Gameboxd/Services/SocialService.swift": {
-    "mtime": 1798129843.2893574,
-    "seen": 1798129875.5626552,
-    "ast_hash": "07f5491b79f6a75a1d9a7dad863dbc1e",
+    "mtime": 1798188494.0795076,
+    "seen": 1798188557.0099607,
+    "ast_hash": "19a3d3663cbdd94fe69a546bbe0aa15c",
     "semantic_hash": ""
   },
   "Gameboxd/Services/SteamService.swift": {
-    "mtime": 1798117251.8716156,
-    "seen": 1798117452.7831144,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.0099628,
     "ast_hash": "83cd0bd5b2cec00c1e964bfa9456117e",
     "semantic_hash": ""
   },
   "Gameboxd/Services/SteamSync.swift": {
-    "mtime": 1798073718.5888171,
-    "seen": 1798073834.7717319,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.0099645,
     "ast_hash": "91f8a40fa00e798d156210863f0bd1d2",
     "semantic_hash": ""
   },
   "Gameboxd/Services/StickerService.swift": {
-    "mtime": 1798073718.5888171,
-    "seen": 1798073834.7717326,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.0099661,
     "ast_hash": "7b845d921f4825b052afd4cfbc7b62a9",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/CachedAsyncImage.swift": {
-    "mtime": 1798073718.5888171,
-    "seen": 1798073834.7717335,
+    "mtime": 1798188213.848838,
+    "seen": 1798188557.0099716,
     "ast_hash": "57b41e42b7f4ba9f4be2bf14e22c327d",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/ColorExtension.swift": {
-    "mtime": 1798073718.5912066,
-    "seen": 1798073834.771734,
+    "mtime": 1798188213.848838,
+    "seen": 1798188557.0099735,
     "ast_hash": "32f3bdb8861586863c6064eb5615280d",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/DesignSystem.swift": {
-    "mtime": 1798073718.5912066,
-    "seen": 1798073834.7717347,
+    "mtime": 1798188213.848838,
+    "seen": 1798188557.009975,
     "ast_hash": "610bc085f04ece2e3bda7732ba11d855",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/Guidance.swift": {
-    "mtime": 1798073718.5912066,
-    "seen": 1798073834.7717357,
+    "mtime": 1798188213.848838,
+    "seen": 1798188557.0099766,
     "ast_hash": "d2f5e88d5c2739ba476724e4025fda40",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/HapticManager.swift": {
-    "mtime": 1798073718.5912066,
-    "seen": 1798073834.7717361,
+    "mtime": 1798188213.848838,
+    "seen": 1798188557.0099783,
     "ast_hash": "acbe6dffc931c252bdbcdc4fa93f57a4",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/RemoteImage.swift": {
-    "mtime": 1798073718.5912066,
-    "seen": 1798073834.771737,
+    "mtime": 1798188213.848838,
+    "seen": 1798188557.0099816,
     "ast_hash": "9372463b6ee02d1c763af5438fcac017",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/SpineArt.swift": {
-    "mtime": 1798073718.5912066,
-    "seen": 1798073834.7717376,
+    "mtime": 1798188213.848838,
+    "seen": 1798188557.0099835,
     "ast_hash": "7a4afe2325bac3a89098b5a60d1377ae",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/StickerMaker.swift": {
-    "mtime": 1798073718.5912066,
-    "seen": 1798073834.7717383,
+    "mtime": 1798188213.848838,
+    "seen": 1798188557.009985,
     "ast_hash": "650343f28eaf06ad451b23e600032866",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/TiltMotion.swift": {
-    "mtime": 1798073718.5912066,
-    "seen": 1798073834.7717392,
+    "mtime": 1798188213.848838,
+    "seen": 1798188557.0099869,
     "ast_hash": "e66d477f6266168fb2450c4f83ae639b",
     "semantic_hash": ""
   },
   "Gameboxd/ViewModels/DemoShelf.swift": {
-    "mtime": 1798129843.2923503,
-    "seen": 1798129875.5626764,
+    "mtime": 1798188213.848838,
+    "seen": 1798188557.0099885,
     "ast_hash": "8e83c4ce6d2c11786e1304c964246666",
     "semantic_hash": ""
   },
   "Gameboxd/ViewModels/GameStore+Achievements.swift": {
-    "mtime": 1798117251.8208392,
-    "seen": 1798117452.783153,
+    "mtime": 1798188213.8493867,
+    "seen": 1798188557.0099902,
     "ast_hash": "47ceef433514832e763e3d7a55817384",
     "semantic_hash": ""
   },
   "Gameboxd/ViewModels/GameStore+Data.swift": {
-    "mtime": 1798073718.591922,
-    "seen": 1798073834.7717414,
+    "mtime": 1798188213.8493867,
+    "seen": 1798188557.009992,
     "ast_hash": "6c65ec01553de6ab8b141f92e46b06fb",
     "semantic_hash": ""
   },
   "Gameboxd/ViewModels/GameStore+Diary.swift": {
-    "mtime": 1798073718.591922,
-    "seen": 1798073834.7717419,
+    "mtime": 1798188213.8493867,
+    "seen": 1798188557.0099936,
     "ast_hash": "4b34cb5e8dbd5cea0bc1709e3e9b4d08",
     "semantic_hash": ""
   },
   "Gameboxd/ViewModels/GameStore+Discover.swift": {
-    "mtime": 1798073718.591922,
-    "seen": 1798073834.7717454,
+    "mtime": 1798188213.8493867,
+    "seen": 1798188557.009995,
     "ast_hash": "42221996d9987e055af8c0b8c2e40212",
     "semantic_hash": ""
   },
   "Gameboxd/ViewModels/GameStore+Imports.swift": {
-    "mtime": 1798117251.8204877,
-    "seen": 1798117452.783162,
+    "mtime": 1798188213.8493867,
+    "seen": 1798188557.0099962,
     "ast_hash": "6e61a85d3718d52278b471dc7031e5dd",
     "semantic_hash": ""
   },
   "Gameboxd/ViewModels/GameStore+Stats.swift": {
-    "mtime": 1798073718.591922,
-    "seen": 1798073834.771747,
+    "mtime": 1798188213.8493867,
+    "seen": 1798188557.0099986,
     "ast_hash": "6096bdae67cf21d3e9d51d3b54653756",
     "semantic_hash": ""
   },
   "Gameboxd/ViewModels/GameStore+Stickers.swift": {
-    "mtime": 1798073718.591922,
-    "seen": 1798073834.7717478,
+    "mtime": 1798188213.8493867,
+    "seen": 1798188557.0100002,
     "ast_hash": "c3a788e6378ad3f542ac0b2f4bcba142",
     "semantic_hash": ""
   },
   "Gameboxd/ViewModels/GameStore+Widget.swift": {
-    "mtime": 1798117251.7554898,
-    "seen": 1798117452.7831693,
+    "mtime": 1798188213.8493867,
+    "seen": 1798188557.010001,
     "ast_hash": "7cfb188c92c1b7efc34bc09b4189a20e",
     "semantic_hash": ""
   },
   "Gameboxd/ViewModels/GameStore.swift": {
-    "mtime": 1798117251.9084203,
-    "seen": 1798117452.7831714,
-    "ast_hash": "c5cbf5aa10d4845a6ecbfded5a243e2b",
+    "mtime": 1798188494.079792,
+    "seen": 1798188557.0100021,
+    "ast_hash": "2995b9affec1a6c28adb0f5a4c1908dd",
     "semantic_hash": ""
   },
   "Gameboxd/ViewModels/TimerManager.swift": {
-    "mtime": 1798073718.591922,
-    "seen": 1798073834.77175,
+    "mtime": 1798188213.8493867,
+    "seen": 1798188557.0100036,
     "ast_hash": "2b6dd5f1d629a9bb66fbe93a7ea54b7a",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/CaseMesh.swift": {
-    "mtime": 1798073718.5934196,
-    "seen": 1798073834.7717507,
+    "mtime": 1798188213.8499737,
+    "seen": 1798188557.0100048,
     "ast_hash": "11347f37f2a7f4aec17d56590eb59986",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/CaseModel.swift": {
-    "mtime": 1798073718.5935137,
-    "seen": 1798073834.7717514,
+    "mtime": 1798188213.8500428,
+    "seen": 1798188557.0100057,
     "ast_hash": "2b71ca617c936e9e60706d27710c86eb",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/CasePrint.swift": {
-    "mtime": 1798073718.5935137,
-    "seen": 1798073834.771752,
+    "mtime": 1798188213.8500428,
+    "seen": 1798188557.0100071,
     "ast_hash": "cd9cf98e7a421d3d864b43edf824606a",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/CaseSleeve.swift": {
-    "mtime": 1798117251.810578,
-    "seen": 1798117452.7831824,
+    "mtime": 1798188213.8500428,
+    "seen": 1798188557.0100079,
     "ast_hash": "0fd0d1465948a3a392d2c1e46b5749b1",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/GameBox3DView.swift": {
-    "mtime": 1798073718.5935137,
-    "seen": 1798073834.7717538,
+    "mtime": 1798188213.8500428,
+    "seen": 1798188557.010009,
     "ast_hash": "f6bdb60f502d38e832a33466ad880444",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/GameCard.swift": {
-    "mtime": 1798117251.8086936,
-    "seen": 1798117452.7831872,
+    "mtime": 1798188213.8500428,
+    "seen": 1798188557.01001,
     "ast_hash": "7ef4f19eed9a33152d4992ece8068702",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/PlayTimerView.swift": {
-    "mtime": 1798073718.5935137,
-    "seen": 1798073834.7717552,
+    "mtime": 1798188213.8500428,
+    "seen": 1798188557.0100114,
     "ast_hash": "0505282620c37a8dfc8e41d318eddb97",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/ShelfViews.swift": {
-    "mtime": 1798117251.809545,
-    "seen": 1798117452.7831924,
+    "mtime": 1798188213.8500428,
+    "seen": 1798188557.0100126,
     "ast_hash": "2d4e5a9ebca972cb66dcdcec8280a78b",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/StarRating.swift": {
-    "mtime": 1798117251.8100412,
-    "seen": 1798117452.783195,
+    "mtime": 1798188213.8500428,
+    "seen": 1798188557.010014,
     "ast_hash": "e5696e07e6d48120c0d115a8d0163d9f",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/SteamViews.swift": {
-    "mtime": 1798117251.9396675,
-    "seen": 1798117452.7831976,
+    "mtime": 1798188213.8500428,
+    "seen": 1798188557.0100152,
     "ast_hash": "5e8af4296cc9028c7180bc0bcc755fcc",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Components/StickerViews.swift": {
-    "mtime": 1798117251.8098357,
-    "seen": 1798117452.7832003,
+    "mtime": 1798188213.8500428,
+    "seen": 1798188557.0100162,
     "ast_hash": "35411ec10b16445c9f6424333ca55399",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/AchievementsView.swift": {
-    "mtime": 1798117251.9486706,
-    "seen": 1798117452.783202,
+    "mtime": 1798188213.8500428,
+    "seen": 1798188557.0100176,
     "ast_hash": "f0858f9b6be526863f427a7fcb9c4846",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/AuthView.swift": {
-    "mtime": 1798134669.1342638,
-    "seen": 1798134700.4184563,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100188,
     "ast_hash": "40c2c26e9b15e3c78bacabaed29fd9a5",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/DiaryView.swift": {
-    "mtime": 1798117251.9657605,
-    "seen": 1798117452.7832067,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100214,
     "ast_hash": "ec9a7f358c971ddf658ebfa138cff454",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/DiscoverView.swift": {
-    "mtime": 1798117251.971398,
-    "seen": 1798117452.7832086,
-    "ast_hash": "84eb9d8e8cb2179708dddf0d7f4a4e28",
+    "mtime": 1798188494.0799568,
+    "seen": 1798188557.0100224,
+    "ast_hash": "68796704cfeb1b026d11bb16baa48ae6",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/EditProfileView.swift": {
-    "mtime": 1798117251.9778574,
-    "seen": 1798117452.7832105,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100234,
     "ast_hash": "c0bfb4aebfa9c2c059212f3fbb901472",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/GameComparisonView.swift": {
-    "mtime": 1798117251.98965,
-    "seen": 1798117452.7832127,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100245,
     "ast_hash": "0b1d6d61d9d0b7b77d674c273a020f8c",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/GameDetailSections.swift": {
-    "mtime": 1798117252.0013714,
-    "seen": 1798117452.783243,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100257,
     "ast_hash": "3a335e7b6d4866ca8b740fcf5a4bc5aa",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/GameDetailView.swift": {
-    "mtime": 1798117252.0096774,
-    "seen": 1798117452.7832487,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.010027,
     "ast_hash": "cf34e18f2df3eaee6e1d82c1d7f3ef25",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/GoalsView.swift": {
-    "mtime": 1798075526.2351058,
-    "seen": 1798075529.6570733,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100281,
     "ast_hash": "11b42adab70c7c1f49901d22a53f5f25",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/LibraryView.swift": {
-    "mtime": 1798117429.912953,
-    "seen": 1798117452.7832556,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100303,
     "ast_hash": "68d93dc5b39a51b9d951801456fcea79",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/LinkedAccountsView.swift": {
-    "mtime": 1798117252.0393853,
-    "seen": 1798117452.7832582,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100317,
     "ast_hash": "3a4922415f5ddf5f28275261e33b3ec3",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/ListsView.swift": {
-    "mtime": 1798117251.815438,
-    "seen": 1798117452.7832603,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.010033,
     "ast_hash": "72fcef885fd24618983b95a6eb8ddc1d",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/MainTabView.swift": {
-    "mtime": 1798073718.595742,
-    "seen": 1798073834.7717679,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100338,
     "ast_hash": "e1aba75b0f9ba9421b033d5a1c2b407b",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/OnboardingView.swift": {
-    "mtime": 1798117545.0962424,
-    "seen": 1798117546.996863,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.010035,
     "ast_hash": "b780cd06282524dd87cc0d956fb69713",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/ProfileView.swift": {
-    "mtime": 1798117429.9122558,
-    "seen": 1798117452.7832685,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100362,
     "ast_hash": "d9963d256ab58b6cbe3b585794270283",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/RecommendationsView.swift": {
-    "mtime": 1798117429.913434,
-    "seen": 1798117452.7832704,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100372,
     "ast_hash": "79fd863f17325a32ce298013c04ba3ba",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/SearchView.swift": {
-    "mtime": 1798117252.0724754,
-    "seen": 1798117452.7832727,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100384,
     "ast_hash": "0e3f7b74aa3ac744493e1362b8a486ca",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/SettingsView.swift": {
-    "mtime": 1798138289.8883219,
-    "seen": 1798138303.1354463,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100396,
     "ast_hash": "77748b6a847fc442820c7c858f1a1849",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/ShareCardView.swift": {
-    "mtime": 1798117251.8009365,
-    "seen": 1798117452.783278,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100405,
     "ast_hash": "395bb861e942aa0cc4494ebe3049b69d",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/SocialView.swift": {
-    "mtime": 1798129870.8830514,
-    "seen": 1798129875.5627298,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100431,
     "ast_hash": "298d2ffe6f4ca676ccb641624e2ea06f",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/StatisticsView.swift": {
-    "mtime": 1798117269.3567142,
-    "seen": 1798117452.7832859,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100443,
     "ast_hash": "2fa3aa290e3c7767a94858340b891a6c",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/StickerAlbumView.swift": {
-    "mtime": 1798073718.595742,
-    "seen": 1798073834.7717745,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100458,
     "ast_hash": "184d04456a28e4119038574cc62ef302",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/UsernameSetupView.swift": {
-    "mtime": 1798115345.3563874,
-    "seen": 1798115347.6162615,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100467,
     "ast_hash": "9559d5f596b8305863438c0611552c57",
     "semantic_hash": ""
   },
   "GameboxdTests/AccountSpacesTests.swift": {
-    "mtime": 1798073718.597951,
-    "seen": 1798073834.7717762,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100477,
     "ast_hash": "5ccc433340ddd60efae121bb67bd27f3",
     "semantic_hash": ""
   },
   "GameboxdTests/BackendDecodingTests.swift": {
-    "mtime": 1798073718.600768,
-    "seen": 1798073834.771777,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.01005,
     "ast_hash": "91c0b96f86dda3d112787a15279f9c3f",
     "semantic_hash": ""
   },
   "GameboxdTests/DiscoverDedupTests.swift": {
-    "mtime": 1798073718.600768,
-    "seen": 1798073834.7717788,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.010051,
     "ast_hash": "dcf954901753213849ffdf7cdf47572c",
     "semantic_hash": ""
   },
   "GameboxdTests/FileStoreTests.swift": {
-    "mtime": 1798073718.600768,
-    "seen": 1798073834.7717795,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.0100522,
     "ast_hash": "b68f22605a23bccb913d52373dbb7359",
     "semantic_hash": ""
   },
   "GameboxdTests/GameStoreTests.swift": {
-    "mtime": 1798073718.600768,
-    "seen": 1798073834.7717805,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.0100532,
     "ast_hash": "176cfe537ee4cbeccd91d19ea6908b78",
     "semantic_hash": ""
   },
   "GameboxdTests/IGDBServiceTests.swift": {
-    "mtime": 1798073718.600768,
-    "seen": 1798073834.7717817,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.0100543,
     "ast_hash": "c865c83931f12f19e2e2b3b240b7013e",
     "semantic_hash": ""
   },
   "GameboxdTests/LibrarySyncTests.swift": {
-    "mtime": 1798114118.9352925,
-    "seen": 1798114136.9331331,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.0100555,
     "ast_hash": "f46711ce1d5b50e4f2e84fcee7af8afc",
     "semantic_hash": ""
   },
   "GameboxdTests/PSNLibraryTests.swift": {
-    "mtime": 1798073718.600768,
-    "seen": 1798073834.7717829,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.0100577,
     "ast_hash": "6ae538dbfb1f2b953f016143427d3628",
     "semantic_hash": ""
   },
   "GameboxdTests/RemoteImageTests.swift": {
-    "mtime": 1798073718.600768,
-    "seen": 1798073834.7717836,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.0100615,
     "ast_hash": "da007022ddffd232ae888fc03cf13238",
     "semantic_hash": ""
   },
   "GameboxdTests/SecurityManagerTests.swift": {
-    "mtime": 1798073718.600768,
-    "seen": 1798073834.7717845,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.0100627,
     "ast_hash": "5c89ff402ac62e5634cfb47a362e62f6",
     "semantic_hash": ""
   },
   "GameboxdTests/SteamSyncTests.swift": {
-    "mtime": 1798073718.600768,
-    "seen": 1798073834.7717853,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.0100663,
     "ast_hash": "62fedab9868931633297378db416c64a",
     "semantic_hash": ""
   },
   "GameboxdTests/StickerRulesTests.swift": {
-    "mtime": 1798114090.880576,
-    "seen": 1798114136.9331436,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.0100675,
     "ast_hash": "c7c3777fc70e69f5d4e09ae013532bdb",
     "semantic_hash": ""
   },
   "GameboxdTests/TimerManagerTests.swift": {
-    "mtime": 1798073718.600768,
-    "seen": 1798073834.7717867,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.0100684,
     "ast_hash": "0c5d60bd7f4789f5eb500b0446b7e560",
     "semantic_hash": ""
   },
   "GameboxdWidget/Assets.xcassets/AccentColor.colorset/Contents.json": {
-    "mtime": 1798073718.6013918,
-    "seen": 1798073834.7717874,
+    "mtime": 1798188213.8539104,
+    "seen": 1798188557.0100698,
     "ast_hash": "55019f7265dde0a78318b0807f98e847",
     "semantic_hash": ""
   },
   "GameboxdWidget/Assets.xcassets/AppIcon.appiconset/Contents.json": {
-    "mtime": 1798073718.6013918,
-    "seen": 1798073834.7717884,
+    "mtime": 1798188213.8539104,
+    "seen": 1798188557.010071,
     "ast_hash": "1be20321a31ab908ee42f8b207220802",
     "semantic_hash": ""
   },
   "GameboxdWidget/Assets.xcassets/Contents.json": {
-    "mtime": 1798073718.6013918,
-    "seen": 1798073834.771789,
+    "mtime": 1798188213.8539104,
+    "seen": 1798188557.010072,
     "ast_hash": "9deb2ada1cc834bbebf8bbad9c8978a1",
     "semantic_hash": ""
   },
   "GameboxdWidget/Assets.xcassets/WidgetBackground.colorset/Contents.json": {
-    "mtime": 1798073718.6013918,
-    "seen": 1798073834.7717896,
+    "mtime": 1798188213.8539104,
+    "seen": 1798188557.0100732,
     "ast_hash": "55019f7265dde0a78318b0807f98e847",
     "semantic_hash": ""
   },
   "GameboxdWidget/GameboxdWidget.swift": {
-    "mtime": 1798117269.3542454,
-    "seen": 1798117452.783342,
+    "mtime": 1798188213.8539104,
+    "seen": 1798188557.0100744,
     "ast_hash": "c626db151ffbb9fe44b6382f6057c234",
     "semantic_hash": ""
   },
   "GameboxdWidget/PlaySessionLiveActivity.swift": {
-    "mtime": 1798073718.6013918,
-    "seen": 1798073834.7717912,
+    "mtime": 1798188213.8539104,
+    "seen": 1798188557.0100753,
     "ast_hash": "8c70a18d3a4e033022c51c32ce4e4943",
     "semantic_hash": ""
   },
   "server/pb_hooks/gameboxd.pb.js": {
-    "mtime": 1798134613.557129,
-    "seen": 1798134700.4185221,
-    "ast_hash": "5bd3b60ac905041e636dd3af2f734069",
+    "mtime": 1798188494.07719,
+    "seen": 1798188557.0100815,
+    "ast_hash": "fe928932fb37fe328c2c4e0127712ae1",
     "semantic_hash": ""
   },
   "server/pb_hooks/lib.js": {
-    "mtime": 1798134613.557707,
-    "seen": 1798134700.4185233,
+    "mtime": 1798188213.864834,
+    "seen": 1798188557.0100825,
     "ast_hash": "51b6f924804d90aff5a194a834916c7e",
     "semantic_hash": ""
   },
   "server/pb_migrations/1_gameboxd.js": {
-    "mtime": 1798073718.602032,
-    "seen": 1798073834.7717934,
+    "mtime": 1798188213.864834,
+    "seen": 1798188557.010084,
     "ast_hash": "b11cef0aa79d53c30d0c68a7bdaeea65",
     "semantic_hash": ""
   },
   "server/pb_migrations/2_hardening.js": {
-    "mtime": 1798073718.602158,
-    "seen": 1798073834.771794,
+    "mtime": 1798188213.8649383,
+    "seen": 1798188557.0100849,
     "ast_hash": "ce2f1fee6846379f9f027f5241981332",
     "semantic_hash": ""
   },
   "server/smoke-test.sh": {
-    "mtime": 1798134613.5581136,
-    "seen": 1798134700.4185307,
-    "ast_hash": "a49a65db18e4d495f066460a58ab2eb4",
+    "mtime": 1798188494.1185424,
+    "seen": 1798188557.0100899,
+    "ast_hash": "52eab4245dd16d8d66a54263d0e52da3",
     "semantic_hash": ""
   },
   "server/start.sh": {
-    "mtime": 1798073718.602158,
-    "seen": 1798073834.7717957,
+    "mtime": 1798188213.8649383,
+    "seen": 1798188557.010091,
     "ast_hash": "fce1a915ed07a8ac3956284d498fc69a",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1798073718.5743122,
-    "seen": 1798073834.7717965,
+    "mtime": 1798188213.8421242,
+    "seen": 1798188557.010092,
     "ast_hash": "08cedc9252bb3aa5318bd2bd8f994876",
     "semantic_hash": ""
   },
   "Gameboxd/Resources/Fonts/OFL.txt": {
-    "mtime": 1798073718.585951,
-    "seen": 1798073834.7717972,
+    "mtime": 1798188213.8452296,
+    "seen": 1798188557.0100932,
     "ast_hash": "da4a9ad9e0aa8f4e25f5e68e2c10488b",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798138438.7061787,
-    "seen": 1798138440.2564516,
-    "ast_hash": "475581f5823032c9516ff6f6684c07f0",
+    "mtime": 1798188494.0802145,
+    "seen": 1798188557.0100946,
+    "ast_hash": "5f7b976753cfc44db10fc458b616ab41",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-120x120 1.png": {
-    "mtime": 1798138287.6096938,
-    "seen": 1798138303.1355107,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.0100956,
     "ast_hash": "a9f8fac2388d9cbc5a2ece104f172783",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-120x120.png": {
-    "mtime": 1798138287.6296937,
-    "seen": 1798138303.135512,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.0100968,
     "ast_hash": "a9f8fac2388d9cbc5a2ece104f172783",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-180x180.png": {
-    "mtime": 1798138287.673694,
-    "seen": 1798138303.135513,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.010098,
     "ast_hash": "1b4061cf8f9fa1408aa8400b6db8e207",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-40x40.png": {
-    "mtime": 1798138287.6186848,
-    "seen": 1798138303.1355143,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.0100992,
     "ast_hash": "aafec65b89c01b8616147c6cf2a9f93a",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-58x58.png": {
-    "mtime": 1798138289.8873138,
-    "seen": 1798138303.1355157,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.0101001,
     "ast_hash": "cc3d6b390d35189b6f944d3922fcceb8",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-60x60.png": {
-    "mtime": 1798138287.6167233,
-    "seen": 1798138303.135517,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.0101016,
     "ast_hash": "552c6be680a780f1a07b85ad61fa7462",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-80x80.png": {
-    "mtime": 1798138287.6776938,
-    "seen": 1798138303.1355183,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.0101027,
     "ast_hash": "4c390dceed1dd9b6fbbbc28004417f6f",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore-87x87.png": {
-    "mtime": 1798138287.6816938,
-    "seen": 1798138303.1355193,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.0101037,
     "ast_hash": "d31825bee51a3381721b2cf13cb9c3e0",
     "semantic_hash": ""
   },
   "Gameboxd/Assets.xcassets/AppIcon.appiconset/appstore.png": {
-    "mtime": 1798138289.877694,
-    "seen": 1798138303.1355205,
+    "mtime": 1798188213.8426845,
+    "seen": 1798188557.010105,
     "ast_hash": "df1dfb5f89e14cb3626e7bc3d6568ec1",
     "semantic_hash": ""
   },
   ".github/workflows/screenshots.yml": {
-    "mtime": 1798134669.1354606,
-    "seen": 1798134700.4183657,
+    "mtime": 1798188213.8421242,
+    "seen": 1798188557.0099142,
     "ast_hash": "83886e4f358c86270aa4f57604636c36",
     "semantic_hash": ""
   },
   "Gameboxd/Services/OnlineBackup.swift": {
-    "mtime": 1798074288.5779185,
-    "seen": 1798074290.7831383,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.0099473,
     "ast_hash": "b3e14631d0476a792f448f9965ba66cc",
     "semantic_hash": ""
   },
   "GameboxdTests/OnlineBackupTests.swift": {
-    "mtime": 1798074265.0979836,
-    "seen": 1798074290.78325,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.0100567,
     "ast_hash": "0e8098dd597884242a68dbdfbccc8c43",
     "semantic_hash": ""
   },
   "server/pb_migrations/3_backups.js": {
-    "mtime": 1798074210.7075837,
-    "seen": 1798074290.7832758,
+    "mtime": 1798188213.8649383,
+    "seen": 1798188557.0100863,
     "ast_hash": "03d0d2d7d0097f505d936209e6a872fa",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/AppLocale.swift": {
-    "mtime": 1798117269.3669364,
-    "seen": 1798117452.7831252,
+    "mtime": 1798188213.848838,
+    "seen": 1798188557.00997,
     "ast_hash": "4f7f7dc1df63b774054f61ab51541425",
     "semantic_hash": ""
   },
   "GameboxdTests/AppLocaleTests.swift": {
-    "mtime": 1798117429.935571,
-    "seen": 1798117452.7832968,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.010049,
     "ast_hash": "1e6a08ee8ef540ca4c999874163b8a25",
     "semantic_hash": ""
   },
   "GameboxdTests/StarsTests.swift": {
-    "mtime": 1798117449.9157107,
-    "seen": 1798117452.783323,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.010065,
     "ast_hash": "7c8c8e8fd497857ad2b2762a04320c5f",
     "semantic_hash": ""
   },
   "server/pb_migrations/4_half_stars.js": {
-    "mtime": 1798114090.8978813,
-    "seen": 1798114136.9331584,
+    "mtime": 1798188213.8649383,
+    "seen": 1798188557.0100877,
     "ast_hash": "18a666a51dccd65381982ac0b6b4f8b5",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/ShelfPosterView.swift": {
-    "mtime": 1798117252.0957189,
-    "seen": 1798117452.783281,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100422,
     "ast_hash": "39d7cf95f843bfcbfdfc564313e44adb",
     "semantic_hash": ""
   },
   "GameboxdTests/ShelfPosterTests.swift": {
-    "mtime": 1798117075.425939,
-    "seen": 1798117452.783321,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.010064,
     "ast_hash": "24e563fb9829a007ef6756f59fa7d013",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/AppInfo.swift": {
-    "mtime": 1798138289.8888464,
-    "seen": 1798138303.135369,
+    "mtime": 1798188213.8477716,
+    "seen": 1798188557.0099678,
     "ast_hash": "db488016b043cfb622d93f52fe589cfc",
     "semantic_hash": ""
   },
   "Gameboxd/Utils/LocalizedLabel.swift": {
-    "mtime": 1798117251.6999378,
-    "seen": 1798117452.7831395,
+    "mtime": 1798188213.848838,
+    "seen": 1798188557.0099802,
     "ast_hash": "c1477c28f3790cca8cbcd1902f3062a9",
     "semantic_hash": ""
   },
   "scripts/check-translations.py": {
-    "mtime": 1798117429.9321284,
-    "seen": 1798117452.7833464,
+    "mtime": 1798188213.8646529,
+    "seen": 1798188557.010078,
     "ast_hash": "44e56219e494fe005338466d2d7404dc",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/CommentsView.swift": {
-    "mtime": 1798129870.8819833,
-    "seen": 1798129875.5627062,
+    "mtime": 1798188213.8511913,
+    "seen": 1798188557.0100198,
     "ast_hash": "94576c42ca4366d38fe1661c67c2cc8f",
     "semantic_hash": ""
   },
   "GameboxdTests/ReactionsTests.swift": {
-    "mtime": 1798129843.3028767,
-    "seen": 1798129875.5627472,
+    "mtime": 1798188213.8533976,
+    "seen": 1798188557.010059,
     "ast_hash": "a29b39ee0c96593c52af2c858cdeb5f6",
     "semantic_hash": ""
   },
   "server/pb_migrations/5_reactions.js": {
-    "mtime": 1798129730.303692,
-    "seen": 1798129875.5628264,
+    "mtime": 1798188213.8649383,
+    "seen": 1798188557.010089,
     "ast_hash": "c4f967ca84d017f2ff653b54e481f5fa",
     "semantic_hash": ""
   },
   "Gameboxd/Views/Screen/LegalView.swift": {
-    "mtime": 1798138289.8921623,
-    "seen": 1798138303.1354315,
-    "ast_hash": "cad96fde69b170ee9ce08f69f569b179",
+    "mtime": 1798188494.0800965,
+    "seen": 1798188557.0100293,
+    "ast_hash": "19d951f01d14107684773e29aeb12fc9",
     "semantic_hash": ""
   },
   "scripts/screenshots-from-log.sh": {
-    "mtime": 1798134613.5629554,
-    "seen": 1798134700.4185197,
+    "mtime": 1798188213.8646529,
+    "seen": 1798188557.0100791,
     "ast_hash": "92f4dfe7adaa583862ffb5f3adc2ae01",
     "semantic_hash": ""
   },
   "scripts/check-archive.py": {
-    "mtime": 1798138289.9052474,
-    "seen": 1798138303.1354897,
+    "mtime": 1798188213.8594034,
+    "seen": 1798188557.0100768,
     "ast_hash": "8e0861c51b79744b890e8c29ed23c4bb",
     "semantic_hash": ""
   },
   "scripts/testflight.sh": {
-    "mtime": 1798138426.485697,
-    "seen": 1798138440.2564287,
+    "mtime": 1798188213.8646529,
+    "seen": 1798188557.0100803,
     "ast_hash": "16f726961f66a4d937c5b520bf8e6656",
+    "semantic_hash": ""
+  },
+  "Gameboxd/Services/RecommendationService.swift": {
+    "mtime": 1798188494.096624,
+    "seen": 1798188557.009955,
+    "ast_hash": "bd6e7edf47c194342811e290f781d4d9",
+    "semantic_hash": ""
+  },
+  "Gameboxd/ViewModels/GameStore+Recommendations.swift": {
+    "mtime": 1798188494.0987985,
+    "seen": 1798188557.0099974,
+    "ast_hash": "2961d6ba2d2bf5c201ef1165d197065a",
+    "semantic_hash": ""
+  },
+  "GameboxdTests/RecommendationTests.swift": {
+    "mtime": 1798188494.1010096,
+    "seen": 1798188557.01006,
+    "ast_hash": "e5dc54a76d7bd9b14965bdf6791def95",
     "semantic_hash": ""
   }
 }

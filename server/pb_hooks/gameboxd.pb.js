@@ -18,6 +18,9 @@ routerAdd("GET", "/api/gameboxd/username-available", (e) => {
   return e.json(200, { available: !taken });
 });
 
+// Whose token is this? Asked by the recommendations server (kwestd-backend) before it opens a session.
+routerAdd("GET", "/api/gameboxd/me", (e) => e.json(200, { id: e.auth.id, username: e.auth.get("username") }), $apis.requireAuth("users"));
+
 onRecordCreateRequest((e) => {
   const lib = require(`${__hooks}/lib.js`);
   const username = String(e.record.get("username") || "").toLowerCase();

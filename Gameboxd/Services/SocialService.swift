@@ -211,7 +211,12 @@ final class SocialService {
             done.append(id.uuidString)
             UserDefaults.standard.set(done, forKey: Self.legacyCarriedOverKey)
         }
-        if value { await LibrarySync.shared.pushCurrent() } else { await LibrarySync.shared.removeAll() }
+        if value {
+            await LibrarySync.shared.pushCurrent()
+        } else {
+            await LibrarySync.shared.removeAll()
+            await RecommendationService.shared.forget()
+        }
     }
 
     /// Carries the old phone-wide "private" choice over to the signed-in account. Run at

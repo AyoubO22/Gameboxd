@@ -15,6 +15,8 @@
 	<string>$(RAWG_API_KEY)</string>
 	<key>SERVER_HOST</key>
 	<string>$(SERVER_HOST)</string>
+	<key>KWESTD_HOST</key>
+	<string>$(KWESTD_HOST)</string>
 	<!-- The Gameboxd server runs on a Mac on the same Wi-Fi (plain http, local network) -->
 	<key>NSAppTransportSecurity</key>
 	<dict>

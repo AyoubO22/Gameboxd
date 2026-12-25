@@ -5629,6 +5629,22 @@
         }
       }
     },
+    "Jeux pour toi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Games for you"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeux pour toi"
+          }
+        }
+      }
+    },
     "Jeux recommandés par des amis" : {
       "localizations" : {
         "en" : {
@@ -6570,6 +6586,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les sorties à venir qui pourraient te plaire"
+          }
+        }
+      }
+    },
+    "Les suggestions de jeux" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game suggestions"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les suggestions de jeux"
           }
         }
       }
@@ -8403,6 +8435,22 @@
         }
       }
     },
+    "Parce que tu as joué à %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Because you played %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parce que tu as joué à %@"
+          }
+        }
+      }
+    },
     "Parfait pour une session rapide" : {
       "localizations" : {
         "en" : {
@@ -8849,6 +8897,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Politique de confidentialité"
+          }
+        }
+      }
+    },
+    "Populaires auprès des joueurs" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popular with players"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Populaires auprès des joueurs"
           }
         }
       }
@@ -10060,6 +10124,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Si ton profil est public, les autres joueurs connectés voient ta collection, tes notes, tes critiques et ton activité. Tu peux rendre ton profil privé dans les paramètres : ils ne voient plus que ton pseudo, et les likes et commentaires que tu laisses sous leurs activités. Ton adresse e-mail n'est jamais montrée."
+          }
+        }
+      }
+    },
+    "Si ton profil est public, un deuxième serveur, lui aussi à nous, reçoit ton pseudo et ta collection, sans tes critiques, pour te proposer des jeux. S'il est privé, il ne reçoit que ton pseudo. Rendre ton profil privé ou supprimer ton compte y efface tes données tout de suite ; s'il ne répond pas à ce moment-là, il les efface au plus tard 30 jours après ta dernière utilisation des suggestions." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If your profile is public, a second server, also ours, receives your username and your collection, without your reviews, to suggest games. If it's private, it only receives your username. Making your profile private or deleting your account erases your data there right away; if that server doesn't answer at that moment, it erases them within 30 days of your last use of the suggestions."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si ton profil est public, un deuxième serveur, lui aussi à nous, reçoit ton pseudo et ta collection, sans tes critiques, pour te proposer des jeux. S'il est privé, il ne reçoit que ton pseudo. Rendre ton profil privé ou supprimer ton compte y efface tes données tout de suite ; s'il ne répond pas à ce moment-là, il les efface au plus tard 30 jours après ta dernière utilisation des suggestions."
           }
         }
       }

@@ -126,6 +126,7 @@ final class AccountService {
     func deleteAccount() async throws {
         try requireServer()
         guard let id = profile?.id else { return }
+        await RecommendationService.shared.forget() // first: it needs the account to say who you are
         do {
             try await backend.send("DELETE", "/api/collections/users/records/\(id.serverId)")
         } catch {

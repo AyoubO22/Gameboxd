@@ -59,6 +59,12 @@ check "a player can't claim a Steam id" "$([ "$STATUS" -ge 400 ] && echo refused
 call PATCH "/api/collections/users/records/$ALICE_ID" "$ADMIN" "{\"steam_id\":\"$STEAM\"}"
 check "(setup) Steam id set by the server" "$STATUS" 200
 
+# The recommendations server asks whose token it was given.
+call GET /api/gameboxd/me "$ALICE"
+check "a token names its player" "$(jq -r '"\(.id) \(.username)"' <<<"$BODY")" "$ALICE_ID alice"
+call GET /api/gameboxd/me "not-a-token"
+check "a made-up token names nobody" "$STATUS" 401
+
 # Library mirror.
 GAME=11111111-2222-4333-8444-555555555555
 call POST /api/gameboxd/library "" '{"upsert":[]}'
